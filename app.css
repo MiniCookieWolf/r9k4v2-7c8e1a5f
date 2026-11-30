@@ -59,7 +59,7 @@ button { cursor: pointer; }
 
 /* ===== layout ===== */
 .shell { min-height: 100dvh; }
-main { padding: 0 16px calc(var(--nav-h) + var(--safe-b) + 24px); max-width: 760px; margin: 0 auto; outline: none; }
+main { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 calc(var(--nav-h) + var(--safe-b) + 24px); max-width: 760px; margin: 0 auto; outline: none; }
 .rail { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; height: calc(var(--nav-h) + var(--safe-b)); padding-bottom: var(--safe-b);
   background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(12px); border-top: 1px solid var(--line);
   display: flex; justify-content: space-around; align-items: stretch; }
@@ -85,7 +85,8 @@ main { padding: 0 16px calc(var(--nav-h) + var(--safe-b) + 24px); max-width: 760
 }
 
 /* ===== header ===== */
-.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 8px; padding: 10px 0; margin: 0 -16px 8px; padding-inline: 16px;
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 25; background: var(--bg); }
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; display: flex; align-items: center; gap: 8px; padding: 10px 0; margin: 0 -16px 8px; padding-inline: 16px;
   background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(10px); min-height: 56px; }
 @media (min-width: 768px) { .top { margin-inline: -32px; padding-inline: 32px; } }
 .top h1 { font-size: 18px; margin: 0; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

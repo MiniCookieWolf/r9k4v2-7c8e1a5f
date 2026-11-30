@@ -88,9 +88,12 @@ let cards = store.get('cards', {});         // { cardId: {k: 1|0, n: count} }
 let last = store.get('last', null);         // { doc, slug, title, t }
 
 function saveSettings() { store.set('settings', settings); applySettings(); }
+// Tema "Otomatis" mengikuti tema bawaan host (mis. claude.ai) bila ada, atau tema sistem.
+const HOST_THEME = (() => { const t = document.documentElement.getAttribute('data-theme'); try { const s = JSON.parse(localStorage.getItem('ikm.settings') || '{}'); if (s.theme && s.theme !== 'auto' && s.theme === t) return null; } catch (e) {} return t; })();
 function applySettings() {
   const r = document.documentElement;
-  if (settings.theme === 'auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', settings.theme);
+  if (settings.theme === 'auto') { if (HOST_THEME) r.setAttribute('data-theme', HOST_THEME); else r.removeAttribute('data-theme'); }
+  else r.setAttribute('data-theme', settings.theme);
   r.style.setProperty('--fs-read', settings.fontSize + 'px');
   r.style.setProperty('--lh-read', settings.lineHeight);
 }
@@ -575,8 +578,8 @@ route(/^#\/pengaturan$/, () => {
     <div class="card set">${dateRows}<div class="row"><div class="t"><small>Dipakai untuk hitung mundur & “Fokus sekarang”.</small></div><button class="btn small" data-act="resetdates">Kembalikan default</button></div></div>
     <h2 class="sectiontitle">Data progres</h2>
     <div class="card set">
-      <div class="row"><div class="t"><b>Ekspor progres</b><small>Simpan file cadangan / pindah perangkat</small></div><button class="btn small" data-act="export">Ekspor</button></div>
-      <div class="row"><div class="t"><b>Impor progres</b><small>Dari file .json hasil ekspor</small></div><label class="btn small">Impor<input type="file" accept="application/json,.json" data-act="import" class="vh"></label></div>
+      <div class="row"><div class="t"><b>Ekspor progres</b><small>Salin teks cadangan untuk pindah perangkat</small></div><button class="btn small" data-act="export">Ekspor</button></div>
+      <div class="row"><div class="t"><b>Impor progres</b><small>Tempel teks ekspor, atau pilih file .json</small></div><button class="btn small" data-act="importtext">Tempel</button><label class="btn small">File<input id="impfile" type="file" accept="application/json,.json" data-act="import" class="vh"></label></div>
       <div class="row"><div class="t"><b>Reset semua progres</b><small>Centang paham, kartu, bookmark</small></div><button class="btn small bad" data-act="reset">Reset</button></div>
     </div>
     <h2 class="sectiontitle">Aplikasi</h2>
@@ -635,15 +638,31 @@ document.addEventListener('click', (e) => {
       store.set('deckpref.' + session.deck, st); render(); break;
     }
     case 'restart': render(); break;
-    case 'resetdeck': if (confirm('Reset status semua kartu di dek ini?')) { DECKS[session.deck].forEach((c) => delete cards[c.id]); store.set('cards', cards); render(); } break;
+    case 'resetdeck': toast('Reset status semua kartu di dek ini?', { label: 'Ya, reset', fn: () => { DECKS[session.deck].forEach((c) => delete cards[c.id]); store.set('cards', cards); render(); } }); break;
     case 'sug': { const q = t.textContent; $('#q').value = q; doSearch(q); break; }
     case 'set': settings[t.dataset.k] = isNaN(+t.dataset.v) ? t.dataset.v : +t.dataset.v; saveSettings(); render(); break;
     case 'resetdates': settings.dates = {}; saveSettings(); render(); toast('Tanggal ujian dikembalikan'); break;
     case 'export': {
-      const blob = new Blob([JSON.stringify({ app: 'belajar-ikm', version: APP_VERSION, exported: new Date().toISOString(), progress, bookmarks, cards, settings }, null, 1)], { type: 'application/json' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'progres-belajar-ikm.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); break;
+      const json = JSON.stringify({ app: 'belajar-ikm', version: APP_VERSION, exported: new Date().toISOString(), progress, bookmarks, cards, settings });
+      openSheet('Ekspor progres', `<p style="margin:0 8px 10px;color:var(--ink-2)">Salin teks ini, lalu tempel di menu <b>Impor progres</b> pada perangkat lain.</p>
+        <textarea id="exp" readonly style="width:100%;min-height:140px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);padding:10px;font:12px var(--mono)">${esc(json)}</textarea>
+        <div class="toolbar" style="margin-top:10px"><button class="btn primary" data-act="copyexp">Salin</button></div>`);
+      break;
     }
-    case 'reset': if (confirm('Hapus semua progres, kartu, dan bookmark di perangkat ini?')) { progress = {}; bookmarks = {}; cards = {}; last = null; ['progress', 'bookmarks', 'cards', 'last'].forEach(store.del); toast('Progres direset'); render(); } break;
+    case 'copyexp': {
+      const ta = $('#exp'); const done = () => toast('Tersalin');
+      if (navigator.clipboard) navigator.clipboard.writeText(ta.value).then(done).catch(() => { ta.select(); toast('Tekan Ctrl/⌘+C untuk menyalin'); });
+      else { ta.select(); toast('Tekan Ctrl/⌘+C untuk menyalin'); }
+      break;
+    }
+    case 'importtext': {
+      openSheet('Impor progres', `<p style="margin:0 8px 10px;color:var(--ink-2)">Tempel teks hasil ekspor di sini.</p>
+        <textarea id="imp" style="width:100%;min-height:140px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);padding:10px;font:12px var(--mono)"></textarea>
+        <div class="toolbar" style="margin-top:10px"><button class="btn primary" data-act="doimport">Impor</button></div>`);
+      break;
+    }
+    case 'doimport': { importJson($('#imp').value); closeSheet(); break; }
+    case 'reset': toast('Hapus semua progres, kartu & bookmark?', { label: 'Ya, hapus', fn: () => { progress = {}; bookmarks = {}; cards = {}; last = null; ['progress', 'bookmarks', 'cards', 'last'].forEach(store.del); toast('Progres direset'); render(); } }); break;
     case 'update': checkUpdate(true); break;
   }
 });
@@ -651,16 +670,17 @@ document.addEventListener('change', (e) => {
   const t = e.target;
   if (t.dataset.act === 'toggle-set') { settings[t.dataset.k] = t.checked; saveSettings(); }
   if (t.dataset.act === 'date' && t.value) { settings.dates[t.dataset.id] = Object.assign({}, examDates(t.dataset.id), { [t.dataset.k]: t.value }); saveSettings(); toast('Tanggal disimpan'); }
-  if (t.dataset.act === 'import' && t.files[0]) {
-    t.files[0].text().then((txt) => {
-      const d = JSON.parse(txt); if (d.app !== 'belajar-ikm') throw new Error();
-      progress = d.progress || {}; bookmarks = d.bookmarks || {}; cards = d.cards || {};
-      store.set('progress', progress); store.set('bookmarks', bookmarks); store.set('cards', cards);
-      if (d.settings) { settings = Object.assign({}, DEFAULT_SETTINGS, d.settings); saveSettings(); }
-      toast('Progres berhasil diimpor'); render();
-    }).catch(() => toast('File tidak valid'));
-  }
+  if (t.dataset.act === 'import' && t.files[0]) t.files[0].text().then(importJson);
 });
+function importJson(txt) {
+  try {
+    const d = JSON.parse(txt); if (d.app !== 'belajar-ikm') throw new Error();
+    progress = d.progress || {}; bookmarks = d.bookmarks || {}; cards = d.cards || {};
+    store.set('progress', progress); store.set('bookmarks', bookmarks); store.set('cards', cards);
+    if (d.settings) { settings = Object.assign({}, DEFAULT_SETTINGS, d.settings); saveSettings(); }
+    toast('Progres berhasil diimpor'); render();
+  } catch (e) { toast('Teks/file progres tidak valid'); }
+}
 document.addEventListener('input', (e) => {
   const t = e.target;
   if (t.dataset.act === 'range') { settings[t.dataset.k] = +t.value; saveSettings(); const s = t.closest('.row').querySelector('small'); if (s) s.textContent = t.value + 'px'; }
