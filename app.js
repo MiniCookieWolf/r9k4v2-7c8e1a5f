@@ -2,8 +2,18 @@
 'use strict';
 
 /* ================= Versi & changelog ================= */
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.1.0';
 const CHANGELOG = [
+  {
+    version: '1.1.0', date: '2026-12-02', title: 'Kamus singkatan',
+    items: [
+      'Semua singkatan di catatan & flashcard (±280, mis. UKBM, PONED, KMS, JKK) bergaris titik: ketuk untuk melihat kepanjangan dan artinya.',
+      'Singkatan bernomor ikut dikenali (K1–K6, TM1–3, KN1–3, OPV1–4, DPT-HB-Hib1–4, ASFR1–7, Fe1/Fe3, T1–T5).',
+      'Singkatan bermakna ganda dijelaskan keduanya (mis. SD = Sekolah Dasar / Standar Deviasi; CDR = Crude Death Rate / Case Detection Rate).',
+      'Halaman baru “Kamus Singkatan”: dikelompokkan per topik dan bisa dicari; dibuka dari Beranda, Belajar, dan Lainnya.',
+      'Konfirmasi reset kini di dalam halaman; ekspor progres lewat salin teks.'
+    ]
+  },
   {
     version: '1.0.0', date: '2026-11-30', title: 'Rilis pertama',
     items: [
@@ -190,8 +200,62 @@ function renderMd(md) {
   html = html.replace(/<table>/g, '<div class="tbl"><table>').replace(/<\/table>/g, '</table></div>');
   html = html.replace(/<a href="#\/go\//g, '<a class="ptr" href="#/go/');
   html = html.replace(/<img /g, '<img loading="lazy" ');
-  return html;
+  return glossify(html);
 }
+
+/* ================= Kamus singkatan ================= */
+const G = typeof GLOSSARY !== 'undefined' ? GLOSSARY : {};
+const GNUM = typeof GLOSSARY_NUMBERED !== 'undefined' ? GLOSSARY_NUMBERED : [];
+const ABBR_RE = /(?<![A-Za-z0-9])(DPT-HB-Hib\d?|DPT-HB\d?|PIS-PK|INA-CBGs|MP-ASI|LNG-IUS|COVID-19|PAMM-RT|PB-TB|PRECEDE-PROCEED|Posbindu|Prolanis|SATUSEHAT|PrEP|LiLA|TBaK|BPaLM|BPaL|PaDi|DiPaHub|MgSO4|NaCl|KCl|IgM|IgG|HbA1c|HepB|Hib|Td|Fe\d|[A-Z][A-Za-z0-9]*[A-Z0-9][A-Za-z0-9]*)(?![A-Za-z0-9])/g;
+function glossLookup(tok) {
+  if (G[tok] && G[tok][0]) return { key: tok, e: G[tok] };
+  const m = tok.match(/^(.*?)(\d+)$/);
+  if (m && GNUM.includes(m[1]) && G[m[1]]) return { key: tok, base: m[1], n: m[2], e: G[m[1]] };
+  return null;
+}
+function glossify(html) {
+  if (!Object.keys(G).length) return html;
+  const tpl = document.createElement('template'); tpl.innerHTML = html;
+  const walker = document.createTreeWalker(tpl.content, NodeFilter.SHOW_TEXT);
+  const nodes = []; let n;
+  while ((n = walker.nextNode())) { if (!n.parentElement || !n.parentElement.closest('a,code,pre,button,script,style')) nodes.push(n); }
+  nodes.forEach((node) => {
+    const txt = node.nodeValue; ABBR_RE.lastIndex = 0;
+    if (!ABBR_RE.test(txt)) return; ABBR_RE.lastIndex = 0;
+    const frag = document.createDocumentFragment(); let last = 0, m, hit = false;
+    while ((m = ABBR_RE.exec(txt))) {
+      const g = glossLookup(m[1]); if (!g) continue;
+      hit = true;
+      frag.appendChild(document.createTextNode(txt.slice(last, m.index)));
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'abbr'; b.dataset.act = 'abbr'; b.dataset.k = m[1];
+      b.setAttribute('aria-label', m[1] + ': ' + g.e[0]); b.textContent = m[1];
+      frag.appendChild(b); last = m.index + m[1].length;
+    }
+    if (!hit) return;
+    frag.appendChild(document.createTextNode(txt.slice(last)));
+    node.parentNode.replaceChild(frag, node);
+  });
+  return tpl.innerHTML;
+}
+function glossCard(tok) {
+  const g = glossLookup(tok); if (!g) return '';
+  const [full, note, cat] = g.e;
+  const numNote = g.base ? `<p class="gn">${esc(tok)} = ${esc(g.base)} ke-${esc(g.n)}</p>` : '';
+  return `<div class="gk">${esc(tok)}${cat ? `<span class="chip">${esc(cat)}</span>` : ''}</div><div class="gf">${esc(full)}</div>${note ? `<p class="gx">${esc(note)}</p>` : ''}${numNote}`;
+}
+function showAbbr(btn) {
+  const pop = $('#pop'); const tok = btn.dataset.k;
+  pop.innerHTML = glossCard(tok) + `<div class="gl"><a href="#/kamus/${encodeURIComponent(glossLookup(tok).base || tok)}">Buka di Kamus →</a></div>`;
+  pop.hidden = false;
+  const r = btn.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  const w = Math.min(320, vw - 24); pop.style.width = w + 'px';
+  let left = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), vw - w - 12);
+  const ph = pop.offsetHeight; let top = r.bottom + 8;
+  if (top + ph > vh - 12 && r.top - ph - 8 > 12) top = r.top - ph - 8;
+  pop.style.left = left + 'px'; pop.style.top = top + 'px';
+  document.querySelectorAll('.abbr.on').forEach((x) => x.classList.remove('on')); btn.classList.add('on');
+}
+function hideAbbr() { const pop = $('#pop'); if (pop && !pop.hidden) { pop.hidden = true; document.querySelectorAll('.abbr.on').forEach((x) => x.classList.remove('on')); } }
 function resolvePointer(code, token) {
   const id = CODE2DOC[code]; if (!id) return null;
   const doc = DATA[id]; token = decodeURIComponent(token || '');
@@ -277,7 +341,7 @@ function navCurrent(hash) {
   if (/^#\/(ujian|doc|go|belajar)/.test(hash)) tab = 'belajar';
   if (/^#\/latihan/.test(hash)) tab = 'latihan';
   if (/^#\/cari/.test(hash)) tab = 'cari';
-  if (/^#\/(pengaturan|changelog)/.test(hash)) tab = 'pengaturan';
+  if (/^#\/(pengaturan|changelog|kamus)/.test(hash)) tab = 'pengaturan';
   document.querySelectorAll('.rail a[data-tab]').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
 }
 function render() {
@@ -350,6 +414,7 @@ route(/^#\/$/, () => {
     <div class="card list">
       <a class="item" href="#/doc/panduan">${icon('info')}<div class="t"><b>Panduan Persiapan & Goal Belajar</b><small>Peta ujian, goal, rencana belajar per tanggal</small></div>${icon('chev')}</a>
       <a class="item" href="#/latihan/lisan">${icon('cards')}<div class="t"><b>Flashcard Bank Soal Lisan</b><small>${deckProgress('lisan').done}/${DECKS.lisan.length} dikuasai</small></div>${icon('chev')}</a>
+      <a class="item" href="#/kamus">${icon('book')}<div class="t"><b>Kamus Singkatan</b><small>UKBM, PONED, KMS, JKK, … ketuk singkatan di catatan</small></div>${icon('chev')}</a>
     </div>
     ${bm.length ? `<h2 class="sectiontitle">Bookmark ⭐</h2><div class="card list">${bm.map((b) => `<a class="item" href="#/doc/${b.doc}/${b.slug}">${icon('star')}<div class="t"><b>${esc(b.title)}</b><small>${esc(DOCS[b.doc].title)}</small></div>${icon('chev')}</a>`).join('')}</div>` : ''}
     <p class="foot">Catatan belajar mandiri, bukan pengganti arahan preceptor.<br><a href="#/changelog">Versi ${APP_VERSION} · Changelog</a></p>`);
@@ -367,7 +432,8 @@ route(/^#\/belajar$/, () => {
   mount(topbar('Belajar', { back: false }) + `
     <div class="grid g3">${EXAM_ORDER.map(examCard).join('')}</div>
     <h2 class="sectiontitle">Semua catatan</h2>
-    <div class="card list">${Object.entries(DOCS).map(([id, d]) => { const p = docProgress(id); return `<a class="item" href="#/doc/${id}"><span class="num ${p.pct === 100 ? 'ok' : ''}">${p.pct === 100 ? '✓' : d.code}</span><div class="t"><b>${esc(d.title)}</b><small>${p.done}/${p.total} bagian dipahami</small></div>${icon('chev')}</a>`; }).join('')}</div>`);
+    <div class="card list">${Object.entries(DOCS).map(([id, d]) => { const p = docProgress(id); return `<a class="item" href="#/doc/${id}"><span class="num ${p.pct === 100 ? 'ok' : ''}">${p.pct === 100 ? '✓' : d.code}</span><div class="t"><b>${esc(d.title)}</b><small>${p.done}/${p.total} bagian dipahami</small></div>${icon('chev')}</a>`; }).join('')}
+      <a class="item" href="#/kamus"><span class="num">Aa</span><div class="t"><b>Kamus Singkatan</b><small>Kepanjangan & arti semua singkatan</small></div>${icon('chev')}</a></div>`);
 });
 
 /* ================= Halaman: Ujian ================= */
@@ -584,12 +650,36 @@ route(/^#\/pengaturan$/, () => {
     </div>
     <h2 class="sectiontitle">Aplikasi</h2>
     <div class="card list">
+      <a class="item" href="#/kamus">${icon('book')}<div class="t"><b>Kamus Singkatan</b><small>Kepanjangan & arti semua singkatan</small></div>${icon('chev')}</a>
       <a class="item" href="#/changelog">${icon('info')}<div class="t"><b>Versi & Changelog</b><small>Versi ${APP_VERSION} · ${esc(CHANGELOG[0].date)}</small></div>${icon('chev')}</a>
       <button class="item" data-act="update">${icon('shuffle')}<div class="t"><b>Cek pembaruan</b><small>Ambil versi terbaru catatan & aplikasi</small></div></button>
       <a class="item" href="#/doc/panduan">${icon('book')}<div class="t"><b>Panduan Persiapan</b><small>Peta ujian & rencana belajar</small></div>${icon('chev')}</a>
     </div>
     <p class="foot">Progres tersimpan di perangkat ini saja (tanpa akun).<br>Catatan belajar mandiri, bukan pengganti arahan preceptor.</p>`);
 });
+
+/* ================= Halaman: Kamus singkatan ================= */
+route(/^#\/kamus(?:\/(.*))?$/, (q = '') => {
+  const total = Object.keys(G).filter((k) => G[k][0]).length;
+  mount(topbar('Kamus Singkatan') + `
+    <p style="color:var(--ink-2);margin-top:0">${total} singkatan dari semua catatan. Di dalam catatan dan flashcard, ketuk singkatan yang bergaris titik untuk melihat kepanjangannya.</p>
+    <div class="search">${icon('search')}<input id="kq" type="search" placeholder="Cari singkatan atau kata: UKBM, kapitasi, imunisasi…" value="${esc(q)}" autocomplete="off" aria-label="Cari di kamus singkatan"></div>
+    <div id="kres"></div>`);
+  const input = $('#kq'); input.addEventListener('input', () => drawKamus(input.value)); drawKamus(q);
+  if (q) { const hit = document.querySelector('.gitem'); if (hit) hit.classList.add('flash'); }
+});
+function drawKamus(q) {
+  const out = $('#kres'); if (!out) return;
+  const ql = q.trim().toLowerCase();
+  const items = Object.entries(G).filter(([k, e]) => e[0] && (!ql || k.toLowerCase().includes(ql) || e.join(' ').toLowerCase().includes(ql)))
+    .sort((a, b) => { const ea = a[0].toLowerCase() === ql, eb = b[0].toLowerCase() === ql; if (ea !== eb) return ea ? -1 : 1; return a[0].localeCompare(b[0], 'id'); });
+  if (!items.length) { out.innerHTML = `<div class="card empty"><p>Tidak ada singkatan untuk “${esc(q)}”.</p></div>`; return; }
+  const groups = {};
+  items.forEach(([k, e]) => { const c = ql ? 'Hasil' : (e[2] || 'Lainnya'); (groups[c] = groups[c] || []).push([k, e]); });
+  out.innerHTML = Object.entries(groups).sort((a, b) => a[0].localeCompare(b[0], 'id')).map(([c, list]) => `
+    <h2 class="sectiontitle">${esc(c)} · ${list.length}</h2>
+    <div class="card glist">${list.map(([k, e]) => `<div class="gitem" id="g-${esc(k)}"><div class="gk">${esc(k)}</div><div><div class="gf">${esc(e[0])}</div>${e[1] ? `<div class="gx">${esc(e[1])}</div>` : ''}</div></div>`).join('')}</div>`).join('');
+}
 
 /* ================= Halaman: Changelog ================= */
 route(/^#\/changelog$/, () => {
@@ -601,10 +691,13 @@ route(/^#\/changelog$/, () => {
 
 /* ================= Event (delegasi) ================= */
 document.addEventListener('click', (e) => {
-  const t = e.target.closest('[data-act]'); if (!t) return;
+  const t = e.target.closest('[data-act]');
+  if (!t) { if (!e.target.closest('#pop')) hideAbbr(); else if (e.target.closest('#pop a')) hideAbbr(); return; }
   const act = t.dataset.act;
   const sec = t.closest('.sec');
+  if (act !== 'abbr') hideAbbr();
   switch (act) {
+    case 'abbr': e.preventDefault(); e.stopPropagation(); if (t.classList.contains('on')) hideAbbr(); else showAbbr(t); break;
     case 'back': if (history.length > 1) history.back(); else go('#/'); break;
     case 'toggle': { if (sec.classList.contains('open')) closeSec(sec); else { openSec(sec, true); sec.scrollIntoView({ block: 'start' }); } break; }
     case 'bm': {
@@ -686,8 +779,10 @@ document.addEventListener('input', (e) => {
   if (t.dataset.act === 'range') { settings[t.dataset.k] = +t.value; saveSettings(); const s = t.closest('.row').querySelector('small'); if (s) s.textContent = t.value + 'px'; }
 });
 $('#sheet').addEventListener('click', (e) => { if (e.target.id === 'sheet' || e.target.closest('a')) closeSheet(); });
+window.addEventListener('scroll', hideAbbr, { passive: true });
+window.addEventListener('hashchange', hideAbbr);
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeSheet();
+  if (e.key === 'Escape') { closeSheet(); hideAbbr(); }
   if (session && /^#\/latihan\//.test(location.hash) && !/input|textarea/i.test(document.activeElement.tagName)) {
     if (e.key === ' ' && !session.shown) { e.preventDefault(); session.shown = true; drawCard(); }
     else if (session.shown && (e.key === 'ArrowRight' || e.key === 'y')) $('[data-act="yes"]')?.click();
