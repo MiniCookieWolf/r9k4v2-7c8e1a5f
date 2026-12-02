@@ -2,8 +2,19 @@
 'use strict';
 
 /* ================= Versi & changelog ================= */
-const APP_VERSION = '1.1.0';
+const APP_VERSION = '1.2.0';
 const CHANGELOG = [
+  {
+    version: '1.2.0', date: '2026-12-02', title: 'Rumus IKM & tampilan HP',
+    items: [
+      'Halaman baru “Rumus IKM”: 36 rumus (statistik vital, morbiditas, demografi, analisis profil puskesmas, prioritas masalah, TB, gizi, kesling) dalam bentuk pecahan yang jelas.',
+      'Tiap rumus punya versi lengkap: arti, kalimat kesimpulan baku, contoh hitung, standar/target, dan jebakan.',
+      'Kata rumus di catatan (cakupan, kesenjangan, insidensi, prevalensi, radius, kepadatan, family size, cure rate, …) bergaris putus-putus: ketuk untuk membuka rumus lengkap.',
+      'Singkatan yang punya rumus (CBR, MMR, IMR, TSR, CNR, USG, PAHO, SKDN, …) menampilkan rumusnya langsung di popover + tombol “Rumus lengkap”.',
+      'Tabel kini bisa digeser ke samping; angka dan kata tidak lagi terpotong per huruf. Ada petunjuk “Geser tabel” bila tabel lebih lebar dari layar.',
+      'Tampilan dirapatkan untuk HP layar kecil (≤ 420 px): judul, kartu, tombol, dan jarak lebih efisien.'
+    ]
+  },
   {
     version: '1.1.0', date: '2026-12-02', title: 'Kamus singkatan',
     items: [
@@ -235,7 +246,61 @@ function glossify(html) {
     frag.appendChild(document.createTextNode(txt.slice(last)));
     node.parentNode.replaceChild(frag, node);
   });
+  // Kata rumus (cakupan, insidensi, radius, ...) → bisa diklik; hanya kemunculan pertama per blok.
+  if (FX_RE) {
+    const seen = new Set(); const w2 = document.createTreeWalker(tpl.content, NodeFilter.SHOW_TEXT); const tnodes = [];
+    while ((n = w2.nextNode())) { if (!n.parentElement || !n.parentElement.closest('a,code,pre,button,script,style')) tnodes.push(n); }
+    tnodes.forEach((node) => {
+      const txt = node.nodeValue; FX_RE.lastIndex = 0; let m, last = 0, hit = false; const frag = document.createDocumentFragment();
+      while ((m = FX_RE.exec(txt))) {
+        const id = FX_TERM_MAP[m[1].toLowerCase()]; if (!id || seen.has(id)) continue;
+        seen.add(id); hit = true;
+        frag.appendChild(document.createTextNode(txt.slice(last, m.index)));
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'fx'; b.dataset.act = 'fx'; b.dataset.id = id;
+        b.setAttribute('aria-label', 'Rumus ' + FX[id].name); b.textContent = m[1];
+        frag.appendChild(b); last = m.index + m[1].length;
+      }
+      if (!hit) return;
+      frag.appendChild(document.createTextNode(txt.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+  // Sel tabel pendek (angka, kode) tidak boleh terlipat.
+  tpl.content.querySelectorAll('td, th').forEach((c) => {
+    const L = c.textContent.trim().length;
+    if (L <= 16) c.classList.add('nw'); else if (L > 70) c.classList.add('xwide'); else if (L > 28) c.classList.add('wide');
+  });
   return tpl.innerHTML;
+}
+
+/* ================= Rumus IKM ================= */
+const FX = typeof FORMULAS !== 'undefined' ? FORMULAS : {};
+const FX_BY_ABBR = typeof FORMULA_BY_ABBR !== 'undefined' ? FORMULA_BY_ABBR : {};
+const FX_TERMS = typeof FORMULA_TERMS !== 'undefined' ? FORMULA_TERMS : [];
+const FX_TERM_MAP = Object.fromEntries(FX_TERMS.map(([t, id]) => [t.toLowerCase(), id]));
+const FX_RE = FX_TERMS.length ? new RegExp('(?<![\\p{L}\\d])(' + FX_TERMS.map(([t]) => t).sort((a, b) => b.length - a.length)
+  .map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![\\p{L}\\d])', 'giu') : null;
+function fxEq(f) {
+  if (f.alt) return `<div class="eq eq-alt">${esc(f.alt)}</div>`;
+  return `<div class="eq"><span class="lhs">${f.lhs}</span><span class="op">=</span><span class="frac"><span class="nu">${esc(f.num)}</span><span class="de">${esc(f.den)}</span></span>${f.k ? `<span class="k">${esc(f.k)}</span>` : ''}</div>`;
+}
+function fxCard(id, opts = {}) {
+  const f = FX[id]; if (!f) return '';
+  return `<article class="fxcard">${opts.noEq ? '' : `<div class="fxhead">${f.abbr ? `<span class="chip">${esc(f.abbr)}</span>` : ''}<span class="chip">${esc(f.cat)}</span></div>
+    ${fxEq(f)}`}
+    ${f.def ? `<p><b>Arti:</b> ${esc(f.def)}</p>` : ''}
+    ${f.interp ? `<p><b>Kalimat kesimpulan:</b> ${esc(f.interp)}</p>` : ''}
+    ${f.ex ? `<div class="fxex"><b>Contoh hitung</b><p>${esc(f.ex)}</p></div>` : ''}
+    ${f.std ? `<p><b>Standar / target:</b> ${esc(f.std)}</p>` : ''}
+    ${f.notes && f.notes.length ? `<div class="fxnote"><b>Perhatikan</b><ul>${f.notes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+  </article>`;
+}
+function openFx(id) { if (FX[id]) { hideAbbr(); openSheet(FX[id].name, fxCard(id) + `<p class="foot"><a href="#/rumus/${id}">Lihat semua rumus IKM →</a></p>`); } }
+function markTables(root) {
+  (root || document).querySelectorAll('.md .tbl').forEach((t) => {
+    if (t.dataset.h) return; t.dataset.h = 1;
+    if (t.scrollWidth > t.clientWidth + 4) t.insertAdjacentHTML('beforebegin', `<div class="tblhint">${icon('arrow')} Geser tabel ke samping</div>`);
+  });
 }
 function glossCard(tok) {
   const g = glossLookup(tok); if (!g) return '';
@@ -245,7 +310,11 @@ function glossCard(tok) {
 }
 function showAbbr(btn) {
   const pop = $('#pop'); const tok = btn.dataset.k;
-  pop.innerHTML = glossCard(tok) + `<div class="gl"><a href="#/kamus/${encodeURIComponent(glossLookup(tok).base || tok)}">Buka di Kamus →</a></div>`;
+  const base = glossLookup(tok).base || tok;
+  const fxs = (FX_BY_ABBR[base] || []).filter((id) => FX[id]);
+  const fxHtml = fxs.length ? `<div class="popfx">${fxs.map((id) => `<div class="popfxi"><div class="popfxn">${esc(FX[id].name)}</div>${fxEq(FX[id])}
+      <button class="btn small primary" data-act="fxopen" data-id="${id}">Rumus lengkap</button></div>`).join('')}</div>` : '';
+  pop.innerHTML = glossCard(tok) + fxHtml + `<div class="gl"><a href="#/kamus/${encodeURIComponent(base)}">Buka di Kamus →</a></div>`;
   pop.hidden = false;
   const r = btn.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
   const w = Math.min(320, vw - 24); pop.style.width = w + 'px';
@@ -254,7 +323,10 @@ function showAbbr(btn) {
   if (top + ph > vh - 12 && r.top - ph - 8 > 12) top = r.top - ph - 8;
   pop.style.left = left + 'px'; pop.style.top = top + 'px';
   document.querySelectorAll('.abbr.on').forEach((x) => x.classList.remove('on')); btn.classList.add('on');
+  popScrollY = window.scrollY;
 }
+let popScrollY = 0;
+function onScrollPop() { if (Math.abs(window.scrollY - popScrollY) > 80) hideAbbr(); }
 function hideAbbr() { const pop = $('#pop'); if (pop && !pop.hidden) { pop.hidden = true; document.querySelectorAll('.abbr.on').forEach((x) => x.classList.remove('on')); } }
 function resolvePointer(code, token) {
   const id = CODE2DOC[code]; if (!id) return null;
@@ -338,7 +410,7 @@ const route = (re, fn) => routes.push([re, fn]);
 function go(h) { location.hash = h; }
 function navCurrent(hash) {
   let tab = 'home';
-  if (/^#\/(ujian|doc|go|belajar)/.test(hash)) tab = 'belajar';
+  if (/^#\/(ujian|doc|go|belajar|rumus)/.test(hash)) tab = 'belajar';
   if (/^#\/latihan/.test(hash)) tab = 'latihan';
   if (/^#\/cari/.test(hash)) tab = 'cari';
   if (/^#\/(pengaturan|changelog|kamus)/.test(hash)) tab = 'pengaturan';
@@ -414,6 +486,7 @@ route(/^#\/$/, () => {
     <div class="card list">
       <a class="item" href="#/doc/panduan">${icon('info')}<div class="t"><b>Panduan Persiapan & Goal Belajar</b><small>Peta ujian, goal, rencana belajar per tanggal</small></div>${icon('chev')}</a>
       <a class="item" href="#/latihan/lisan">${icon('cards')}<div class="t"><b>Flashcard Bank Soal Lisan</b><small>${deckProgress('lisan').done}/${DECKS.lisan.length} dikuasai</small></div>${icon('chev')}</a>
+      <a class="item" href="#/rumus">${icon('list')}<div class="t"><b>Rumus IKM</b><small>${Object.keys(FX).length} rumus + contoh hitung & jebakan</small></div>${icon('chev')}</a>
       <a class="item" href="#/kamus">${icon('book')}<div class="t"><b>Kamus Singkatan</b><small>UKBM, PONED, KMS, JKK, … ketuk singkatan di catatan</small></div>${icon('chev')}</a>
     </div>
     ${bm.length ? `<h2 class="sectiontitle">Bookmark ⭐</h2><div class="card list">${bm.map((b) => `<a class="item" href="#/doc/${b.doc}/${b.slug}">${icon('star')}<div class="t"><b>${esc(b.title)}</b><small>${esc(DOCS[b.doc].title)}</small></div>${icon('chev')}</a>`).join('')}</div>` : ''}
@@ -433,6 +506,7 @@ route(/^#\/belajar$/, () => {
     <div class="grid g3">${EXAM_ORDER.map(examCard).join('')}</div>
     <h2 class="sectiontitle">Semua catatan</h2>
     <div class="card list">${Object.entries(DOCS).map(([id, d]) => { const p = docProgress(id); return `<a class="item" href="#/doc/${id}"><span class="num ${p.pct === 100 ? 'ok' : ''}">${p.pct === 100 ? '✓' : d.code}</span><div class="t"><b>${esc(d.title)}</b><small>${p.done}/${p.total} bagian dipahami</small></div>${icon('chev')}</a>`; }).join('')}
+      <a class="item" href="#/rumus"><span class="num">ƒx</span><div class="t"><b>Rumus IKM</b><small>${Object.keys(FX).length} rumus lengkap dengan contoh</small></div>${icon('chev')}</a>
       <a class="item" href="#/kamus"><span class="num">Aa</span><div class="t"><b>Kamus Singkatan</b><small>Kepanjangan & arti semua singkatan</small></div>${icon('chev')}</a></div>`);
 });
 
@@ -509,6 +583,7 @@ function openSec(el, only) {
       <button class="btn ${progress[key(id, s.slug)] ? '' : 'primary'}" data-act="donext">${icon('check')} ${progress[key(id, s.slug)] ? 'Lanjut ke bagian berikutnya' : 'Sudah paham, lanjut'}</button></div>`;
     body.dataset.r = 1;
   }
+  setTimeout(() => markTables(el), 60);
   if (only && settings.focusMode) document.querySelectorAll('.sec.open').forEach((o) => { if (o !== el) closeSec(o); });
   el.classList.add('open'); el.querySelector('button.title').setAttribute('aria-expanded', 'true');
   const id = el.dataset.doc, s = DATA[id].sections[+el.dataset.i];
@@ -568,6 +643,7 @@ function drawCard() {
         : `<div class="fcbar" style="grid-template-columns:1fr"><button class="btn primary" data-act="show">Lihat jawaban</button></div>`}`;
   }
   mount(topbar(title, { progress: prog.pct }) + `<div class="filters" role="toolbar" aria-label="Filter">${pills}</div>` + body, { scroll: false });
+  setTimeout(() => markTables($('#main')), 60);
 }
 
 // Tampilkan isi bagian yang dirujuk langsung di kartu (tanpa pindah halaman).
@@ -650,6 +726,7 @@ route(/^#\/pengaturan$/, () => {
     </div>
     <h2 class="sectiontitle">Aplikasi</h2>
     <div class="card list">
+      <a class="item" href="#/rumus">${icon('list')}<div class="t"><b>Rumus IKM</b><small>Semua rumus lengkap dengan contoh</small></div>${icon('chev')}</a>
       <a class="item" href="#/kamus">${icon('book')}<div class="t"><b>Kamus Singkatan</b><small>Kepanjangan & arti semua singkatan</small></div>${icon('chev')}</a>
       <a class="item" href="#/changelog">${icon('info')}<div class="t"><b>Versi & Changelog</b><small>Versi ${APP_VERSION} · ${esc(CHANGELOG[0].date)}</small></div>${icon('chev')}</a>
       <button class="item" data-act="update">${icon('shuffle')}<div class="t"><b>Cek pembaruan</b><small>Ambil versi terbaru catatan & aplikasi</small></div></button>
@@ -681,6 +758,19 @@ function drawKamus(q) {
     <div class="card glist">${list.map(([k, e]) => `<div class="gitem" id="g-${esc(k)}"><div class="gk">${esc(k)}</div><div><div class="gf">${esc(e[0])}</div>${e[1] ? `<div class="gx">${esc(e[1])}</div>` : ''}</div></div>`).join('')}</div>`).join('');
 }
 
+/* ================= Halaman: Rumus IKM ================= */
+route(/^#\/rumus(?:\/(\w+))?$/, (open) => {
+  const groups = {};
+  Object.entries(FX).forEach(([id, f]) => { (groups[f.cat] = groups[f.cat] || []).push(id); });
+  mount(topbar('Rumus IKM') + `
+    <p style="color:var(--ink-2);margin-top:0">${Object.keys(FX).length} rumus untuk posttest, ujian tulis, dan lisan. Ketuk rumus untuk membuka arti, kalimat kesimpulan, contoh hitung, dan jebakannya. Di dalam catatan, kata rumus bergaris putus-putus juga bisa diketuk.</p>
+    ${Object.entries(groups).map(([cat, ids]) => `<h2 class="sectiontitle">${esc(cat)}</h2>
+      <div class="fxlist">${ids.map((id) => `<details class="card fxitem" id="fx-${id}" ${open === id ? 'open' : ''}>
+        <summary><span class="fxt">${esc(FX[id].name)}${FX[id].abbr ? ` <span class="chip">${esc(FX[id].abbr)}</span>` : ''}</span>${fxEq(FX[id])}</summary>
+        <div class="fxbody">${fxCard(id, { noEq: true })}</div></details>`).join('')}</div>`).join('')}`);
+  if (open) { const el = document.getElementById('fx-' + open); if (el) requestAnimationFrame(() => { el.scrollIntoView({ block: 'start' }); el.classList.add('flash'); }); }
+});
+
 /* ================= Halaman: Changelog ================= */
 route(/^#\/changelog$/, () => {
   mount(topbar('Versi & Changelog') + `
@@ -698,6 +788,7 @@ document.addEventListener('click', (e) => {
   if (act !== 'abbr') hideAbbr();
   switch (act) {
     case 'abbr': e.preventDefault(); e.stopPropagation(); if (t.classList.contains('on')) hideAbbr(); else showAbbr(t); break;
+    case 'fx': case 'fxopen': e.preventDefault(); openFx(t.dataset.id); break;
     case 'back': if (history.length > 1) history.back(); else go('#/'); break;
     case 'toggle': { if (sec.classList.contains('open')) closeSec(sec); else { openSec(sec, true); sec.scrollIntoView({ block: 'start' }); } break; }
     case 'bm': {
@@ -779,7 +870,7 @@ document.addEventListener('input', (e) => {
   if (t.dataset.act === 'range') { settings[t.dataset.k] = +t.value; saveSettings(); const s = t.closest('.row').querySelector('small'); if (s) s.textContent = t.value + 'px'; }
 });
 $('#sheet').addEventListener('click', (e) => { if (e.target.id === 'sheet' || e.target.closest('a')) closeSheet(); });
-window.addEventListener('scroll', hideAbbr, { passive: true });
+window.addEventListener('scroll', onScrollPop, { passive: true });
 window.addEventListener('hashchange', hideAbbr);
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') { closeSheet(); hideAbbr(); }

@@ -1,8 +1,8 @@
 /* Service worker Belajar IKM — offline + pembaruan. Naikkan VERSION setiap rilis. */
-const VERSION = '1.1.0';
+const VERSION = '1.2.0';
 const CACHE = 'belajar-ikm-' + VERSION;
 const CORE = [
-  './', 'index.html', 'app.css?v=1.1.0', 'glossary.js?v=1.1.0', 'app.js?v=1.1.0', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png',
+  './', 'index.html', 'app.css?v=1.2.0', 'glossary.js?v=1.2.0', 'formulas.js?v=1.2.0', 'app.js?v=1.2.0', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png',
   'content/panduan.md', 'content/posttest-hy.md', 'content/posttest-lengkap.md', 'content/tulis-hy.md', 'content/tulis-lengkap.md',
   'content/tulis-template.md', 'content/lisan-hy.md', 'content/lisan-lengkap.md', 'content/lisan-banksoal.md',
   'https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js'
