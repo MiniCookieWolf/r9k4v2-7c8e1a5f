@@ -6,7 +6,11 @@ Aplikasi web untuk belajar efisien menghadapi ujian **Stase Ilmu Kesehatan Masya
 - **Posttest**: 6 CBD (Vital Statistik, Patient Safety, KIA-KB-Imunisasi, KLB & Wabah, DOTS/TB, PAK) + latihan soal dengan kunci.
 - **Ujian Tulis**: analisis profil puskesmas: alur, angka ideal, rumus, template (ketik ulang + scan), USG/PAHO/fishbone/RUK.
 
-**Buka aplikasi:** https://koastungkare-hue.github.io/belajar-ikm/
+**Buka aplikasi:** setelah GitHub Pages aktif → `https://<user>.github.io/belajar-ikm/` (lihat `HANDOFF.md` di paket handoff). Salinan aktif saat ini: https://claude.ai/artifact/9hecEUtUMdSdgtQCNQA2bS
+
+**Jalankan lokal:** `python -m http.server 8777` lalu buka http://localhost:8777
+
+**Buat PDF rangkuman:** buka `cetak.html` lewat server lokal → Print → Save as PDF (A4).
 
 ## Fitur
 - Beranda "Fokus sekarang" (ujian terdekat + hitung mundur + langkah berikutnya)
