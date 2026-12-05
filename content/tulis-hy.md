@@ -4,19 +4,23 @@ tags:
   - high-yield
   - analisis-profil-puskesmas
   - IKM-PBL3-K6
-jadwal: "Senin, 14 Desember 2026, 07.00–10.00, D202 (PIC dr. Kenvin) — K5: durasi 3 jam, folio"
+jadwal: "Senin, 14 Desember 2026, 07.00–10.00, D202 (Offline · 3 jam · Open Book · Folio Bergaris)"
 ---
 
 # 02a — UJIAN TULIS: High Yield (Analisis Profil Puskesmas)
 
-> Soal = **profil puskesmas sesuai preceptor**. Kerjakan mengikuti template (`02c`). Langkah lengkap + contoh ada di `02b`.
+> **Teknis Resmi (Pengarahan):**
+> - **Offline, durasi 3 jam, OPEN BOOK penuh** — boleh membawa **laptop**, HP, dan **catatan apa pun** (cetak maupun digital). Profil Puskesmas dibagikan lewat WA; **sangat disarankan membawa laptop** karena profil berlembar-lembar dan sulit dibaca lewat HP.
+> - **Profil Puskesmas RANDOM** (bukan profil puskesmas tempat stase sendiri). Saat ujian dikeluarkan **3 profil** sesuai pembimbing masing-masing (mahasiswa di bawah satu pembimbing mengerjakan 1 profil yang sama walau dari 2 puskesmas berbeda).
+> - **Format & media:** sama seperti **Lokakarya IKM Blok 27–28**, ditulis tangan di **kertas folio bergaris** (bukan kertas SOCA). Template rinci ada di `02c`, langkah lengkap + contoh di `02b`.
+> - **Tidak dipresentasikan & tidak dibawa pulang:** kertas folio dikumpulkan dan **disimpan di bagian IKM**. Pembimbing menilai hasil folio untuk nilai ujian tulis, lalu saat hari-H **Ujian Lisan** penguji membawa dan membagikan kembali folio tersebut untuk dibaca & ditanya-jawab satu-satu.
 
-## 1. Alur besar (hafal urutannya)
+## 1. Alur besar (hafal urutannya — ditanyakan ulang di Ujian Lisan!)
 
 ```
 A. GEOGRAFI (11 poin) → B. DEMOGRAFI (10 poin) → C. SOSIAL-EKONOMI (5 poin) → D. DATA KHUSUS (SDM, sarana, prasarana, UKBM)
 → E. MASALAH KESEHATAN (10 penyakit terbanyak → PAHO)  +  MASALAH PELAYANAN KESEHATAN (tabel target–sasaran–cakupan–kesenjangan)
-→ PRIORITAS (USG) → FISHBONE (Manusia, Metode, Sarana, Dana, Lingkungan) → ALTERNATIF → PEMECAHAN TERPILIH → RUK/POA → EVALUASI
+→ PRIORITAS (USG) → AKAR MASALAH (FISHBONE: Manusia, Metode, Sarana, Dana, Lingkungan) → ALTERNATIF → PEMECAHAN TERPILIH → RUK/POA → EVALUASI
 ```
 
 ## 2. Angka ideal & rumus (WAJIB HAFAL)

@@ -4,20 +4,24 @@ tags:
   - high-yield
   - CBD
   - IKM-PBL3-K6
-jadwal: "Jumat, 11 Desember 2026, 13.00–14.00, D202 (PIC dr. Kenvin)"
+jadwal: "Jumat, 11 Desember 2026, 13.00–14.00, D202 (Offline · PIC dr. Kenvin)"
 ---
 
 # 01a — POSTTEST: Catatan High Yield
 
-> **Format:** 6 soal, **1 CBD = 1 soal**. CBD yang diujikan adalah 6 CBD Maranatha (minggu 1–2):
+> **Format & Teknis Resmi (Pengarahan):** dilaksanakan **offline** (bukan online), **6 soal** seperti pre-test (**1 CBD = 1 soal**), soal dipilih oleh dr. Ivone dari bank soal CBD (pengingat biasanya dikirim Rabu/Kamis di grup; penanggung jawab dr. Kenvin).
+>
+> **Kisi-kisi khusus 2 soal dari Dr. dr. Cindra (disampaikan langsung saat pengarahan):**
+> - **Vital Statistik:** **AKI** (Angka Kematian Ibu), **AKB** (Angka Kematian Bayi), **ASFR**, perbedaan **prevalensi vs insidensi**, dan **piramida penduduk**.
+> - **Program Penanggulangan TB Nasional:** perbedaan **penemuan TB aktif vs pasif**, alur **investigasi kontak**, serta **indikator program TB** (**case detection rate / CDR**, **cure rate**, dll.).
 >
 > | # | CBD | Preceptor | Inti soal yang paling mungkin |
 > |---|---|---|---|
-> | 1 | **Vital Statistik** | Dr. dr. Cindra | Hitung & interpretasi CBR/GFR/ASFR/TFR, CDR/ASDR/IMR/MMR, insidensi/prevalensi, DR, sex ratio, piramida |
+> | 1 | **Vital Statistik** | Dr. dr. Cindra | ⭐ **AKI, AKB, ASFR, prevalensi vs insidensi, piramida penduduk** (+ CBR/GFR/TFR, CDR/ASDR, DR, sex ratio) |
 > | 2 | **Patient Safety** | dr. July Ivone | Kasus insiden → termasuk PS? jenis insiden (KTD/KNC/KTC/KPC/sentinel)? strategi pencegahan? tindakan ke pasien/keluarga? |
 > | 3 | **KIA, KB, Imunisasi** | dr. Dani | Kasus (IMS remaja, KB pascasalin, pranikah, tetanus/PD3I) → penjelasan, data epid, pencegahan |
 > | 4 | **KLB & Wabah** | dr. Dani | KLB atau wabah? (7 kriteria) → upaya preventif-promotif → langkah penanggulangan |
-> | 5 | **DOTS & Sistem Pelaporan TB** | Dr. dr. Cindra | Klasifikasi pasien, regimen, follow-up, PMO, CDR/CNR, TSR, penemuan aktif-pasif, investigasi kontak, *missing cases* |
+> | 5 | **DOTS & Sistem Pelaporan TB** | Dr. dr. Cindra | ⭐ **Penemuan aktif vs pasif, investigasi kontak, indikator program (CDR, cure rate, CNR, TSR)** (+ klasifikasi, regimen, follow-up, PMO, *missing cases*) |
 > | 6 | **Penyakit Akibat Kerja** | dr. July Ivone | Termasuk PAK? 7 langkah diagnosis, diagnosis, penyebab (golongan bahaya), pencegahan/pengendalian |
 >
 > **Strategi jawab:** Definisi → identifikasi/klasifikasi → hitung (rumus lengkap + angka + satuan) → **interpretasi kalimat** → upaya (promotif-preventif-kuratif-rehabilitatif / pencegahan primer-sekunder-tersier).

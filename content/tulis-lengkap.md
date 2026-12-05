@@ -15,10 +15,13 @@ tags:
 
 ---
 
-## 0. Persiapan sebelum ujian
-- **Kerja kelompok (sistem K5):** 5 soal utama dibagi (A1–5, A6–11, B1–5, B6–10, C, D, E), 1 soal untuk 2 orang; **soal fishbone/USG dikerjakan masing-masing**. Kerjakan di GDocs bersama, lalu semua menyalin. **Semua anggota menulis semua soal.**
-- Bawa pulpen, tipe-X, penggaris, laptop. Folio dari TU (bila ditulis dari rumah: folio ber-cap TU, 7 baris atas kosong untuk soal).
-- **Format bisa berubah saat ujian.** Pahami alurnya; jangan bergantung pada isian dari rumah.
+## 0. Persiapan & teknis resmi ujian tertulis (Pengarahan)
+- **Format resmi:** **offline, 3 jam, OPEN BOOK penuh**, tata cara penulisan seperti **Lokakarya IKM Blok 27–28**, ditulis di **kertas folio bergaris** (bukan kertas SOCA).
+- **Profil Puskesmas RANDOM:** dibagikan saat ujian lewat WA (bukan profil puskesmas stase sendiri; hanya 3 profil sesuai pembimbing masing-masing).
+- **Perlengkapan:** **wajib/sangat disarankan bawa laptop** (karena profil puskesmas berlembar-lembar dan susah dibaca di HP), HP, **catatan apa pun boleh dibawa** (cetak/digital), pulpen, tipe-X, penggaris, kalkulator.
+- **Alur wajib yang dinilai & diuji ulang di lisan:** analisis data → identifikasi masalah pelayanan kesehatan & masalah kesehatan → prioritas dengan **USG** → akar masalah dengan **Fishbone** → rencana penyelesaian masalah (**POA/RUK**).
+- **Penyimpanan berkas:** setelah selesai, lembar folio **dikumpulkan dan disimpan di bagian IKM** (tidak dibawa pulang dan tidak dipresentasikan). Pembimbing menilai untuk nilai ujian tulis, lalu penguji membawanya saat **Ujian Lisan** sebagai bahan tanya-jawab pembuka.
+- *Catatan tambahan dari K5:* tetap pahami seluruh alur sendiri (jangan hanya menyalin), karena saat ujian lisan setiap mahasiswa ditanya satu-satu mengenai hasil folio-nya.
 
 ---
 

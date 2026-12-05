@@ -4,19 +4,25 @@ tags:
   - SOCA
   - high-yield
   - IKM-PBL3-K6
-jadwal: "Senin–Jumat, 30 Nov – 4 Des 2026 (sesuai jadwal)"
+jadwal: "Mulai Senin, 14–18 Desember 2026 (Offline di kampus · sesuai jadwal · setelah ujian tulis)"
 ---
 
 # 03a — UJIAN LISAN: High Yield
 
-> **Dasar prioritas:** frekuensi kemunculan topik di ±40 set RI senior (RI IKM Gabungan hlm 102–247 + `RI IKM.docx` + recall K5 di dokumen kelompok senior):
-> **Penelitian/KTI (123×) › Posyandu (96) › Imunisasi (94) › TB (85) › Cakupan (77) › KB (71) › Rujukan (60) › AKI (55) › PAK (52) › BPJS (43) › Masalah kesehatan/pelayanan (67) › KMS (34) › Jamban (30) › KLB (29) › Diare/LINTAS (26–27) › Prolanis (25) › Piramida (22) › ANC (22)**
+> **Teknis & Alur Resmi (Pengarahan):**
+> - Dilaksanakan **offline di kampus** setelah Ujian Tertulis (mulai Senin atau hari-hari berikutnya sesuai jadwal; datang sesuai jadwal ujian lisan saja). Mahasiswa masuk ke ruangan-ruangan kecil dan diuji **satu-satu**.
+> - **Pertanyaan pembuka (wajib dikuasai):** penguji membawa **lembar folio hasil ujian tertulis** (disimpan di IKM & dibagikan saat ujian) → **bukan presentasi**, melainkan penguji membaca hasilmu lalu tanya-jawab: **analisis data → masalah pelayanan kesehatan & masalah kesehatan → alasan memilih masalah tersebut → cara hitung cakupan program → prioritas USG → akar masalah Fishbone → rencana penyelesaian (POA/RUK)**.
+> - **Pertanyaan lanjutan (IKM umum, CBD, referat):**
+>   - **dr. July Ivone:** *Patient Safety*, **K3 / PAK**, **Five Level of Prevention** (+ aplikasinya), **ASFR & AKI** (+ cara hitung), KMS/stunting, diare, filariasis.
+>   - **dr. Dani:** **BPJS Kesehatan** (**kelas-kelasnya** & prinsip: nirlaba, portabilitas, dll.), **Safe Motherhood & ANC 10T**, **KB** (**MKJP/Non-MKJP**, **IUD *medicated* vs *non-medicated***), **Five Star Doctor + 2 tambahannya di Indonesia**, KLB/wabah, Posyandu.
+>   - **Topik umum ditekankan pembimbing:** **Posyandu & KMS**, **stunting 1000 HPK (spesifik vs sensitif)**, **defisiensi mikronutrien (Vit A, Fe, Yodium: dampak & pencegahan)**, **3M Plus DBD**, **Transformasi Layanan Primer (ILP)**, serta materi **CBD & referat**.
 >
-> Penguji di SOCA **bukan preceptor sendiri**, jadi semua gaya dokter perlu dipelajari.
+> **Dasar prioritas RI senior (±40 set RI):**
+> **Penelitian/KTI (123×) › Posyandu (96) › Imunisasi (94) › TB (85) › Cakupan (77) › KB (71) › Rujukan (60) › AKI (55) › PAK (52) › BPJS (43) › Masalah kesehatan/pelayanan (67) › KMS (34) › Jamban (30) › KLB (29) › Diare/LINTAS (26–27) › Prolanis (25) › Piramida (22) › ANC (22)**
 
 ---
 
-## ⭐ TOP 1 — Penelitian/KTI kamu (pembuka hampir semua penguji)
+## ⭐ TOP 1 — Penelitian/KTI kamu (sering ditanya sebagai pembuka/lanjutan)
 Siapkan jawaban 1 menit untuk tiap butir:
 1. **Judul, latar belakang singkat, tujuan.**
 2. **Desain:** mis. *observasional analitik, pendekatan cross-sectional*. **Kenapa?** Tidak ada intervensi/perlakuan (observasional), mencari **hubungan** variabel (analitik), variabel bebas & terikat diukur **sekali pada waktu yang sama** (cross-sectional).
@@ -36,9 +42,10 @@ Siapkan jawaban 1 menit untuk tiap butir:
 
 ---
 
-## ⭐ TOP 2 — Masalah kesehatan vs masalah pelayanan kesehatan
+## ⭐ TOP 2 — Analisis Folio Ujian Tulis: Masalah kesehatan vs masalah pelayanan kesehatan (pembuka wajib!)
+- **Pertanyaan awal penguji dari folio:** *"Apa itu masalah pelayanan kesehatan? Apa masalah kesehatan? Kenapa kamu pilih masalah pelayanan yang ini? Bagaimana cara hitung cakupan programnya? Bagaimana alur USG → Fishbone → POA-nya?"*
 - **Masalah kesehatan:** keadaan/penyakit yang mengganggu derajat kesehatan individu, kelompok, masyarakat sehingga perlu ditangani (contoh: hipertensi, ISPA, diare = 10 penyakit terbanyak). **Cara menentukan:** data morbiditas/mortalitas → prioritas **PAHO (M × S × V × C)**.
-- **Masalah pelayanan kesehatan:** **kesenjangan** antara **cakupan** (kenyataan) dengan **target** (harapan) program puskesmas (contoh: K4 81,5% vs 100%). **Cara menentukan:** hitung cakupan = pencapaian/sasaran × 100% → kesenjangan = cakupan − target → **negatif = masalah** → prioritas **USG** → **fishbone** → alternatif → pemecahan terpilih → RUK/POA.
+- **Masalah pelayanan kesehatan:** **kesenjangan** antara **cakupan** (kenyataan) dengan **target** (harapan) program puskesmas (contoh: K4 81,5% vs 100%). **Cara menentukan:** hitung **cakupan = pencapaian ÷ sasaran × 100%** → **kesenjangan = cakupan − target** → **negatif = masalah** → prioritas **USG** → akar masalah **Fishbone** (Manusia, Metode, Sarana, Dana, Lingkungan) → alternatif → pemecahan terpilih → **POA/RUK**.
 - **Kenapa cakupan > 100%?** Sasaran hasil estimasi/proyeksi, pasien luar wilayah, pencatatan ganda.
 
 ## ⭐ TOP 3 — Pencegahan 3 level (Leavell & Clark: 5 level)
@@ -74,7 +81,11 @@ Faktor individu ditanya karena dapat **memperberat atau menjadi penyebab alterna
 - **SJSN** (UU 40/2004): tata cara penyelenggaraan jaminan sosial oleh BPJS. **BPJS** (UU 24/2011): **BPJS Kesehatan** (beroperasi **1 Januari 2014**, dari PT Askes) & **BPJS Ketenagakerjaan** (dari PT Jamsostek, bertransformasi 1 Jan 2014, **beroperasi penuh 1 Juli 2015**).
 - **3 asas:** kemanusiaan, manfaat, keadilan sosial bagi seluruh rakyat Indonesia.
 - **9 prinsip:** **gotong royong, nirlaba, keterbukaan, kehati-hatian, akuntabilitas, portabilitas, kepesertaan wajib, dana amanah, hasil pengelolaan dana untuk pengembangan program & kepentingan peserta.**
-- **Pembiayaan (sumber dana) JKN:** **iuran** peserta (prinsip gotong royong & wajib): **PBI** dibayar pemerintah (fakir miskin & tidak mampu) vs **non-PBI** (PPU: 5% gaji, 4% pemberi kerja + 1% pekerja; PBPU & bukan pekerja: bayar sendiri).
+- **Kelas-kelas & pembiayaan (iuran) BPJS Kesehatan:**
+  - **PBI** (fakir miskin/tidak mampu): dibayar pemerintah (Rp 42.000/org/bln) → hak rawat inap **Kelas III**.
+  - **Non-PBI — PPU** (PNS/TNI/Polri/swasta): iuran **5% gaji** (4% pemberi kerja + 1% pekerja, batas atas upah Rp 12 juta); hak **Kelas I** (pejabat/PNS gol. III–IV atau upah > Rp 4 juta) dan **Kelas II** (PNS gol. I–II atau upah ≤ Rp 4 juta).
+  - **Non-PBI — PBPU & BP (mandiri, Perpres 64/2020):** **Kelas I** Rp 150.000/org/bln · **Kelas II** Rp 100.000/org/bln · **Kelas III** Rp 42.000/org/bln (peserta bayar **Rp 35.000**, subsidi pemerintah Rp 7.000).
+  - 🆕 **KRIS (Kelas Rawat Inap Standar, Perpres 59/2024):** kelas 1/2/3 rawat inap RS secara bertahap diseragamkan menjadi 1 standar ruang rawat inap (12 kriteria), tanpa mengubah layanan FKTP.
 - **Pembayaran ke faskes:** **FKTP (puskesmas, klinik, DPP) → kapitasi** (dibayar di muka per bulan × jumlah peserta terdaftar, tanpa melihat jumlah kunjungan; kini **kapitasi berbasis kinerja/KBK**) + non-kapitasi (persalinan, ambulans, Prolanis lab, dll.). **FKRTL (RS) → INA-CBGs** (paket tarif berdasarkan kelompok diagnosis & prosedur).
 - **BPJS Ketenagakerjaan (5+1 program):** **JKK** (kecelakaan kerja, **termasuk PAK**; iuran pemberi kerja), **JKM** (kematian), **JHT** (hari tua), **JP** (pensiun), **JKP** (jaminan kehilangan pekerjaan, sejak 2021). Penerima upah: JKK & JKM dibayar pemberi kerja; JHT & JP iuran bersama.
 - **UHC:** cakupan kesehatan semesta, mis. kepesertaan JKN ≥ 95–98% penduduk.
@@ -108,12 +119,25 @@ KLB = peningkatan kesakitan/kematian **bermakna epidemiologis** di wilayah & wak
 ## ⭐ TOP 13 — Statistik vital & demografi (dr. Cindra & dr. July)
 Rumus CBR, GFR, ASFR (i 1–7 = 15–19 … 45–49), TFR, CDR, ASDR, IMR, MMR, CFR, insidensi vs prevalensi → lihat `01a` tabel. **Piramida:** ekspansif/konstriktif/stasioner; fungsi = gambaran struktur umur & jenis kelamin untuk perencanaan program. **Bonus demografi** & risiko ageing population.
 
-## ⭐ TOP 14 — Anemia & suplementasi
-- **TTD** (60 mg besi elemental + 400 mcg asam folat): **bumil 1 tablet/hari min. 90 tablet** selama hamil (Fe1 = 30 tablet, Fe3 = 90 tablet); **remaja putri (12–18 th) 1 tablet/minggu (52/th)**; catin; ibu nifas 40 hari. Anemia bumil: Hb < 11 g/dL (TM1 & TM3), < 10,5 (TM2).
-- **Vitamin A** (Februari & Agustus): bayi 6–11 bln **biru 100.000 IU** (1x), balita 12–59 bln **merah 200.000 IU** (2x/th), **ibu nifas** merah 2 kapsul (segera + 24 jam). Defisiensi → XN (buta senja) → X1A/X1B (bercak Bitot) → X2 → X3 (keratomalasia).
-- **GAKY** → garam beryodium, kapsul yodium di daerah endemis. **4 masalah gizi utama:** KEP (gizi kurang/buruk), anemia gizi besi, KVA, GAKY.
+## ⭐ TOP 14 — Defisiensi mikronutrien (Fe, Vitamin A, Yodium): dampak & pencegahan
+- **Defisiensi Fe (Anemia Gizi Besi):**
+  - *Dampak:* 5L, konsentrasi & produktivitas turun; pada bumil → **perdarahan pascasalin (penyebab utama AKI), BBLR, prematur, PJT, risiko stunting**. Anemia bumil: Hb < 11 g/dL (TM1 & TM3), < 10,5 (TM2).
+  - *Pencegahan:* **TTD** (60 mg besi elemental + 400 mcg asam folat) → **bumil 1 tab/hari min. 90 tab** (Fe1 = 30, Fe3 = 90); **remaja putri (12–18 th) 1 tab/minggu (52/th)**; catin; nifas 40 hari; pangan kaya besi + vit C; fortifikasi tepung; obat cacing.
+- **Defisiensi Vitamin A (KVA):**
+  - *Dampak:* **xeroftalmia** (XN buta senja → X1A xerosis konjungtiva → X1B bercak Bitot → X2 xerosis kornea → X3 keratomalasia → **kebutaan**), imunitas turun (rentan campak/diare/ISPA), pertumbuhan terhambat.
+  - *Pencegahan:* **kapsul Vitamin A** (Februari & Agustus): bayi 6–11 bln **biru 100.000 IU** (1×), balita 12–59 bln **merah 200.000 IU** (2×/th), **ibu nifas** merah 2 kapsul (segera + 24 jam); ASI eksklusif; pangan kaya vit A; fortifikasi minyak goreng.
+- **Defisiensi Yodium (GAKY):**
+  - *Dampak:* **gondok**, hipotiroidisme, penurunan **IQ**, **kretinisme** (cacat tumbuh & mental permanen), keguguran/BBLR pada bumil.
+  - *Pencegahan:* **garam beryodium** (30–80 ppm KIO₃), pangan laut, kapsul yodium di daerah endemis berat, skrining **SHK** BBL 48–72 jam.
+- **4 masalah gizi utama:** KEP (gizi kurang/buruk), anemia gizi besi, KVA, GAKY.
 
 ## ⭐ TOP 15 — Filariasis, DBD, HIV (cepat)
 - **Filariasis:** *W. bancrofti* (90%), *B. malayi*, *B. timori*; vektor nyamuk (Culex, Mansonia, Anopheles, Aedes). **BELKAGA** (Bulan Eliminasi Kaki Gajah) **Oktober**: **POPM** DEC + albendazol (± ivermectin = IDA), usia **2–70 th**, **5 tahun berturut-turut**; ditunda: < 2 th, hamil, sakit berat, epilepsi, gizi buruk, demam tinggi. Keberhasilan: cakupan POPM ≥ 65% penduduk total, **TAS** (*Transmission Assessment Survey*) lulus → eliminasi.
 - **DBD:** **PSN 3M Plus** (menguras, menutup, mendaur ulang + ikan pemakan jentik, larvasida, kelambu, repelen, kasa, tidak menggantung baju), **Jumantik** (1 rumah 1 jumantik), **ABJ ≥ 95%**, fogging fokus hanya bila ada kriteria, vaksin dengue (Qdenga). Program puskesmas: P2M + kesling + promkes.
 - **HIV:** **ABCDE** (Abstinence, Be faithful, Condom, Don't use drugs, Education/Equipment steril); triple eliminasi bumil (HIV, sifilis, HepB); ARV **seumur hidup**; target **95-95-95**.
+
+## ⭐ TOP 16 — Five Star Doctor (+ 2 tambahan Indonesia) & Transformasi Layanan Primer (ILP)
+- **Five Star Doctor (WHO):** (1) ***Care provider***, (2) ***Decision maker***, (3) ***Communicator***, (4) ***Community leader***, (5) ***Manager***.
+- **+ 2 tambahan di Indonesia (*Seven Star Doctor* — sering ditanya dr. Dani):** (6) ***Researcher*** (peneliti / pembelajar sepanjang hayat) dan (7) ***Iman & Takwa / Faith & Piety (IMTAQ)*** (berketuhanan, bermoral & beretika).
+- **Transformasi Layanan Primer — ILP (KMK 2015/2023):** pelayanan puskesmas berbasis **5 klaster siklus hidup** + jejaring Pustu (1/desa) & Posyandu (dusun/RW) + PWS digital & kunjungan rumah:
+  - **Klaster 1:** Manajemen · **Klaster 2:** Ibu & Anak · **Klaster 3:** Usia Dewasa & Lansia · **Klaster 4:** Penanggulangan Penyakit Menular (surveilans, KLB, kesling, P2M) · **Klaster 5:** Lintas Klaster (UGD, lab, farmasi, rawat inap, gigi).

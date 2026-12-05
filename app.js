@@ -2,8 +2,18 @@
 'use strict';
 
 /* ================= Versi & changelog ================= */
-const APP_VERSION = '1.2.0';
+const APP_VERSION = '1.3.0';
 const CHANGELOG = [
+  {
+    version: '1.3.0', date: '2026-12-05', title: 'Penyesuaian Pengarahan Resmi Ujian Akhir',
+    items: [
+      'Urutan & jadwal ujian diperbarui sesuai pengarahan resmi (semua offline): Posttest (Jum, 11 Des) → Ujian Tertulis (Sen, 14 Des) → Ujian Lisan (mulai Sen, 14–18 Des, sesuai jadwal).',
+      'Ujian Tertulis: ditambahkan teknis resmi Open Book penuh (boleh bawa laptop, HP, catatan apa pun), profil Puskesmas random dibagikan via WA, tulis di folio bergaris (format Lokakarya Blok 27–28), dan folio disimpan IKM untuk tanya-jawab di Ujian Lisan.',
+      'Posttest: ditambahkan kisi-kisi 2 soal dari Dr. dr. Cindra — Vital Statistik (AKI, AKB, ASFR, prevalensi vs insidensi, piramida penduduk) dan Program TB Nasional (penemuan aktif vs pasif, investigasi kontak, CDR, cure rate).',
+      'Ujian Lisan: alur pembuka berbasis lembar folio analisis profil + materi tambahan yang ditekankan penguji — Seven Star Doctor (Five Star Doctor + 2 tambahan di Indonesia: Researcher & IMTAQ), kelas-kelas BPJS Kesehatan (Kelas I/II/III + KRIS), dampak & pencegahan defisiensi mikronutrien (Vit A, Fe, Yodium), serta Transformasi Layanan Primer (ILP).',
+      'Bank soal & flashcard diperbarui dengan tanda ★ untuk kisi-kisi pengarahan, ditambah checklist administrasi selesai stase (kuitansi BLUD, surat tanda serah terima barang, pengembalian berkas IKM).'
+    ]
+  },
   {
     version: '1.2.0', date: '2026-12-02', title: 'Rumus IKM & tampilan HP',
     items: [
@@ -56,44 +66,47 @@ const DOCS = {
 const CODE2DOC = Object.fromEntries(Object.entries(DOCS).map(([id, d]) => [d.code, id]));
 
 const EXAMS = {
-  lisan: {
-    name: 'Ujian Lisan', sub: 'SOCA · penguji bukan preceptor sendiri', color: 'var(--lisan)', soft: 'var(--lisan-soft)', hex: '#7a3fb3',
-    defStart: '2026-11-30', defEnd: '2026-12-04', when: 'Sen–Jum · sesuai jadwal', icon: 'mic',
-    goals: ['Jelaskan penelitian/KTI sendiri: desain, alasan, uji statistik, kaitkan ke pencegahan 3 level.',
-      'Masalah kesehatan vs masalah pelayanan kesehatan, cakupan & kesenjangan.',
-      'Posyandu, KMS & stunting, KIA (AKI, ANC 10T), imunisasi, KB.',
-      'TB, diare (LINTAS), KLB vs wabah, PAK 7 langkah, BPJS (asas, prinsip, pembiayaan).'],
-    steps: [
-      { doc: 'lisan-hy', label: 'Baca High Yield', hint: '15 topik paling sering ditanya, urut frekuensi RI' },
-      { deck: 'lisan', label: 'Latihan Flashcard Bank Soal', hint: 'Jawab lisan ≤ 1 menit, per dokter' },
-      { doc: 'lisan-lengkap', label: 'Perdalam: Catatan Lengkap', hint: 'Materi komprehensif per topik' },
-      { doc: 'lisan-banksoal', label: 'Lihat Bank Soal (tabel)', hint: 'Semua soal per penguji + rujukan jawaban' }
-    ]
-  },
   posttest: {
-    name: 'Posttest', sub: '6 soal · 1 soal per CBD', color: 'var(--post)', soft: 'var(--post-soft)', hex: '#c2570c',
-    defStart: '2026-12-11', defEnd: '2026-12-11', when: '13.00–14.00 · D202', icon: 'check',
-    goals: ['Vital statistik: semua rumus + interpretasi.', 'Patient safety: jenis insiden & SKP.',
-      'KIA-KB-Imunisasi, KLB & wabah (7 kriteria).', 'DOTS/TB: klasifikasi, regimen, CDR/CNR/TSR; PAK 7 langkah.'],
+    name: 'Posttest', sub: 'Offline · 6 soal (1 soal per CBD)', color: 'var(--post)', soft: 'var(--post-soft)', hex: '#c2570c',
+    defStart: '2026-12-11', defEnd: '2026-12-11', when: '13.00–14.00 · D202 · Offline', icon: 'check',
+    goals: ['Vital statistik: AKI, AKB, ASFR, prevalensi vs insidensi, piramida penduduk + interpretasi.',
+      'Program TB Nasional: penemuan aktif vs pasif, investigasi kontak, indikator CDR & cure rate.',
+      'Patient safety (jenis insiden & SKP) dan K3/PAK (7 langkah diagnosis).',
+      'KIA-KB-Imunisasi dan KLB vs wabah (7 kriteria).'],
     steps: [
-      { doc: 'posttest-hy', label: 'Baca High Yield 6 CBD', hint: 'Rumus, jebakan, jawaban baku' },
+      { doc: 'posttest-hy', label: 'Baca High Yield 6 CBD', hint: 'Kisi-kisi pengarahan, rumus, jebakan, jawaban baku' },
       { deck: 'posttest', label: 'Kerjakan Latihan Soal', hint: 'Soal hitungan & kasus + kunci' },
       { doc: 'posttest-lengkap', label: 'Perdalam: Catatan Lengkap', hint: 'Variasi kasus CBD semua kelompok' }
     ]
   },
   tulis: {
-    name: 'Ujian Tulis', sub: 'Analisis profil puskesmas · folio · 3 jam', color: 'var(--tulis)', soft: 'var(--tulis-soft)', hex: '#1f5fae',
-    defStart: '2026-12-14', defEnd: '2026-12-14', when: '07.00–10.00 · D202', icon: 'pen',
-    goals: ['Hafal alur A→E + angka ideal & rumus.', 'Bisa menulis kesimpulan tiap poin, termasuk data “tidak tercantum”.',
-      'Tabel cakupan–target–kesenjangan, USG, PAHO, fishbone, RUK.'],
+    name: 'Ujian Tulis', sub: 'Offline · Open Book · profil random · folio · 3 jam', color: 'var(--tulis)', soft: 'var(--tulis-soft)', hex: '#1f5fae',
+    defStart: '2026-12-14', defEnd: '2026-12-14', when: '07.00–10.00 · D202 · Open Book', icon: 'pen',
+    goals: ['Bawa laptop (profil dibagikan via WA), HP, & catatan; tulis di kertas folio bergaris.',
+      'Kuasai alur: analisis data → masalah pelayanan & kesehatan → USG → Fishbone → POA/RUK.',
+      'Pahami alasan di balik tiap angka & pilihan prioritas (folio disimpan IKM untuk Ujian Lisan).'],
     steps: [
-      { doc: 'tulis-hy', label: 'Baca High Yield', hint: 'Alur, angka ideal, rumus, jebakan, checklist' },
+      { doc: 'tulis-hy', label: 'Baca High Yield', hint: 'Teknis open book, alur, angka ideal, rumus, jebakan' },
       { doc: 'tulis-template', label: 'Pelajari Template', hint: 'Template asli diketik ulang + scan' },
       { doc: 'tulis-lengkap', label: 'Perdalam: Catatan Lengkap', hint: 'Langkah demi langkah + contoh jawaban' }
     ]
+  },
+  lisan: {
+    name: 'Ujian Lisan', sub: 'Offline · berbasis folio ujian tulis + IKM umum', color: 'var(--lisan)', soft: 'var(--lisan-soft)', hex: '#7a3fb3',
+    defStart: '2026-12-14', defEnd: '2026-12-18', when: 'Mulai Sen, 14 Des · sesuai jadwal', icon: 'mic',
+    goals: ['Pertahankan folio ujian tulis: masalah pelayanan vs kesehatan, cakupan, USG, Fishbone, POA.',
+      'dr. Ivone: Patient Safety, K3/PAK, Five Level of Prevention (+ aplikasi), ASFR & AKI.',
+      'dr. Dani: BPJS Kesehatan (kelas & prinsip), Safe Motherhood, 10T ANC, KB (MKJP/IUD), Seven Star Doctor.',
+      'Umum: Posyandu & KMS, stunting 1000 HPK (spesifik/sensitif), defisiensi Vit A/Fe/Yodium, 3M Plus DBD, ILP.'],
+    steps: [
+      { doc: 'lisan-hy', label: 'Baca High Yield', hint: 'Alur folio + 16 topik paling sering ditanya' },
+      { deck: 'lisan', label: 'Latihan Flashcard Bank Soal', hint: 'Jawab lisan ≤ 1 menit, per dokter' },
+      { doc: 'lisan-lengkap', label: 'Perdalam: Catatan Lengkap', hint: 'Materi komprehensif per topik' },
+      { doc: 'lisan-banksoal', label: 'Lihat Bank Soal (tabel)', hint: 'Semua soal per penguji + rujukan jawaban' }
+    ]
   }
 };
-const EXAM_ORDER = ['lisan', 'posttest', 'tulis'];
+const EXAM_ORDER = ['posttest', 'tulis', 'lisan'];
 
 /* ================= Storage aman ================= */
 const store = {
