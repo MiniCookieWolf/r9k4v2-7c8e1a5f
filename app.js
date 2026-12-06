@@ -2,8 +2,17 @@
 'use strict';
 
 /* ================= Versi & changelog ================= */
-const APP_VERSION = '1.3.0';
+const APP_VERSION = '1.4.0';
 const CHANGELOG = [
+  {
+    version: '1.4.0', date: '2026-12-06', title: 'Narator Suara (TTS) Natural & Ringan',
+    items: [
+      'Fitur baru Narator Suara (TTS) ringan tanpa unduhan model: otomatis memilih suara Bahasa Indonesia paling natural yang tersedia di perangkat/browser (seperti Microsoft Gadis/Ardi Natural di Edge, Google Bahasa Indonesia di Chrome/Android, atau Damayanti di Safari).',
+      'Tombol “Jelaskan” di setiap bagian catatan, toolbar dokumen (“Jelaskan semua”), flashcard Ujian Lisan/Posttest, dan kartu Rumus IKM.',
+      'Mode “Jelaskan” mengubah catatan padat, tabel, simbol matematika, dan singkatan IKM (memakai Kamus Singkatan) menjadi penjelasan lisan yang mengalir natural; tersedia juga mode “Ringkas” untuk baca cepat.',
+      'Sorotan teks aktif otomatis mengikuti kalimat/poin/baris tabel yang sedang dijelaskan, plus kontrol pemutar mengambang (putar/jeda, maju/mundur poin, kecepatan 0,85×–1,5×, pilih suara, dan lanjut otomatis ke bagian berikutnya).'
+    ]
+  },
   {
     version: '1.3.0', date: '2026-12-05', title: 'Penyesuaian Pengarahan Resmi Ujian Akhir',
     items: [
@@ -167,7 +176,14 @@ const ICONS = {
   shuffle: '<path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>',
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
-  up: '<path d="M18 15l-6-6-6 6"/>'
+  up: '<path d="M18 15l-6-6-6 6"/>',
+  vol: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>',
+  play: '<polygon points="6 4 20 12 6 20 6 4"/>',
+  pause: '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>',
+  prev: '<polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/>',
+  next: '<polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/>',
+  close: '<path d="M18 6 6 18M6 6l12 12"/>',
+  tune: '<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/>'
 };
 const icon = (n, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
 
@@ -306,6 +322,7 @@ function fxCard(id, opts = {}) {
     ${f.ex ? `<div class="fxex"><b>Contoh hitung</b><p>${esc(f.ex)}</p></div>` : ''}
     ${f.std ? `<p><b>Standar / target:</b> ${esc(f.std)}</p>` : ''}
     ${f.notes && f.notes.length ? `<div class="fxnote"><b>Perhatikan</b><ul>${f.notes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+    ${window.IKM_TTS && window.IKM_TTS.supported ? `<div class="fxfoot"><button type="button" class="btn small" data-act="tts-fx" data-id="${esc(id)}">${icon('vol')} Jelaskan rumus</button></div>` : ''}
   </article>`;
 }
 function openFx(id) { if (FX[id]) { hideAbbr(); openSheet(FX[id].name, fxCard(id) + `<p class="foot"><a href="#/rumus/${id}">Lihat semua rumus IKM →</a></p>`); } }
@@ -561,8 +578,9 @@ function renderDoc(id, openSlug, h3slug) {
     <div class="docmeta">${ex ? `<a class="chip" href="#/ujian/${meta.exam}" style="background:${ex.soft};color:${ex.color}">${esc(ex.name)}</a>` : ''}
       <span class="chip">${p.done}/${p.total} bagian dipahami</span>${doc.meta.jadwal ? `<span class="chip">${esc(doc.meta.jadwal)}</span>` : ''}</div>
     ${doc.intro ? `<div class="card intro md">${renderMd(doc.intro)}</div>` : ''}
-    <div class="toolbar"><button class="btn small" data-act="expand">Buka semua</button><button class="btn small" data-act="collapse">Tutup semua</button>
-      <button class="btn small ghost" data-act="hidedone" aria-pressed="${settings.hideDone}">${settings.hideDone ? 'Tampilkan yang selesai' : 'Sembunyikan yang selesai'}</button></div>
+    <div class="toolbar"><button type="button" class="btn small" data-act="expand">Buka semua</button><button type="button" class="btn small" data-act="collapse">Tutup semua</button>
+      ${window.IKM_TTS && window.IKM_TTS.supported ? `<button type="button" class="btn small primary" data-act="tts-doc">${icon('vol')} Jelaskan semua</button>` : ''}
+      <button type="button" class="btn small ghost" data-act="hidedone" aria-pressed="${settings.hideDone}">${settings.hideDone ? 'Tampilkan yang selesai' : 'Sembunyikan yang selesai'}</button></div>
     <div id="secs" class="${hide}">${doc.sections.map((s, i) => secHtml(id, s, i)).join('')}</div>
     <p class="foot">${esc(meta.code)} · ${esc(meta.title)}</p></div>
     <aside class="toc card" aria-label="Daftar isi"><h4>Daftar isi</h4>${tocHtml}</aside>`);
@@ -581,9 +599,12 @@ function renderDoc(id, openSlug, h3slug) {
 }
 function secHtml(id, s, i) {
   const done = !!progress[key(id, s.slug)], bm = !!bookmarks[key(id, s.slug)];
+  const ts = window.IKM_TTS ? window.IKM_TTS.getState() : null;
+  const speaking = !!(ts && ts.state !== 'idle' && ts.docId === id && ts.slug === s.slug);
   return `<section class="card sec ${done ? 'done' : ''}" id="s-${s.slug}" data-slug="${s.slug}" data-doc="${id}" data-i="${i}">
-    <header><button class="title" data-act="toggle" aria-expanded="false"><span class="check" aria-hidden="true">${icon('check')}</span><span>${esc(s.title)}</span></button>
-      <button class="iconbtn ${bm ? 'on' : ''}" data-act="bm" aria-pressed="${bm}" aria-label="Bookmark">${icon('star')}</button>
+    <header><button type="button" class="title" data-act="toggle" aria-expanded="false"><span class="check" aria-hidden="true">${icon('check')}</span><span>${esc(s.title)}</span></button>
+      ${ts && ts.supported ? `<button type="button" class="iconbtn tts-btn" data-act="tts-sec" aria-pressed="${speaking}" aria-label="Jelaskan bagian ${esc(s.title)}" title="Jelaskan dengan suara">${icon('vol')}</button>` : ''}
+      <button type="button" class="iconbtn ${bm ? 'on' : ''}" data-act="bm" aria-pressed="${bm}" aria-label="Bookmark ${esc(s.title)}">${icon('star')}</button>
       ${icon('chev', 'chev')}</header>
     <div class="body"></div></section>`;
 }
@@ -648,7 +669,8 @@ function drawCard() {
       ? `<div class="md"><p><b>Jawaban ada di:</b> ${renderMd(c.a).replace(/^<p>|<\/p>\s*$/g, '')}</p></div>${pointerPreview(c.a)}`
       : `<div class="md">${renderMd(c.a)}</div>`;
     body = `<div class="stat"><span>Sisa <b>${queue.length}</b></span><span>Bisa <b>${session.right}</b></span><span>Diulang <b>${session.wrong}</b></span><span>Dikuasai total <b>${prog.done}/${prog.total}</b></span></div>
-      <article class="card fc"><div class="who"><span class="chip">${esc(c.who)}</span>${c.star ? '<span class="chip" style="background:var(--post-soft);color:var(--post)">★ sering</span>' : ''}</div>
+      <article class="card fc"><div class="who"><span class="chip">${esc(c.who)}</span>${c.star ? '<span class="chip" style="background:var(--post-soft);color:var(--post)">★ sering</span>' : ''}
+        ${window.IKM_TTS && window.IKM_TTS.supported ? `<button type="button" class="btn small ghost tts-fc" data-act="tts-card">${icon('vol')} ${session.shown ? 'Jelaskan jawaban' : 'Bacakan soal'}</button>` : ''}</div>
         <div class="q md">${renderMd(c.q)}</div>
         ${session.shown ? `<div class="a">${ans}</div>` : ''}</article>
       ${session.shown
@@ -729,6 +751,7 @@ route(/^#\/pengaturan$/, () => {
       <div class="row"><div class="t"><b>Mode fokus</b><small>Saat membuka satu bagian, bagian lain otomatis tertutup</small></div>${sw('focusMode')}</div>
       <div class="row"><div class="t"><b>Sembunyikan bagian yang sudah paham</b><small>Daftar jadi lebih pendek</small></div>${sw('hideDone')}</div>
     </div>
+    ${window.IKM_TTS && window.IKM_TTS.supported ? `<h2 class="sectiontitle">Suara narator (TTS)</h2><div class="card set">${ttsSettingsHtml()}</div>` : ''}
     <h2 class="sectiontitle">Tanggal ujian</h2>
     <div class="card set">${dateRows}<div class="row"><div class="t"><small>Dipakai untuk hitung mundur & “Fokus sekarang”.</small></div><button class="btn small" data-act="resetdates">Kembalikan default</button></div></div>
     <h2 class="sectiontitle">Data progres</h2>
@@ -861,6 +884,63 @@ document.addEventListener('click', (e) => {
     case 'doimport': { importJson($('#imp').value); closeSheet(); break; }
     case 'reset': toast('Hapus semua progres, kartu & bookmark?', { label: 'Ya, hapus', fn: () => { progress = {}; bookmarks = {}; cards = {}; last = null; ['progress', 'bookmarks', 'cards', 'last'].forEach(store.del); toast('Progres direset'); render(); } }); break;
     case 'update': checkUpdate(true); break;
+    case 'tts-sec': {
+      const TTS = window.IKM_TTS; if (!TTS || !TTS.supported) { toast('Browser ini belum mendukung suara (TTS)'); break; }
+      const st = TTS.getState();
+      if (st.state !== 'idle' && st.docId === sec.dataset.doc && st.slug === sec.dataset.slug) { TTS.togglePlay(); break; }
+      startSectionTts(sec); break;
+    }
+    case 'tts-doc': {
+      const TTS = window.IKM_TTS; if (!TTS || !TTS.supported) { toast('Browser ini belum mendukung suara (TTS)'); break; }
+      const target = document.querySelector('#secs .sec.open') || [...document.querySelectorAll('#secs .sec')].find((s) => !(settings.hideDone && s.classList.contains('done')));
+      if (target) startSectionTts(target);
+      else toast('Tidak ada bagian yang tampil');
+      break;
+    }
+    case 'tts-card': {
+      const TTS = window.IKM_TTS; if (!TTS || !TTS.supported) { toast('Browser ini belum mendukung suara (TTS)'); break; }
+      if (!session || !session.queue.length) break;
+      const fc = $('.fc');
+      const target = session.shown ? (fc.querySelector('.a .ansbox .md') || fc.querySelector('.a .md')) : fc.querySelector('.q');
+      const lbl = session.shown ? 'Penjelasan jawaban' : 'Soal ' + session.queue[0].who;
+      TTS.speakElement(target, lbl, session.shown ? 'Penjelasan jawaban: ' : 'Pertanyaan: ');
+      break;
+    }
+    case 'tts-fx': {
+      const TTS = window.IKM_TTS; if (!TTS || !TTS.supported) { toast('Browser ini belum mendukung suara (TTS)'); break; }
+      const f = FX[t.dataset.id]; if (f) TTS.speakFormula(f);
+      break;
+    }
+    case 'tts-play': window.IKM_TTS && window.IKM_TTS.togglePlay(); break;
+    case 'tts-prev': window.IKM_TTS && window.IKM_TTS.prev(); break;
+    case 'tts-next': window.IKM_TTS && window.IKM_TTS.next(); break;
+    case 'tts-stop': window.IKM_TTS && window.IKM_TTS.stop(); break;
+    case 'tts-rate-cycle': {
+      if (!window.IKM_TTS) break;
+      const r = window.IKM_TTS.cycleRate();
+      announceTts(`Kecepatan suara ${r} kali`);
+      break;
+    }
+    case 'tts-mode-toggle': {
+      if (!window.IKM_TTS) break;
+      const cur = window.IKM_TTS.getState().cfg.mode;
+      const next = cur === 'explain' ? 'read' : 'explain';
+      window.IKM_TTS.setConfig({ mode: next });
+      announceTts(next === 'explain' ? 'Mode jelaskan aktif' : 'Mode baca ringkas aktif');
+      break;
+    }
+    case 'tts-mode': {
+      if (!window.IKM_TTS) break;
+      window.IKM_TTS.setConfig({ mode: t.dataset.v });
+      refreshTtsSettingsUI(); break;
+    }
+    case 'tts-rate': {
+      if (!window.IKM_TTS) break;
+      window.IKM_TTS.setConfig({ rate: +t.dataset.v });
+      refreshTtsSettingsUI(); break;
+    }
+    case 'tts-sample': window.IKM_TTS && window.IKM_TTS.speakSample(); break;
+    case 'tts-opts': openSheet('Pengaturan Suara (TTS)', `<div class="set">${ttsSettingsHtml()}</div>`); break;
   }
 });
 document.addEventListener('change', (e) => {
@@ -868,6 +948,8 @@ document.addEventListener('change', (e) => {
   if (t.dataset.act === 'toggle-set') { settings[t.dataset.k] = t.checked; saveSettings(); }
   if (t.dataset.act === 'date' && t.value) { settings.dates[t.dataset.id] = Object.assign({}, examDates(t.dataset.id), { [t.dataset.k]: t.value }); saveSettings(); toast('Tanggal disimpan'); }
   if (t.dataset.act === 'import' && t.files[0]) t.files[0].text().then(importJson);
+  if (t.dataset.act === 'tts-voice' && window.IKM_TTS) { window.IKM_TTS.setConfig({ voiceURI: t.value }); toast('Suara narator diperbarui'); }
+  if (t.dataset.act === 'tts-autonext' && window.IKM_TTS) { window.IKM_TTS.setConfig({ autoNext: t.checked }); }
 });
 function importJson(txt) {
   try {
@@ -901,6 +983,144 @@ function toast(msg, action) {
   const t = $('#toast'); t.innerHTML = `<span>${esc(msg)}</span>${action ? `<button>${esc(action.label)}</button>` : ''}`; t.hidden = false;
   if (action) t.querySelector('button').onclick = () => { t.hidden = true; action.fn(); };
   clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, action ? 10000 : 2200);
+}
+
+/* ================= UI Narator Suara (TTS) ================= */
+function announceTts(msg) {
+  const el = $('#tts-status'); if (el) el.textContent = msg;
+}
+function startSectionTts(secEl) {
+  if (!secEl || !window.IKM_TTS) return false;
+  if (!secEl.classList.contains('open')) openSec(secEl, true);
+  const id = secEl.dataset.doc, s = DATA[id] && DATA[id].sections[+secEl.dataset.i];
+  if (!s) return false;
+  return window.IKM_TTS.speakSection(secEl, s.title, id, s.slug);
+}
+function ttsSettingsHtml() {
+  const TTS = window.IKM_TTS; if (!TTS || !TTS.supported) return '';
+  const st = TTS.getState();
+  const idVoices = st.voices.filter((v) => v.isId);
+  const otherVoices = st.voices.filter((v) => !v.isId).slice(0, 12);
+  const voiceOpts = `<option value="">Otomatis (${st.voice ? esc(st.voice.name) : 'terbaik'})</option>` +
+    (idVoices.length ? `<optgroup label="Bahasa Indonesia">${idVoices.map((v) => `<option value="${esc(v.voiceURI)}" ${st.cfg.voiceURI === v.voiceURI ? 'selected' : ''}>${esc(v.name)} (${esc(v.badge)})</option>`).join('')}</optgroup>` : '') +
+    (otherVoices.length ? `<optgroup label="Suara lain">${otherVoices.map((v) => `<option value="${esc(v.voiceURI)}" ${st.cfg.voiceURI === v.voiceURI ? 'selected' : ''}>${esc(v.name)} [${esc(v.lang)}]</option>`).join('')}</optgroup>` : '');
+  const modeSeg = [['explain', 'Jelaskan'], ['read', 'Ringkas']].map(([v, l]) =>
+    `<button type="button" data-act="tts-mode" data-v="${v}" aria-pressed="${st.cfg.mode === v}">${l}</button>`).join('');
+  const rateSeg = TTS.RATES.map((r) =>
+    `<button type="button" data-act="tts-rate" data-v="${r}" aria-pressed="${st.cfg.rate === r}">${String(r).replace('.', ',')}×</button>`).join('');
+  const tip = st.hasIdVoice
+    ? 'Mode <b>Jelaskan</b> otomatis menguraikan singkatan IKM, simbol rumus, dan tabel menjadi kalimat lisan yang natural.'
+    : 'Belum terdeteksi suara Bahasa Indonesia di perangkat ini. Untuk suara paling natural gratis, buka di <b>Microsoft Edge</b> (suara Gadis/Ardi Natural), <b>Chrome Android</b>, atau pasang paket suara Bahasa Indonesia di pengaturan OS.';
+  return `
+    <div class="row"><div class="t"><b>Suara</b><small>${st.voice ? esc(st.voice.name) + ' · ' + esc(st.voice.badge) : 'Default browser'}</small></div>
+      <select class="tts-select" data-act="tts-voice" aria-label="Pilih suara narator">${voiceOpts}</select></div>
+    <div class="row"><div class="t"><b>Gaya narasi</b><small>Jelaskan singkatan & tabel vs baca ringkas</small></div><div class="seg" role="group" aria-label="Gaya narasi">${modeSeg}</div></div>
+    <div class="row"><div class="t"><b>Kecepatan</b></div><div class="seg" role="group" aria-label="Kecepatan suara">${rateSeg}</div></div>
+    <div class="row"><div class="t"><b>Lanjut otomatis</b><small>Otomatis buka & jelaskan bagian berikutnya</small></div>
+      <label class="switch"><input type="checkbox" data-act="tts-autonext" ${st.cfg.autoNext ? 'checked' : ''} aria-label="Lanjut otomatis ke bagian berikutnya"><span></span></label></div>
+    <div class="row"><div class="t"><b>Tes suara</b><small>Dengarkan contoh narasi</small></div>
+      <button type="button" class="btn small primary" data-act="tts-sample">${icon('vol')} Coba suara</button></div>
+    <p class="tts-tip">${tip}</p>`;
+}
+function refreshTtsSettingsUI() {
+  if (/^#\/pengaturan$/.test(location.hash)) render();
+  else if (!$('#sheet').hidden && $('#sheet .panel')?.getAttribute('aria-label') === 'Pengaturan Suara (TTS)') {
+    openSheet('Pengaturan Suara (TTS)', `<div class="set">${ttsSettingsHtml()}</div>`);
+  }
+}
+function wireToolbarFallback(bar) {
+  if (!bar || 'focusGroup' in HTMLElement.prototype || bar.dataset.fg) return;
+  bar.dataset.fg = 1;
+  const getItems = () => [...bar.querySelectorAll('button:not([disabled])')];
+  const init = () => getItems().forEach((b, i) => { b.tabIndex = i ? -1 : 0; });
+  init();
+  bar.addEventListener('focusin', ({ target }) => {
+    const items = getItems();
+    if (items.includes(target)) items.forEach((b) => { b.tabIndex = b === target ? 0 : -1; });
+  });
+  bar.addEventListener('keydown', (e) => {
+    const items = getItems(); const cur = items.indexOf(document.activeElement);
+    if (cur < 0) return;
+    let next = -1;
+    if (e.key === 'ArrowRight') next = (cur + 1) % items.length;
+    else if (e.key === 'ArrowLeft') next = (cur - 1 + items.length) % items.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = items.length - 1;
+    if (next >= 0) { e.preventDefault(); items[next].focus(); }
+  });
+}
+let lastTtsState = 'idle';
+function syncVoiceDropdown(st) {
+  document.querySelectorAll('select[data-act="tts-voice"]').forEach((sel) => {
+    if (sel.options.length <= 1 && st.voices.length) {
+      const idVoices = st.voices.filter((v) => v.isId);
+      const otherVoices = st.voices.filter((v) => !v.isId).slice(0, 12);
+      sel.innerHTML = `<option value="">Otomatis (${st.voice ? esc(st.voice.name) : 'terbaik'})</option>` +
+        (idVoices.length ? `<optgroup label="Bahasa Indonesia">${idVoices.map((v) => `<option value="${esc(v.voiceURI)}" ${st.cfg.voiceURI === v.voiceURI ? 'selected' : ''}>${esc(v.name)} (${esc(v.badge)})</option>`).join('')}</optgroup>` : '') +
+        (otherVoices.length ? `<optgroup label="Suara lain">${otherVoices.map((v) => `<option value="${esc(v.voiceURI)}" ${st.cfg.voiceURI === v.voiceURI ? 'selected' : ''}>${esc(v.name)} [${esc(v.lang)}]</option>`).join('')}</optgroup>` : '');
+    }
+  });
+}
+function renderTtsBar(st) {
+  syncVoiceDropdown(st);
+  const bar = $('#ttsbar'); if (!bar) return;
+  const active = st && st.state !== 'idle';
+  document.body.classList.toggle('has-tts', active);
+  document.documentElement.classList.toggle('has-tts', active);
+  // Sinkronkan tombol speaker pada tiap bagian dokumen.
+  document.querySelectorAll('.sec').forEach((el) => {
+    const btn = el.querySelector('.tts-btn'); if (!btn) return;
+    const on = active && st.docId === el.dataset.doc && st.slug === el.dataset.slug;
+    btn.setAttribute('aria-pressed', String(on));
+  });
+  if (!active) {
+    bar.hidden = true; bar.innerHTML = '';
+    if (lastTtsState !== 'idle') announceTts('Narator dihentikan');
+    lastTtsState = 'idle';
+    return;
+  }
+  const focusedAct = bar.contains(document.activeElement) ? document.activeElement.dataset.act : null;
+  const playing = st.state === 'playing';
+  const rateLbl = String(st.cfg.rate).replace('.', ',') + '×';
+  const explainOn = st.cfg.mode === 'explain';
+  bar.hidden = false;
+  bar.innerHTML = `
+    <div class="tts-prog" aria-hidden="true"><i style="width:${st.pct}%"></i></div>
+    <div class="tts-top">
+      <div class="tts-title">${esc(st.title || 'Narator IKM')}</div>
+      <div class="tts-meta">${st.idx + 1}/${st.total}${st.voice ? ' · ' + esc(st.voice.badge) : ''}</div>
+    </div>
+    <div class="tts-ctrls" role="toolbar" focusgroup="toolbar wrap" aria-label="Kontrol suara narator">
+      <div class="tts-grp" role="group" aria-label="Navigasi pemutaran">
+        <button type="button" data-act="tts-prev" aria-label="Poin sebelumnya" title="Poin sebelumnya">${icon('prev')}</button>
+        <button type="button" class="tts-play" data-act="tts-play" aria-label="${playing ? 'Jeda suara' : 'Lanjutkan suara'}" title="${playing ? 'Jeda' : 'Putar'}">${icon(playing ? 'pause' : 'play')}<span>${playing ? 'Jeda' : 'Putar'}</span></button>
+        <button type="button" data-act="tts-next" aria-label="Poin berikutnya" title="Poin berikutnya">${icon('next')}</button>
+      </div>
+      <span class="tts-sep" role="separator" aria-orientation="vertical"></span>
+      <div class="tts-grp" role="group" aria-label="Pengaturan cepat">
+        <button type="button" class="tts-chip" data-act="tts-rate-cycle" aria-label="Ubah kecepatan suara, saat ini ${rateLbl}" title="Kecepatan suara">${rateLbl}</button>
+        <button type="button" class="tts-chip" data-act="tts-mode-toggle" aria-pressed="${explainOn}" title="Jelaskan singkatan dan tabel">Jelaskan</button>
+        <button type="button" data-act="tts-opts" aria-label="Pilih suara dan pengaturan narator" title="Pilih suara">${icon('tune')}</button>
+      </div>
+      <button type="button" class="tts-push" data-act="tts-stop" aria-label="Hentikan narator" title="Tutup">${icon('close')}</button>
+    </div>`;
+  wireToolbarFallback(bar.querySelector('[role="toolbar"]'));
+  if (focusedAct) bar.querySelector(`[data-act="${focusedAct}"]`)?.focus({ preventScroll: true });
+  if (st.state !== lastTtsState) {
+    announceTts(playing ? `Memutar ${st.title}` : 'Narator dijeda');
+    lastTtsState = st.state;
+  }
+}
+if (window.IKM_TTS) {
+  window.IKM_TTS.onChange(renderTtsBar);
+  window.IKM_TTS.setNextSectionHandler((curSec) => {
+    if (!curSec || !document.contains(curSec)) return false;
+    let nx = curSec.nextElementSibling;
+    while (nx && (!nx.classList.contains('sec') || (settings.hideDone && nx.classList.contains('done')))) nx = nx.nextElementSibling;
+    if (!nx) return false;
+    setTimeout(() => startSectionTts(nx), 450);
+    return true;
+  });
 }
 
 /* ================= Service worker / pembaruan ================= */
