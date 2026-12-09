@@ -160,13 +160,13 @@ const HAFALAN = [
 
   // =============================================================== 4. KIA, KB, IMUNISASI (dr. Dani)
   { id: 'kia', title: 'KIA, KB & Imunisasi', tag: 'dr. Dani', color: '#1f5fae', units: [
-    { id: 'kia1', t: 'ANC & 10T', items: [
+    { id: 'kia1', t: 'ANC & 12T', items: [
       { id: 'kia1a', p: 'ANC minimal ___ kali selama kehamilan (standar terbaru).', a: ['6', 'enam'], num: 6 },
       { id: 'kia1b', p: 'Pembagian ANC: trimester 1 = 2x, trimester 2 = 1x, trimester 3 = ___x.', a: ['3', 'tiga'], num: 3 },
       { id: 'kia1c', p: 'Minimal ___ kali ANC diperiksa oleh dokter.', a: ['2', 'dua'], num: 2 },
       { id: 'kia1d', p: 'Ibu hamil KEK bila LILA < ___ cm.', a: ['23,5', '23.5'], num: 23.5, tol: 0.01 },
       { id: 'kia1e', p: 'Tablet tambah darah untuk ibu hamil minimal ___ tablet selama kehamilan.', a: ['90'], num: 90 },
-      { id: 'kia1f', p: '12T = 10T ditambah USG oleh dokter dan skrining kesehatan ___.', a: ['jiwa', 'mental'] }
+      { id: 'kia1f', p: '12T (standar terbaru) = 10T lama ditambah USG oleh dokter dan skrining kesehatan ___.', a: ['jiwa', 'mental'] }
     ] },
     { id: 'kia2', t: 'Kematian ibu, nifas & neonatus', items: [
       { id: 'kia2a', p: '3 penyebab langsung kematian ibu tersering: perdarahan, hipertensi dalam kehamilan/eklampsia, dan ___.', a: ['infeksi'] },
@@ -478,14 +478,15 @@ const HAFALAN_LISAN = [
     ] }
   ] },
   { id: 'l-kia', title: 'Safe Motherhood, ANC & KB', tag: 'dr. Dani', color: '#7a3fb3', units: [
-    { id: 'lk1', t: 'Safe Motherhood & 10T/12T', items: [
+    { id: 'lk1', t: 'Safe Motherhood & 12T', items: [
       { id: 'lk1z', p: '4 pilar Safe Motherhood: ___', a: ['KB, ANC, persalinan bersih & aman, pelayanan obstetri esensial'], z: ['Keluarga Berencana', 'Pelayanan antenatal (ANC)', 'Persalinan bersih & aman', 'Pelayanan obstetri esensial'], keys: ['berencana', 'antenatal', 'persalinan', 'obstetri'] },
-      { id: 'lk1a', p: '10T: timbang BB & ukur TB, ukur tekanan ___, ukur LILA, ukur TFU, …', a: ['darah'] },
-      { id: 'lk1b', p: '10T: tentukan presentasi janin & ___ (denyut jantung janin).', a: ['DJJ'] },
-      { id: 'lk1c', p: '10T: skrining status imunisasi ___ dan beri bila perlu.', a: ['tetanus', 'Td', 'TT'] },
-      { id: 'lk1d', p: '10T: beri tablet tambah darah minimal ___ tablet.', a: ['90'], num: 90 },
-      { id: 'lk1e', p: '10T terakhir: tatalaksana kasus dan ___ (konseling).', a: ['temu wicara'] },
-      { id: 'lk1f', p: '12T = 10T + USG + skrining ___.', a: ['jiwa', 'kesehatan jiwa'], keys: ['jiwa'] }
+      { id: 'lk1a', p: '12T: timbang BB & ukur TB, ukur tekanan ___, ukur LILA, ukur TFU, …', a: ['darah'] },
+      { id: 'lk1b', p: '12T: tentukan presentasi janin & ___ (denyut jantung janin).', a: ['DJJ'] },
+      { id: 'lk1c', p: '12T: skrining status imunisasi ___ dan beri bila perlu.', a: ['tetanus', 'Td', 'TT'] },
+      { id: 'lk1d', p: '12T: beri tablet tambah darah minimal ___ tablet.', a: ['90'], num: 90 },
+      { id: 'lk1e', p: '12T poin ke-9 & ke-10: tatalaksana kasus dan ___ (konseling).', a: ['temu wicara'] },
+      { id: 'lk1f', p: '2 poin terakhir 12T (tambahan dari 10T lama): USG oleh dokter + skrining kesehatan ___.', a: ['jiwa', 'kesehatan jiwa'], keys: ['jiwa'] },
+      { id: 'lk1y', p: 'Urutan 12T ANC: ___', a: ['timbang BB & ukur TB, tekanan darah, LILA, TFU, presentasi & DJJ, imunisasi Td, TTD 90 tablet, tes lab, tatalaksana kasus, temu wicara, USG, skrining jiwa'], z: ['Timbang BB & ukur TB', 'Tekanan darah', 'LILA (status gizi)', 'TFU', 'Presentasi janin & DJJ', 'Skrining/imunisasi Td', 'TTD ≥ 90 tablet', 'Tes laboratorium', 'Tatalaksana kasus', 'Temu wicara (konseling)', 'USG oleh dokter', 'Skrining kesehatan jiwa'], keys: ['timbang', 'tekanan', 'lila', 'tfu', 'djj', 'td', 'ttd', 'lab', 'tatalaksana', 'temu wicara', 'usg', 'jiwa'] }
     ] },
     { id: 'lk2', t: 'KB: MKJP & IUD', items: [
       { id: 'lk2z', p: 'Metode MKJP: ___', a: ['IUD, implan, MOW, MOP'], z: ['IUD', 'Implan', 'MOW (tubektomi)', 'MOP (vasektomi)'], keys: ['iud', 'implan', 'mow', 'mop'] },

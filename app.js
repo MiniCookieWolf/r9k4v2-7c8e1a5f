@@ -2,8 +2,16 @@
 'use strict';
 
 /* ================= Versi & changelog ================= */
-const APP_VERSION = '1.7.1';
+const APP_VERSION = '1.7.2';
 const CHANGELOG = [
+  {
+    version: '1.7.2', date: '2026-12-10', title: 'ANC: 12T jadi standar utama',
+    items: [
+      'Semua catatan (Posttest HY, Lisan HY & Lengkap, Bank Soal, Panduan) kini memakai 12T sebagai standar ANC terbaru; 10T hanya disebut sebagai versi lama.',
+      '12T = 10 poin lama + USG oleh dokter + skrining kesehatan jiwa.',
+      'Hafalan: langkah ANC & Safe Motherhood diganti ke 12T, ditambah puzzle urutan lengkap 12T.'
+    ]
+  },
   {
     version: '1.7.1', date: '2026-12-10', title: 'Singkatan & rumus bisa diketuk di Hafalan',
     items: [
@@ -147,7 +155,7 @@ const EXAMS = {
     defStart: '2026-12-14', defEnd: '2026-12-18', when: 'Mulai Sen, 14 Des · sesuai jadwal', icon: 'mic',
     goals: ['Pertahankan folio ujian tulis: masalah pelayanan vs kesehatan, cakupan, USG, Fishbone, POA.',
       'dr. Ivone: Patient Safety, K3/PAK, Five Level of Prevention (+ aplikasi), ASFR & AKI.',
-      'dr. Dani: BPJS Kesehatan (kelas & prinsip), Safe Motherhood, 10T ANC, KB (MKJP/IUD), Seven Star Doctor.',
+      'dr. Dani: BPJS Kesehatan (kelas & prinsip), Safe Motherhood, 12T ANC, KB (MKJP/IUD), Seven Star Doctor.',
       'Umum: Posyandu & KMS, stunting 1000 HPK (spesifik/sensitif), defisiensi Vit A/Fe/Yodium, 3M Plus DBD, ILP.'],
     steps: [
       { doc: 'lisan-hy', label: 'Baca High Yield', hint: 'Alur folio + 16 topik paling sering ditanya' },

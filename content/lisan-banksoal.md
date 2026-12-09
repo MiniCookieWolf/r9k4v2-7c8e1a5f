@@ -101,7 +101,7 @@ tags:
 | 25 | **Endemi, pandemi, KLB** masuk mana (sporadik–endemik–epidemik–pandemik) | 01a §4 |
 | 26 | Perbedaan **pengetahuan, sikap, perilaku** (kognitif, afektif, psikomotor) | 03b §Promkes |
 | 27 | **Manfaat analisis geografi & demografi**; tahu jumlah RW untuk apa; family size (cara & ideal, untuk apa) | 02a; 02b |
-| 28 | **10T** & hubungannya dengan faktor risiko ibu; **4 Terlalu 3 Terlambat** | 03a TOP9 |
+| 28 | **12T** (dulu 10T) & hubungannya dengan faktor risiko ibu; **4 Terlalu 3 Terlambat** | 03a TOP9 |
 | 29 | **Jamban sehat** kriteria; **PAHO**; piramida **ekspansif** | 03a TOP12; 01b §1.5 |
 | 30 | Apa itu **topografi** & kepentingannya | 02a §3 |
 | 31 | CVS/DES (computer vision syndrome) & 20-20-20 | 03b §PAK |
@@ -126,7 +126,7 @@ tags:
 
 ## C. dr. Dani
 
-**Ciri (RI + Pengarahan):** **BPJS Kesehatan** (**kelas-kelasnya** + 3 asas & **9 prinsip**: nirlaba, portabilitas, dll.), **Safe Motherhood & ANC 10T**, **KB** (**MKJP & Non-MKJP**, **IUD *medicated* vs *non-medicated***), **Five Star Doctor + 2 tambahannya di Indonesia**, **KLB vs wabah + 7 kriteria + kapan selesai**, **posyandu (singkatan, strata, isi, bidan)**, masalah kesehatan/pelayanan, **PONED vs PONEK**, **3M Plus DBD**, PHBS, rujukan, epidemiologi.
+**Ciri (RI + Pengarahan):** **BPJS Kesehatan** (**kelas-kelasnya** + 3 asas & **9 prinsip**: nirlaba, portabilitas, dll.), **Safe Motherhood & ANC 12T**, **KB** (**MKJP & Non-MKJP**, **IUD *medicated* vs *non-medicated***), **Five Star Doctor + 2 tambahannya di Indonesia**, **KLB vs wabah + 7 kriteria + kapan selesai**, **posyandu (singkatan, strata, isi, bidan)**, masalah kesehatan/pelayanan, **PONED vs PONEK**, **3M Plus DBD**, PHBS, rujukan, epidemiologi.
 
 | # | Pertanyaan | → |
 |---|---|---|
@@ -137,7 +137,7 @@ tags:
 | 5 ★ | **Masalah kesehatan** & **masalah pelayanan kesehatan** + contoh + cara menentukan | 03a TOP2 |
 | 6 ★ | **PONED vs PONEK** | 01b §3.1 |
 | 7 ★ | **KB: MKJP vs Non-MKJP**, **IUD *medicated* vs *non-medicated*** (cara kerja); metode KB & pembagiannya | 03b §KB |
-| 8 ★ | **Safe Motherhood (pilar KIA)**, **ANC berapa kali**, program ANC, **10T** apa saja | 03a TOP9; 03b §KIA |
+| 8 ★ | **Safe Motherhood (pilar KIA)**, **ANC berapa kali**, program ANC, **12T** apa saja (dulu 10T) | 03a TOP9; 03b §KIA |
 | 9 ★ | **Kriteria PHBS** (rumah tangga 10 indikator) | 03b §Promkes |
 | 10 ★ | **Sistem rujukan** yang kamu tahu (vertikal/horizontal, medis/kesehatan, interval/kolateral/silang/terpecah) | 02b §F |
 | 11 | Apa itu **epidemiologi** | 03b §Epid |
@@ -169,7 +169,7 @@ tags:
 4. **Stunting** (parameter, pencegahan **1000 HPK**, **intervensi gizi spesifik vs sensitif**) & **defisiensi mikronutrien (Vit A, Fe, Yodium: dampak & pencegahan)**.
 5. **Statistik vital:** AKI/MMR, AKB/IMR, **ASFR** (rumus + interpretasi), insidensi vs prevalensi, piramida penduduk.
 6. **BPJS/JKN** (**kelas-kelasnya**, 3 asas, 9 prinsip: nirlaba, portabilitas, pembiayaan vs pembayaran, BPJS TK).
-7. **KIA & KB:** **Safe Motherhood**, **ANC 10T**, **MKJP vs Non-MKJP**, **IUD *medicated* vs *non-medicated***.
+7. **KIA & KB:** **Safe Motherhood**, **ANC 12T**, **MKJP vs Non-MKJP**, **IUD *medicated* vs *non-medicated***.
 8. **Patient Safety** (jenis insiden, SKP) & **K3 / PAK 7 langkah**.
 9. **TB** (penemuan aktif vs pasif, investigasi kontak, CDR/cure rate/TSR), **DBD (3M Plus)**, & **KLB vs wabah**.
 10. **Five Star Doctor + 2 tambahannya di Indonesia** & **Transformasi Pelayanan Primer (ILP)**.

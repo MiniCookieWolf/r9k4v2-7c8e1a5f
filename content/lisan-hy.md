@@ -14,7 +14,7 @@ jadwal: "Mulai Senin, 14–18 Desember 2026 (Offline di kampus · sesuai jadwal 
 > - **Pertanyaan pembuka (wajib dikuasai):** penguji membawa **lembar folio hasil ujian tertulis** (disimpan di IKM & dibagikan saat ujian) → **bukan presentasi**, melainkan penguji membaca hasilmu lalu tanya-jawab: **analisis data → masalah pelayanan kesehatan & masalah kesehatan → alasan memilih masalah tersebut → cara hitung cakupan program → prioritas USG → akar masalah Fishbone → rencana penyelesaian (POA/RUK)**.
 > - **Pertanyaan lanjutan (IKM umum, CBD, referat):**
 >   - **dr. July Ivone:** *Patient Safety*, **K3 / PAK**, **Five Level of Prevention** (+ aplikasinya), **ASFR & AKI** (+ cara hitung), KMS/stunting, diare, filariasis.
->   - **dr. Dani:** **BPJS Kesehatan** (**kelas-kelasnya** & prinsip: nirlaba, portabilitas, dll.), **Safe Motherhood & ANC 10T**, **KB** (**MKJP/Non-MKJP**, **IUD *medicated* vs *non-medicated***), **Five Star Doctor + 2 tambahannya di Indonesia**, KLB/wabah, Posyandu.
+>   - **dr. Dani:** **BPJS Kesehatan** (**kelas-kelasnya** & prinsip: nirlaba, portabilitas, dll.), **Safe Motherhood & ANC 12T**, **KB** (**MKJP/Non-MKJP**, **IUD *medicated* vs *non-medicated***), **Five Star Doctor + 2 tambahannya di Indonesia**, KLB/wabah, Posyandu.
 >   - **Topik umum ditekankan pembimbing:** **Posyandu & KMS**, **stunting 1000 HPK (spesifik vs sensitif)**, **defisiensi mikronutrien (Vit A, Fe, Yodium: dampak & pencegahan)**, **3M Plus DBD**, **Transformasi Layanan Primer (ILP)**, serta materi **CBD & referat**.
 >
 > **Dasar prioritas RI senior (±40 set RI):**
@@ -99,8 +99,8 @@ Faktor individu ditanya karena dapat **memperberat atau menjadi penyebab alterna
 ## ⭐ TOP 9 — AKI & KIA
 - **AKI** = kematian ibu selama hamil, bersalin, **nifas 42 hari**, sebab terkait kehamilan (bukan kecelakaan/insidental) ÷ KH × 100.000. AKI Indonesia **189/100.000 KH (SP2020)**; target SDGs **< 70**.
 - **Penyebab langsung:** **perdarahan**, **hipertensi dalam kehamilan/eklampsia**, **infeksi**, (abortus, partus lama). Tidak langsung: **4 Terlalu, 3 Terlambat**, anemia, KEK, penyakit penyerta.
-- **Program menurunkan AKI:** ANC terpadu **6x (2x dokter), 10T/12T**, persalinan di fasyankes (Linakes), PONED/PONEK + rujukan, KB pascasalin, P4K, kelas ibu hamil, rumah tunggu, Desa Siaga, TTD, PMT bumil KEK, **Safe Motherhood**.
-- **10T:** Timbang BB-ukur TB, Tekanan darah, LILA (KEK < 23,5 cm), TFU, presentasi & DJJ, skrining/imunisasi Td, TTD ≥ 90 tablet, Tes lab (Hb, golda, triple eliminasi), Tatalaksana, Temu wicara. **12T** + USG & skrining jiwa.
+- **Program menurunkan AKI:** ANC terpadu **6x (2x dokter), 12T**, persalinan di fasyankes (Linakes), PONED/PONEK + rujukan, KB pascasalin, P4K, kelas ibu hamil, rumah tunggu, Desa Siaga, TTD, PMT bumil KEK, **Safe Motherhood**.
+- **12T (standar terbaru):** Timbang BB-ukur TB, Tekanan darah, LILA (KEK < 23,5 cm), TFU, presentasi & DJJ, skrining/imunisasi Td, TTD ≥ 90 tablet, Tes lab (Hb, golda, triple eliminasi), Tatalaksana, Temu wicara, **USG** oleh dokter, **skrining kesehatan jiwa**. *(10T = versi lama, tanpa USG & skrining jiwa.)*
 
 ## ⭐ TOP 10 — Diare (dr. July Ivone favorit)
 - **Upaya puskesmas:** promkes (CTPS, PHBS, ASI), kesling (**SAMIJAGA**: sarana air minum & jamban keluarga, STBM), P2M (LINTAS diare, pojok oralit), gizi, imunisasi (**rotavirus**, campak).

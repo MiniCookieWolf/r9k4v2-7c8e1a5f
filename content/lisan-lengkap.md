@@ -99,7 +99,7 @@ tags:
 
 ## §KIA
 - **Indikator kesehatan ibu & anak:** K1, K4/K6, Linakes/PF, KF, KN1/KN lengkap, penanganan komplikasi kebidanan (estimasi 20% bumil) & neonatus (15% bayi), kunjungan bayi/balita, AKI, AKB, AKN, AKABA.
-- **ANC 🆕 PMK 21/2021:** **minimal 6x** (TM1: 2x, TM2: 1x, TM3: 3x), **minimal 2x dokter** (K1 TM1 skrining faktor risiko & USG; K5 TM3 persiapan persalinan & USG). (RI lama: 4x, K1–K4.) **K1 murni** = kontak pertama di TM1; **K1 akses** = kontak pertama tanpa memandang usia kehamilan (bila baru datang TM2 → K1 akses, bukan K1 murni). **10T/12T** → `03a` TOP9.
+- **ANC 🆕 PMK 21/2021:** **minimal 6x** (TM1: 2x, TM2: 1x, TM3: 3x), **minimal 2x dokter** (K1 TM1 skrining faktor risiko & USG; K5 TM3 persiapan persalinan & USG). (RI lama: 4x, K1–K4.) **K1 murni** = kontak pertama di TM1; **K1 akses** = kontak pertama tanpa memandang usia kehamilan (bila baru datang TM2 → K1 akses, bukan K1 murni). **12T** → `03a` TOP9.
 - **Imunisasi Td bumil:** status T1–T5 (T2 ≥ 4 minggu setelah T1 → 3 th; T3 ≥ 6 bln → 5 th; T4 ≥ 1 th → 10 th; T5 ≥ 1 th → ≥ 25 th). Bumil diberikan sesuai status (bukan otomatis 2x).
 - **Kenaikan BB:** TM1 ±0,5 kg/bln; TM2–3 ±0,5 kg/minggu; total 11,5–16 kg (IMT normal).
 - **Faktor risiko kehamilan (Poedji Rochjati/KSPR):** usia ≤ 16 atau ≥ 35 th, anak terkecil < 2 th, primi tua ≥ 4 th menikah, jarak > 10 th, ≥ 4 anak, TB < 145 cm, riwayat obstetri jelek, gemeli, kelainan letak, preeklampsia, anemia, dll.
