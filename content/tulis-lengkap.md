@@ -78,8 +78,10 @@ tags:
 
 ## E. MASALAH KESEHATAN & MASALAH PELAYANAN KESEHATAN
 
-### E.1 Masalah kesehatan → PAHO
-- Ambil **10 penyakit terbanyak** dari profil (rawat jalan/LB1).
+### E.1 Masalah kesehatan (sesuai pengarahan dosen)
+- **Masalah kesehatan (definisi pengarahan dosen):** penyakit **akut** dan **menular** yang **angka kejadiannya meningkat atau menimbulkan peningkatan kematian**, **berpotensi KLB**, perlu **penanganan segera** dan bila perlu **kerja sama lintas sektor** (contoh: **DBD, diare, pneumonia, COVID-19**). **Bukan** dipilih dari *10 penyakit terbanyak* (gastritis, common cold, hipertensi kurang cocok). **TB tidak termasuk** (menular tetapi kronis & stabil, tidak ada lonjakan mendadak). Jika di profil tidak ada lonjakan penyakit seperti itu, boleh ditulis **"tidak ada masalah kesehatan"**.
+- Cari di profil: data **KLB/kejadian penyakit menular per bulan/tahun**, kasus & kematian **DBD, diare, pneumonia balita, COVID-19**, dll. Bandingkan dengan tahun sebelumnya.
+- ⚠️ *Senior dulu memakai 10 penyakit terbanyak + PAHO, dan dosen menyebut itu kurang tepat.* PAHO di bawah tetap berguna sebagai alat skoring bila ada lebih dari satu penyakit akut menular yang memenuhi definisi.
 - Skor 1–10 tiap kriteria, **TOTAL = M × S × V × C**:
   - **M (Magnitude):** besar masalah/prevalensi/jumlah kasus.
   - **S (Severity):** keparahan: kematian/kecacatan, penyebaran cepat, sebaran luas, biaya.
@@ -89,11 +91,10 @@ tags:
 **Contoh PAHO (ilustrasi):**
 | Masalah | M | S | V | C | Total |
 |---|---|---|---|---|---|
-| Hipertensi | 9 | 8 | 7 | 9 | **4.536** |
-| ISPA | 10 | 5 | 8 | 6 | 2.400 |
-| Diare | 6 | 6 | 9 | 7 | 2.268 |
-| Dermatitis | 5 | 2 | 8 | 3 | 240 |
-→ Prioritas masalah kesehatan: **hipertensi**.
+| DBD (kasus naik 2×) | 8 | 9 | 7 | 9 | **4.536** |
+| Diare balita (naik) | 9 | 6 | 9 | 7 | 3.402 |
+| Pneumonia balita | 6 | 8 | 7 | 7 | 2.352 |
+→ Prioritas masalah kesehatan: **DBD**. (Hipertensi/gastritis/common cold tidak dipakai: tidak akut menular berpotensi KLB.)
 
 ### E.2 Masalah pelayanan kesehatan → tabel kesenjangan
 | Program | Indikator | Target | Sasaran | Pencapaian | Cakupan | Kesenjangan |

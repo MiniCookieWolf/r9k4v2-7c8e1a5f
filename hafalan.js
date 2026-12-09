@@ -22,7 +22,9 @@ const HAFALAN = [
       { id: 'vs2c', p: 'ASFR₁ adalah kelompok umur ibu ___ tahun.', a: ['15–19', '15-19'], keys: ['15', '19'] },
       { id: 'vs2d', p: 'ASFR₇ adalah kelompok umur ibu ___ tahun.', a: ['45–49', '45-49'], keys: ['45', '49'] },
       { id: 'vs2e', p: 'TFR = ___ × jumlah ASFR₁₋₇ ÷ 1.000.', a: ['5', 'lima'], num: 5, n: 'Dikali 5 karena tiap kelompok umur 5 tahun.' },
-      { id: 'vs2f', p: 'Klasifikasi CBR: < 20 rendah, 20–30 sedang, > ___ tinggi (per 1.000).', a: ['30'], num: 30 }
+      { id: 'vs2f', p: 'Klasifikasi CBR: < 20 rendah, 20–30 sedang, > ___ tinggi (per 1.000).', a: ['30'], num: 30 },
+      { id: 'vs2z1', p: 'Rumus CBR: ___', a: ['CBR = jumlah kelahiran hidup 1 tahun ÷ jumlah penduduk pertengahan tahun × 1.000'], z: ['CBR', '=', 'jumlah kelahiran hidup 1 tahun', '÷', 'jumlah penduduk pertengahan tahun', '× 1.000'], keys: ['kelahiran', 'penduduk', '1000'] },
+      { id: 'vs2z2', p: 'Rumus TFR: ___', a: ['TFR = 5 × jumlah ASFR₁ sampai ASFR₇ ÷ 1.000'], z: ['TFR', '=', '5', '×', 'jumlah ASFR₁ sampai ASFR₇', '÷', '1.000'], keys: ['5', 'asfr', '1000'] },
     ] },
     { id: 'vs3', t: 'Rumus mortalitas: CDR, IMR, AKN, MMR, CFR', items: [
       { id: 'vs3a', p: 'IMR (AKB) = kematian bayi usia < ___ tahun ÷ kelahiran hidup × 1.000.', a: ['1', 'satu'], num: 1, n: 'Bayi = 0–11 bulan.' },
@@ -30,7 +32,9 @@ const HAFALAN = [
       { id: 'vs3c', p: 'Konstanta (k) MMR/AKI adalah ___.', a: ['100.000', '100000', '100 000'], num: 100000 },
       { id: 'vs3d', p: 'Kematian ibu dihitung selama hamil, bersalin, dan nifas sampai ___ hari.', a: ['42'], num: 42 },
       { id: 'vs3e', p: 'Kematian ibu hamil karena kecelakaan lalu lintas atau DBD ___ dihitung dalam MMR.', a: ['tidak', 'tidak boleh'], n: 'Hanya sebab obstetri (perdarahan, eklampsia, infeksi nifas, abortus, KET).' },
-      { id: 'vs3f', p: 'CFR = jumlah kematian akibat penyakit ÷ jumlah ___ penyakit tersebut × 100%.', a: ['penderita'] }
+      { id: 'vs3f', p: 'CFR = jumlah kematian akibat penyakit ÷ jumlah ___ penyakit tersebut × 100%.', a: ['penderita'] },
+      { id: 'vs3z1', p: 'Rumus IMR: ___', a: ['IMR = kematian bayi < 1 tahun ÷ kelahiran hidup × 1.000'], z: ['IMR', '=', 'kematian bayi < 1 tahun', '÷', 'kelahiran hidup', '× 1.000'], keys: ['bayi', 'kelahiran hidup', '1000'] },
+      { id: 'vs3z2', p: 'Rumus MMR: ___', a: ['MMR = kematian ibu (hamil, bersalin, nifas 42 hari) ÷ kelahiran hidup × 100.000'], z: ['MMR', '=', 'kematian ibu (hamil, bersalin, nifas 42 hari)', '÷', 'kelahiran hidup', '× 100.000'], keys: ['ibu', 'kelahiran hidup', '100000'] },
     ] },
     { id: 'vs4', t: 'Morbiditas: insidensi vs prevalensi', items: [
       { id: 'vs4a', p: 'Insidensi menghitung kasus ___ saja.', a: ['baru'] },
@@ -38,7 +42,9 @@ const HAFALAN = [
       { id: 'vs4c', p: 'Penyebut insidensi = populasi ___ (penduduk dikurangi yang sudah sakit).', a: ['berisiko', 'at risk'] },
       { id: 'vs4d', p: 'Hubungan prevalensi dan insidensi: P ≈ I × ___.', a: ['D', 'durasi', 'lama sakit'] },
       { id: 'vs4e', p: 'Insidensi pada periode terbatas saat KLB (mis. keracunan makanan) disebut ___.', a: ['attack rate', 'AR'] },
-      { id: 'vs4f', p: 'Insidensi berguna untuk menilai risiko & etiologi; prevalensi berguna untuk menilai ___ dan perencanaan layanan.', a: ['beban penyakit', 'besar masalah', 'beban'], keys: ['beban'] }
+      { id: 'vs4f', p: 'Insidensi berguna untuk menilai risiko & etiologi; prevalensi berguna untuk menilai ___ dan perencanaan layanan.', a: ['beban penyakit', 'besar masalah', 'beban'], keys: ['beban'] },
+      { id: 'vs4z1', p: 'Rumus insidensi: ___', a: ['Insidensi = jumlah kasus baru ÷ populasi berisiko × k'], z: ['Insidensi', '=', 'jumlah kasus baru', '÷', 'populasi berisiko', '× k'], keys: ['baru', 'berisiko'] },
+      { id: 'vs4z2', p: 'Rumus prevalensi: ___', a: ['Prevalensi = kasus lama + kasus baru ÷ jumlah populasi × k'], z: ['Prevalensi', '=', 'kasus lama + kasus baru', '÷', 'jumlah populasi', '× k'], keys: ['lama', 'baru', 'populasi'] },
     ] },
     { id: 'vs5', t: 'Demografi & piramida penduduk', items: [
       { id: 'vs5a', p: 'Dependency ratio = (penduduk 0–14 + ≥ 65 tahun) ÷ penduduk ___ tahun × 100.', a: ['15–64', '15-64'], keys: ['15', '64'] },
@@ -46,7 +52,8 @@ const HAFALAN = [
       { id: 'vs5c', p: 'Sex ratio = jumlah laki-laki ÷ jumlah ___ × 100.', a: ['perempuan', 'wanita'] },
       { id: 'vs5d', p: 'Piramida berdasar lebar (CBR & CDR tinggi, penduduk muda) disebut piramida ___.', a: ['ekspansif'] },
       { id: 'vs5e', p: 'Piramida yang dasarnya menyempit (fertilitas turun cepat) disebut ___.', a: ['konstriktif'] },
-      { id: 'vs5f', p: 'Pada piramida penduduk, laki-laki digambar di sisi ___.', a: ['kiri'] }
+      { id: 'vs5f', p: 'Pada piramida penduduk, laki-laki digambar di sisi ___.', a: ['kiri'] },
+      { id: 'vs5z1', p: 'Rumus dependency ratio: ___', a: ['DR = (penduduk 0–14 th + ≥ 65 th) ÷ penduduk 15–64 th × 100'], z: ['DR', '=', '(penduduk 0–14 th + ≥ 65 th)', '÷', 'penduduk 15–64 th', '× 100'], keys: ['14', '65', '64', '100'] },
     ] },
     { id: 'vs6', t: 'Hitung cepat statistik vital', items: [
       { id: 'vs6a', p: 'KH 650, penduduk 32.740. CBR = ___ per 1.000 (2 desimal).', a: ['19,85'], num: 19.85, tol: 0.05 },
@@ -96,7 +103,10 @@ const HAFALAN = [
       { id: 'tb5c', p: 'Target CDR/treatment coverage: ≥ ___%.', a: ['90'], num: 90 },
       { id: 'tb5d', p: 'CNR dihitung per ___ penduduk.', a: ['100.000', '100000'], num: 100000 },
       { id: 'tb5e', p: 'Target cure rate (angka kesembuhan): ≥ ___%.', a: ['85'], num: 85 },
-      { id: 'tb5f', p: 'TSR = (sembuh + pengobatan ___) ÷ pasien diobati × 100%, target ≥ 90%.', a: ['lengkap'] }
+      { id: 'tb5f', p: 'TSR = (sembuh + pengobatan ___) ÷ pasien diobati × 100%, target ≥ 90%.', a: ['lengkap'] },
+      { id: 'tb5z1', p: 'Rumus CDR TB: ___', a: ['CDR = kasus TB ditemukan & diobati ÷ estimasi kasus TB × 100%'], z: ['CDR', '=', 'kasus TB ditemukan & diobati', '÷', 'estimasi kasus TB', '× 100%'], keys: ['ditemukan', 'estimasi'] },
+      { id: 'tb5z2', p: 'Rumus TSR: ___', a: ['TSR = (sembuh + pengobatan lengkap) ÷ pasien TB diobati × 100%'], z: ['TSR', '=', '(sembuh + pengobatan lengkap)', '÷', 'pasien TB diobati', '× 100%'], keys: ['sembuh', 'lengkap', 'diobati'] },
+      { id: 'tb5z3', p: 'Rumus CNR: ___', a: ['CNR = semua kasus TB tercatat ÷ jumlah penduduk × 100.000'], z: ['CNR', '=', 'semua kasus TB tercatat', '÷', 'jumlah penduduk', '× 100.000'], keys: ['tercatat', 'penduduk', '100000'] },
     ] },
     { id: 'tb6', t: 'Hitung cepat indikator TB', items: [
       { id: 'tb6a', p: 'Insidens 387/100.000; penduduk 80.000. Estimasi kasus TB = ___ (1 desimal).', a: ['309,6'], num: 309.6, tol: 0.5 },
@@ -260,4 +270,276 @@ const HAFALAN = [
       { id: 'pak4f', p: 'Pencegahan tersier: rehabilitasi, return to work, dan penilaian ___ kerja.', a: ['laik', 'layak'] }
     ] }
   ] }
+];
+
+// =====================================================================================
+// UJIAN TULIS — analisis profil puskesmas (urutan sesuai pengarahan dosen)
+// =====================================================================================
+const HAFALAN_TULIS = [
+  { id: 't-alur', title: 'Aturan & Alur Ujian Tulis', tag: 'Pengarahan dosen', color: '#1f5fae', units: [
+    { id: 'ta1', t: 'Teknis ujian tulis', items: [
+      { id: 'ta1a', p: 'Ujian tulis bersifat open book dan berlangsung selama ___ jam.', a: ['3', 'tiga'], num: 3 },
+      { id: 'ta1b', p: 'Jawaban ditulis tangan di kertas ___ bergaris (bukan kertas SOCA).', a: ['folio'] },
+      { id: 'ta1c', p: 'Profil puskesmas dibagikan lewat WA, jadi sebaiknya dibaca di ___.', a: ['laptop'] },
+      { id: 'ta1d', p: 'Profil yang dikerjakan dipilih secara ___ sesuai pembimbing, bukan profil puskesmas sendiri.', a: ['random', 'acak'] },
+      { id: 'ta1e', p: 'Hasil folio ___ dipresentasikan; dinilai pembimbing lalu dibawa penguji saat ujian lisan.', a: ['tidak'] },
+      { id: 'ta1f', p: 'Format penulisan sama seperti Lokakarya IKM Blok ___.', a: ['27–28', '27-28', '27 28'], keys: ['27', '28'] }
+    ] },
+    { id: 'ta2', t: 'Urutan analisis (wajib urut)', items: [
+      { id: 'ta2z', p: 'Urutan analisis profil: ___', a: ['Analisis data → masalah pelayanan & masalah kesehatan → prioritas USG → akar masalah fishbone → rencana penyelesaian POA'],
+        z: ['Analisis data', '→ masalah pelayanan & masalah kesehatan', '→ prioritas USG', '→ akar masalah fishbone', '→ rencana penyelesaian POA'], keys: ['data', 'usg', 'fishbone', 'poa'] },
+      { id: 'ta2a', p: 'Langkah 1: analisis ___ (geografi, demografi, sosek, data khusus).', a: ['data'] },
+      { id: 'ta2b', p: 'Masalah pelayanan diprioritaskan dengan metode ___.', a: ['USG'] },
+      { id: 'ta2c', p: 'Akar masalah dicari dengan diagram ___ (Ishikawa).', a: ['fishbone', 'tulang ikan'] },
+      { id: 'ta2d', p: 'Rencana penyelesaian masalah ditulis dalam bentuk ___ (atau RUK).', a: ['POA', 'plan of action'] },
+      { id: 'ta2e', p: 'Data yang tidak ada di profil: tulis rumusnya lalu "tidak ___ dalam profil".', a: ['tercantum'] }
+    ] }
+  ] },
+  { id: 't-geo', title: 'Data Geografi & Demografi', tag: 'Analisis data', color: '#1f5fae', units: [
+    { id: 'tg1', t: 'Geografi: radius, bidan, posyandu', items: [
+      { id: 'tg1z', p: 'Rumus radius wilayah kerja: ___', a: ['r = √(luas wilayah ÷ π)'], z: ['r', '=', '√(', 'luas wilayah', '÷', 'π', ')'], keys: ['luas', 'π'] },
+      { id: 'tg1a', p: 'Radius < 3 km (L < 28,5 km²) termasuk kategori ___.', a: ['optimal'] },
+      { id: 'tg1b', p: 'Radius < 5 km (L < 78,5 km²) termasuk kategori ___.', a: ['efektif'] },
+      { id: 'tg1c', p: 'Standar bidan desa: 1 bidan untuk 1 ___.', a: ['desa'] },
+      { id: 'tg1d', p: 'Standar posyandu: 1 posyandu untuk 1 ___.', a: ['RW'] },
+      { id: 'tg1e', p: 'Jarak puskesmas ke kota/RS dianalisis untuk menilai waktu ___ dan distribusi obat.', a: ['rujukan'] }
+    ] },
+    { id: 'tg2', t: 'Demografi: kepadatan, KK, family size', items: [
+      { id: 'tg2a', p: 'Idealnya 1 puskesmas melayani ±___ penduduk.', a: ['30.000', '30000'], num: 30000 },
+      { id: 'tg2z1', p: 'Rumus kepadatan bruto: ___', a: ['kepadatan bruto = jumlah penduduk ÷ luas wilayah'], z: ['kepadatan bruto', '=', 'jumlah penduduk', '÷', 'luas wilayah'], keys: ['penduduk', 'wilayah'] },
+      { id: 'tg2z2', p: 'Rumus kepadatan netto: ___', a: ['kepadatan netto = jumlah penduduk ÷ luas pemukiman'], z: ['kepadatan netto', '=', 'jumlah penduduk', '÷', 'luas pemukiman'], keys: ['penduduk', 'pemukiman'] },
+      { id: 'tg2b', p: 'Kepadatan netto < ___ jiwa/km² dianggap tidak padat (template).', a: ['5.000', '5000'], num: 5000 },
+      { id: 'tg2z3', p: 'Rumus family size: ___', a: ['family size = jumlah penduduk ÷ jumlah KK'], z: ['family size', '=', 'jumlah penduduk', '÷', 'jumlah KK'], keys: ['penduduk', 'kk'] },
+      { id: 'tg2c', p: 'Family size ideal ±___ jiwa per KK; di bawahnya → program KB berhasil.', a: ['4', 'empat'], num: 4 }
+    ] },
+    { id: 'tg3', t: 'Kebutuhan posyandu & sasaran', items: [
+      { id: 'tg3a', p: '1 posyandu idealnya untuk ___ KK.', a: ['120'], num: 120 },
+      { id: 'tg3b', p: '1 posyandu idealnya untuk ___ balita.', a: ['100'], num: 100 },
+      { id: 'tg3c', p: '1 posyandu idealnya untuk ___ penduduk.', a: ['700'], num: 700 },
+      { id: 'tg3d', p: 'Jumlah PUS penting sebagai sasaran program KB dan imunisasi ___.', a: ['Td', 'TT', 'tetanus'] },
+      { id: 'tg3e', p: 'Hitung kebutuhan posyandu memakai posyandu ___, bukan posyandu lansia/remaja.', a: ['balita'] }
+    ] },
+    { id: 'tg4', t: 'Sosial-ekonomi & data khusus', items: [
+      { id: 'tg4a', p: 'Pendidikan rendah = tidak tamat SD + tamat SD + tamat ___.', a: ['SMP'] },
+      { id: 'tg4b', p: 'Pendidikan tinggi = tamat SMA + tamat ___.', a: ['perguruan tinggi', 'universitas', 'PT'] },
+      { id: 'tg4c', p: 'Mayoritas berpendidikan rendah → penyuluhan harus sederhana, visual, dan melibatkan ___.', a: ['kader', 'tokoh masyarakat'] },
+      { id: 'tg4d', p: 'Posyandu dengan cakupan kegiatan > 50% dan dana sehat ≥ 50% KK berstrata ___.', a: ['mandiri'] },
+      { id: 'tg4e', p: 'Posbindu, posyandu, poskestren, dan pos UKK termasuk ___ (upaya kesehatan bersumber daya masyarakat).', a: ['UKBM'] }
+    ] },
+    { id: 'tg5', t: 'Hitung cepat data profil', items: [
+      { id: 'tg5a', p: 'Luas 34,93 km². Radius = ___ km (2 desimal).', a: ['3,33'], num: 3.33, tol: 0.02 },
+      { id: 'tg5b', p: 'Radius 3,33 km termasuk kategori ___.', a: ['efektif'] },
+      { id: 'tg5c', p: 'Penduduk 69.197; luas 34,93 km². Kepadatan bruto = ___ jiwa/km² (bulatkan).', a: ['1.981', '1981'], num: 1981, tol: 1 },
+      { id: 'tg5d', p: 'Penduduk 69.197; KK 20.843. Family size = ___ (2 desimal).', a: ['3,32'], num: 3.32, tol: 0.01 },
+      { id: 'tg5e', p: 'KK 20.843 → posyandu dibutuhkan = ___ (bulatkan ke atas).', a: ['174'], num: 174, tol: 0.4 }
+    ] }
+  ] },
+  { id: 't-masalah', title: 'Masalah Pelayanan & Masalah Kesehatan', tag: 'Inti penilaian', color: '#1f5fae', units: [
+    { id: 'tm1', t: 'Masalah pelayanan kesehatan', items: [
+      { id: 'tm1a', p: 'Masalah pelayanan kesehatan = ___ antara cakupan dan target (cakupan tidak mencapai target).', a: ['kesenjangan'] },
+      { id: 'tm1z1', p: 'Rumus cakupan: ___', a: ['cakupan = pencapaian ÷ sasaran × 100%'], z: ['cakupan', '=', 'pencapaian', '÷', 'sasaran', '× 100%'], keys: ['pencapaian', 'sasaran', '100'] },
+      { id: 'tm1z2', p: 'Rumus kesenjangan: ___', a: ['kesenjangan = cakupan − target'], z: ['kesenjangan', '=', 'cakupan', '−', 'target'], keys: ['cakupan', 'target'] },
+      { id: 'tm1b', p: 'Kesenjangan bernilai ___ berarti ada masalah pelayanan kesehatan.', a: ['negatif', 'minus'] },
+      { id: 'tm1c', p: 'Bila target tidak tercantum di profil, pakai target ___%.', a: ['100'], num: 100 },
+      { id: 'tm1d', p: 'Jangan tertukar: target = harapan, ___ = kenyataan/hasil, sasaran = populasi yang dituju.', a: ['cakupan'] }
+    ] },
+    { id: 'tm2', t: 'Masalah kesehatan (definisi dosen)', items: [
+      { id: 'tm2a', p: 'Masalah kesehatan = penyakit ___ dan menular yang angka kejadian/kematiannya meningkat.', a: ['akut'] },
+      { id: 'tm2b', p: 'Masalah kesehatan adalah penyakit yang berpotensi menjadi ___.', a: ['KLB', 'kejadian luar biasa'] },
+      { id: 'tm2c', p: 'Contoh masalah kesehatan: DBD, ___, pneumonia, COVID-19.', a: ['diare'] },
+      { id: 'tm2d', p: 'Masalah kesehatan ___ dipilih dari 10 penyakit terbanyak (gastritis, common cold).', a: ['tidak', 'bukan'] },
+      { id: 'tm2e', p: 'TB ___ termasuk masalah kesehatan karena kronis & stabil (tanpa lonjakan mendadak).', a: ['tidak', 'bukan'] },
+      { id: 'tm2f', p: 'Bila profil tidak menunjukkan lonjakan penyakit seperti itu, tulis "tidak ada masalah ___".', a: ['kesehatan'] }
+    ] },
+    { id: 'tm3', t: 'Sasaran khusus & jebakan cakupan', items: [
+      { id: 'tm3a', p: 'Sasaran penanganan komplikasi kebidanan = ___% × jumlah ibu hamil.', a: ['20'], num: 20 },
+      { id: 'tm3b', p: 'Sasaran penanganan komplikasi neonatus = ___% × jumlah bayi.', a: ['15'], num: 15 },
+      { id: 'tm3c', p: 'Cakupan > 100% bisa terjadi karena sasaran berupa ___ (proyeksi), pasien luar wilayah, atau pencatatan ganda.', a: ['estimasi', 'perkiraan'] },
+      { id: 'tm3d', p: 'Cakupan K4: 410 dilayani dari 503 sasaran = ___% (1 desimal).', a: ['81,5'], num: 81.5, tol: 0.1 },
+      { id: 'tm3e', p: 'Cakupan 81,5% dengan target 100% → kesenjangan = ___%.', a: ['-18,5', '−18,5'], num: -18.5, tol: 0.1 }
+    ] }
+  ] },
+  { id: 't-usg', title: 'USG, Fishbone & POA', tag: 'Prioritas → solusi', color: '#1f5fae', units: [
+    { id: 'tu1', t: 'Metode USG (& PAHO)', items: [
+      { id: 'tu1a', p: 'U pada USG = ___: seberapa mendesak harus ditangani.', a: ['Urgency'] },
+      { id: 'tu1b', p: 'S pada USG = ___: seberapa serius dampaknya.', a: ['Seriousness'] },
+      { id: 'tu1c', p: 'G pada USG = ___: seberapa cepat memburuk bila dibiarkan.', a: ['Growth'] },
+      { id: 'tu1z', p: 'Rumus total USG: ___', a: ['Total USG = U + S + G (skor 1–5)'], z: ['Total USG', '=', 'U', '+', 'S', '+', 'G', '(skor 1–5)'], keys: ['u', 's', 'g'] },
+      { id: 'tu1z2', p: 'Rumus total PAHO: ___', a: ['Total PAHO = M × S × V × C (skor 1–10)'], z: ['Total PAHO', '=', 'M', '×', 'S', '×', 'V', '×', 'C', '(skor 1–10)'], keys: ['m', 's', 'v', 'c'] },
+      { id: 'tu1d', p: 'USG skornya dijumlah; PAHO skornya ___.', a: ['dikali', 'dikalikan'] }
+    ] },
+    { id: 'tu2', t: 'Fishbone (akar masalah)', items: [
+      { id: 'tu2z', p: '5 tulang fishbone: ___', a: ['Manusia, Metode, Sarana, Dana, Lingkungan'], z: ['Manusia', 'Metode', 'Sarana', 'Dana', 'Lingkungan'], keys: ['manusia', 'metode', 'sarana', 'dana', 'lingkungan'] },
+      { id: 'tu2a', p: 'Kepala ikan pada fishbone diisi masalah ___ yang terpilih dari USG.', a: ['prioritas', 'pelayanan'] },
+      { id: 'tu2b', p: 'Pengetahuan ibu kurang atau kader terbatas termasuk tulang ___.', a: ['manusia'] },
+      { id: 'tu2c', p: 'Anggaran promosi atau pelatihan terbatas termasuk tulang ___.', a: ['dana'] },
+      { id: 'tu2d', p: 'Budaya setempat atau akses jalan sulit termasuk tulang ___.', a: ['lingkungan'] }
+    ] },
+    { id: 'tu3', t: 'Dari fishbone ke POA', items: [
+      { id: 'tu3z', p: 'Alur setelah prioritas: ___', a: ['Prioritas masalah → penyebab (fishbone) → alternatif penyelesaian → pemecahan terpilih → POA/RUK'],
+        z: ['Prioritas masalah', '→ penyebab (fishbone)', '→ alternatif penyelesaian', '→ pemecahan terpilih', '→ POA/RUK'], keys: ['fishbone', 'alternatif', 'terpilih', 'poa'] },
+      { id: 'tu3z2', p: 'Rumus pemilihan alternatif: ___', a: ['Prioritas = (M × I × V) ÷ C'], z: ['Prioritas', '=', '(M × I × V)', '÷', 'C'], keys: ['m', 'i', 'v', 'c'] },
+      { id: 'tu3a', p: 'Pada rumus MIV/C, huruf C adalah ___ (biaya).', a: ['cost'] },
+      { id: 'tu3b', p: 'Isi POA minimal: kegiatan, tujuan, sasaran, penanggung jawab, mitra, waktu pelaksanaan, anggaran, dan ___.', a: ['indikator', 'evaluasi'] },
+      { id: 'tu3c', p: 'Evaluasi POA dinilai dari indikator input, proses, output, dan ___.', a: ['outcome'] }
+    ] }
+  ] }
+];
+
+// =====================================================================================
+// UJIAN LISAN — pembuka dari folio + topik IKM umum yang disebut dosen
+// =====================================================================================
+const HAFALAN_LISAN = [
+  { id: 'l-folio', title: 'Pembuka: Pertahankan Folio', tag: 'Pertanyaan pertama penguji', color: '#7a3fb3', units: [
+    { id: 'lf1', t: 'Jawaban baku pembuka', items: [
+      { id: 'lf1a', p: 'Penguji membaca lembar ___ hasil ujian tulis, lalu tanya-jawab dari situ.', a: ['folio'] },
+      { id: 'lf1b', p: 'Masalah pelayanan kesehatan = kesenjangan antara cakupan dan ___.', a: ['target'] },
+      { id: 'lf1c', p: 'Alasan memilih masalah pelayanan tertentu: skor ___ tertinggi.', a: ['USG'] },
+      { id: 'lf1d', p: 'Setiap masalah pelayanan yang disebut harus bisa dijelaskan cara hitung ___-nya.', a: ['cakupan'] },
+      { id: 'lf1e', p: 'Masalah kesehatan = penyakit akut menular yang meningkat dan berpotensi ___.', a: ['KLB'] },
+      { id: 'lf1f', p: 'Jawab hanya yang bisa kamu ___ (jangan menyebut masalah yang tidak bisa dihitung).', a: ['pertanggungjawabkan', 'pertanggung jawabkan'], keys: ['pertanggung'] }
+    ] }
+  ] },
+  { id: 'l-pkm', title: 'Puskesmas, Klaster & Posyandu', tag: 'Pengalaman di lapangan', color: '#7a3fb3', units: [
+    { id: 'lp1', t: 'Sistem klaster puskesmas (ILP)', items: [
+      { id: 'lp1a', p: 'Klaster 1 = ___.', a: ['manajemen'] },
+      { id: 'lp1b', p: 'Klaster 2 = ibu dan ___.', a: ['anak'] },
+      { id: 'lp1c', p: 'Klaster 3 = usia dewasa dan ___.', a: ['lansia', 'lanjut usia'] },
+      { id: 'lp1d', p: 'Klaster 4 = penanggulangan penyakit ___ (termasuk surveilans & kesling).', a: ['menular'] },
+      { id: 'lp1e', p: 'Klaster 5 = lintas ___ (gawat darurat, farmasi, laboratorium).', a: ['klaster'] },
+      { id: 'lp1f', p: 'Klaster puskesmas adalah bagian dari Transformasi Layanan Primer: Integrasi Layanan ___ (ILP).', a: ['Primer'] }
+    ] },
+    { id: 'lp2', t: 'Posyandu: syarat & 5 meja', items: [
+      { id: 'lp2z', p: 'Urutan 5 meja posyandu: ___', a: ['Pendaftaran → Penimbangan → Pencatatan → Penyuluhan → Pelayanan kesehatan'],
+        z: ['Meja 1 Pendaftaran', 'Meja 2 Penimbangan', 'Meja 3 Pencatatan (KMS)', 'Meja 4 Penyuluhan', 'Meja 5 Pelayanan kesehatan'], keys: ['pendaftaran', 'penimbangan', 'pencatatan', 'penyuluhan', 'pelayanan'] },
+      { id: 'lp2a', p: 'Meja 1–4 dilaksanakan oleh kader, meja 5 oleh ___.', a: ['tenaga kesehatan', 'nakes', 'petugas kesehatan'], keys: ['kesehatan'] },
+      { id: 'lp2b', p: 'Posyandu adalah UKBM yang dikelola dari, oleh, untuk, dan ___ masyarakat.', a: ['bersama'] },
+      { id: 'lp2c', p: 'Strata posyandu dari terendah: pratama → madya → ___ → mandiri.', a: ['purnama'] },
+      { id: 'lp2d', p: 'Posyandu pratama: kegiatan belum rutin dan kader kurang dari ___ orang.', a: ['5', 'lima'], num: 5 }
+    ] },
+    { id: 'lp3', t: 'KMS & status gizi', items: [
+      { id: 'lp3a', p: 'KMS memuat kurva berat badan menurut ___ (BB/U).', a: ['umur', 'usia'] },
+      { id: 'lp3b', p: 'Sumbu X KMS = umur (bulan); sumbu Y = ___.', a: ['berat badan', 'BB'] },
+      { id: 'lp3c', p: 'Garis pertumbuhan naik mengikuti pita/kenaikan ≥ KBM diberi kode ___.', a: ['N', 'naik'] },
+      { id: 'lp3d', p: 'Tidak naik 2× berturut-turut atau di bawah garis merah (BGM) → ___ ke puskesmas.', a: ['rujuk', 'dirujuk'] },
+      { id: 'lp3e', p: 'KMS ___ bisa menilai stunting karena hanya memuat BB/U.', a: ['tidak'] }
+    ] }
+  ] },
+  { id: 'l-gizi', title: 'Gizi, Stunting & Defisiensi', tag: 'Isu utama Indonesia', color: '#7a3fb3', units: [
+    { id: 'lg1', t: 'Stunting & 1000 HPK', items: [
+      { id: 'lg1a', p: 'Stunting = panjang/tinggi badan menurut umur (PB/U atau TB/U) < −___ SD.', a: ['2', 'dua'], num: 2 },
+      { id: 'lg1b', p: 'Sangat pendek (severely stunted) = TB/U < −___ SD.', a: ['3', 'tiga'], num: 3 },
+      { id: 'lg1c', p: '1000 HPK = sejak kehamilan sampai anak berusia ___ tahun.', a: ['2', 'dua'], num: 2 },
+      { id: 'lg1d', p: 'Intervensi gizi ___ = langsung oleh sektor kesehatan (TTD, ASI, MP-ASI, imunisasi).', a: ['spesifik'] },
+      { id: 'lg1e', p: 'Intervensi gizi ___ = tidak langsung oleh sektor non-kesehatan (air bersih, sanitasi, pangan).', a: ['sensitif'] },
+      { id: 'lg1f', p: 'Porsi kontribusi: spesifik ±30%, sensitif ±___%.', a: ['70'], num: 70 }
+    ] },
+    { id: 'lg2', t: 'Defisiensi vitamin A, Fe, yodium', items: [
+      { id: 'lg2a', p: 'Gejala awal kekurangan vitamin A: buta ___ (XN).', a: ['senja'] },
+      { id: 'lg2b', p: 'Kekurangan vitamin A berat merusak kornea mata: ___ (X3).', a: ['keratomalasia'] },
+      { id: 'lg2c', p: 'Pencegahan KVA: kapsul vitamin A bulan Februari dan ___.', a: ['Agustus'] },
+      { id: 'lg2d', p: 'Defisiensi Fe menyebabkan ___ gizi besi.', a: ['anemia'] },
+      { id: 'lg2e', p: 'Defisiensi yodium menyebabkan GAKY, misalnya gondok dan ___ (kerdil, keterbelakangan).', a: ['kretin', 'kretinisme'] },
+      { id: 'lg2f', p: 'Pencegahan GAKY utama: konsumsi garam ___.', a: ['beryodium'] }
+    ] }
+  ] },
+  { id: 'l-cegah', title: 'Five Level of Prevention', tag: 'dr. Ivonne', color: '#7a3fb3', units: [
+    { id: 'lc1', t: '5 level Leavell & Clark', items: [
+      { id: 'lc1z', p: 'Urutan 5 level pencegahan: ___', a: ['Health promotion → Specific protection → Early diagnosis & prompt treatment → Disability limitation → Rehabilitation'],
+        z: ['Health promotion', 'Specific protection', 'Early diagnosis & prompt treatment', 'Disability limitation', 'Rehabilitation'], keys: ['promotion', 'protection', 'diagnosis', 'disability', 'rehabilitation'] },
+      { id: 'lc1a', p: 'Pencegahan primer = health promotion + specific ___.', a: ['protection'] },
+      { id: 'lc1b', p: 'Pencegahan sekunder = early diagnosis & ___ treatment.', a: ['prompt'] },
+      { id: 'lc1c', p: 'Pencegahan tersier = disability limitation + ___.', a: ['rehabilitation', 'rehabilitasi'] },
+      { id: 'lc1d', p: 'Sasaran pencegahan primer: orang yang ___ / berisiko (belum sakit).', a: ['sehat'] }
+    ] },
+    { id: 'lc2', t: 'Implementasi pada DM', items: [
+      { id: 'lc2a', p: 'Primer DM: edukasi ___ (cek kesehatan, enyahkan rokok, rajin aktivitas, diet, istirahat, kelola stres).', a: ['CERDIK'] },
+      { id: 'lc2b', p: 'Sekunder DM: skrining gula darah di ___ / posyandu ILP, lalu terapi dini.', a: ['Posbindu'] },
+      { id: 'lc2c', p: 'Tersier DM: ___ (program BPJS untuk DM tipe 2 & hipertensi), perawatan kaki diabetik.', a: ['Prolanis'] },
+      { id: 'lc2d', p: 'Untuk penyandang PTM dipakai pesan ___ (periksa rutin, atasi, tetap diet, upayakan aktivitas, hindari rokok).', a: ['PATUH'] },
+      { id: 'lc2e', p: 'Prolanis dibiayai oleh ___.', a: ['BPJS Kesehatan', 'BPJS'] }
+    ] }
+  ] },
+  { id: 'l-bpjs', title: 'BPJS Kesehatan / JKN', tag: 'dr. Dani', color: '#7a3fb3', units: [
+    { id: 'lb1', t: 'Asas, prinsip & kelas', items: [
+      { id: 'lb1z', p: '3 asas SJSN: ___', a: ['kemanusiaan, manfaat, keadilan sosial'], z: ['Kemanusiaan', 'Manfaat', 'Keadilan sosial'], keys: ['kemanusiaan', 'manfaat', 'keadilan'] },
+      { id: 'lb1a', p: 'Prinsip ___: tidak mencari keuntungan.', a: ['nirlaba'] },
+      { id: 'lb1b', p: 'Prinsip ___: jaminan tetap berlaku walau pindah kerja/domisili.', a: ['portabilitas'] },
+      { id: 'lb1c', p: 'Prinsip ___: yang mampu membantu yang kurang mampu, yang sehat membantu yang sakit.', a: ['gotong royong', 'kegotongroyongan'], keys: ['gotong'] },
+      { id: 'lb1d', p: 'Prinsip kepesertaan bersifat ___.', a: ['wajib'] },
+      { id: 'lb1e', p: 'Kelas rawat 1/2/3 bertahap diganti ___ (Kelas Rawat Inap Standar).', a: ['KRIS'] }
+    ] },
+    { id: 'lb2', t: 'Peserta & pembayaran', items: [
+      { id: 'lb2a', p: 'Peserta yang iurannya dibayar pemerintah = ___.', a: ['PBI', 'penerima bantuan iuran'] },
+      { id: 'lb2b', p: 'Iuran pekerja penerima upah: 5% (4% pemberi kerja + ___% pekerja).', a: ['1', 'satu'], num: 1 },
+      { id: 'lb2c', p: 'BPJS membayar puskesmas/FKTP dengan sistem ___.', a: ['kapitasi'] },
+      { id: 'lb2d', p: 'BPJS membayar rumah sakit dengan sistem ___.', a: ['INA-CBGs', 'INA CBG', 'INACBGs'], keys: ['ina'] },
+      { id: 'lb2e', p: 'Dasar hukum BPJS: UU Nomor ___ Tahun 2011.', a: ['24'], num: 24 }
+    ] }
+  ] },
+  { id: 'l-kia', title: 'Safe Motherhood, ANC & KB', tag: 'dr. Dani', color: '#7a3fb3', units: [
+    { id: 'lk1', t: 'Safe Motherhood & 10T/12T', items: [
+      { id: 'lk1z', p: '4 pilar Safe Motherhood: ___', a: ['KB, ANC, persalinan bersih & aman, pelayanan obstetri esensial'], z: ['Keluarga Berencana', 'Pelayanan antenatal (ANC)', 'Persalinan bersih & aman', 'Pelayanan obstetri esensial'], keys: ['berencana', 'antenatal', 'persalinan', 'obstetri'] },
+      { id: 'lk1a', p: '10T: timbang BB & ukur TB, ukur tekanan ___, ukur LILA, ukur TFU, …', a: ['darah'] },
+      { id: 'lk1b', p: '10T: tentukan presentasi janin & ___ (denyut jantung janin).', a: ['DJJ'] },
+      { id: 'lk1c', p: '10T: skrining status imunisasi ___ dan beri bila perlu.', a: ['tetanus', 'Td', 'TT'] },
+      { id: 'lk1d', p: '10T: beri tablet tambah darah minimal ___ tablet.', a: ['90'], num: 90 },
+      { id: 'lk1e', p: '10T terakhir: tatalaksana kasus dan ___ (konseling).', a: ['temu wicara'] },
+      { id: 'lk1f', p: '12T = 10T + USG + skrining ___.', a: ['jiwa', 'kesehatan jiwa'], keys: ['jiwa'] }
+    ] },
+    { id: 'lk2', t: 'KB: MKJP & IUD', items: [
+      { id: 'lk2z', p: 'Metode MKJP: ___', a: ['IUD, implan, MOW, MOP'], z: ['IUD', 'Implan', 'MOW (tubektomi)', 'MOP (vasektomi)'], keys: ['iud', 'implan', 'mow', 'mop'] },
+      { id: 'lk2a', p: 'Non-MKJP: pil, suntik, dan ___.', a: ['kondom'] },
+      { id: 'lk2b', p: 'IUD non-medicated (inert) bekerja lewat reaksi ___ di endometrium.', a: ['benda asing'] },
+      { id: 'lk2c', p: 'IUD medicated mengandung tembaga (Cu) atau hormon ___ (LNG).', a: ['levonorgestrel'] },
+      { id: 'lk2d', p: 'Ion Cu pada IUD bersifat ___ (mengganggu sperma).', a: ['spermisidal', 'spermisida'], keys: ['spermisid'] },
+      { id: 'lk2e', p: 'IUD Cu-T 380A dapat dipakai sampai ±___ tahun.', a: ['10', 'sepuluh'], num: 10 }
+    ] }
+  ] },
+  { id: 'l-klb', title: 'KLB, Germas, PHBS & Pencegahan Populer', tag: 'Sering keluar', color: '#7a3fb3', units: [
+    { id: 'll1', t: 'KLB: kriteria & kapan dihentikan', items: [
+      { id: 'll1a', p: 'Kriteria KLB ada ___ (cukup memenuhi satu).', a: ['7', 'tujuh'], num: 7 },
+      { id: 'll1b', p: 'KLB dihentikan bila tidak ada kasus baru selama 2 × masa ___ terpanjang.', a: ['inkubasi'] },
+      { id: 'll1c', p: 'Kenaikan kesakitan ≥ ___ kali dibanding periode sebelumnya = kriteria KLB.', a: ['2', 'dua'], num: 2 },
+      { id: 'll1d', p: 'KLB ditetapkan kepala daerah; wabah ditetapkan ___.', a: ['Menteri Kesehatan', 'Menkes'], keys: ['men'] }
+    ] },
+    { id: 'll2', t: 'Germas, 3M Plus, HIV ABCDE', items: [
+      { id: 'll2z', p: '3 kegiatan utama Germas: ___', a: ['cek kesehatan rutin, makan sayur & buah, aktivitas fisik'], z: ['Cek kesehatan rutin', 'Makan sayur & buah', 'Aktivitas fisik'], keys: ['cek', 'sayur', 'aktivitas'] },
+      { id: 'll2z2', p: '3M Plus DBD: ___', a: ['Menguras, Menutup, Mendaur ulang + Plus'], z: ['Menguras', 'Menutup', 'Mendaur ulang', '+ Plus (ikan, larvasida, kelambu, repelen)'], keys: ['menguras', 'menutup', 'daur'] },
+      { id: 'll2z3', p: 'Pencegahan HIV ABCDE: ___', a: ['Abstinence, Be faithful, Condom, Don\'t use drugs, Education'], z: ['Abstinence', 'Be faithful', 'Condom', "Don't use drugs", 'Education'], keys: ['abstinence', 'faithful', 'condom', 'drugs', 'education'] },
+      { id: 'll2a', p: 'Plus pada 3M Plus contohnya memelihara ikan pemakan ___.', a: ['jentik'] },
+      { id: 'll2b', p: 'Target angka bebas jentik (ABJ) ≥ ___%.', a: ['95'], num: 95 }
+    ] },
+    { id: 'll3', t: 'PHBS rumah tangga (10 indikator)', items: [
+      { id: 'll3a', p: 'PHBS 1: persalinan ditolong ___.', a: ['tenaga kesehatan', 'nakes'], keys: ['kesehatan'] },
+      { id: 'll3b', p: 'PHBS 2: memberi ASI ___.', a: ['eksklusif'] },
+      { id: 'll3c', p: 'PHBS 3: menimbang balita setiap ___.', a: ['bulan'] },
+      { id: 'll3d', p: 'PHBS 4–6: cuci tangan pakai sabun, memakai air bersih, memakai ___ sehat.', a: ['jamban'] },
+      { id: 'll3e', p: 'PHBS 7–9: memberantas jentik, makan buah & sayur, melakukan ___ setiap hari.', a: ['aktivitas fisik'], keys: ['aktivitas'] },
+      { id: 'll3f', p: 'PHBS 10: tidak ___ di dalam rumah.', a: ['merokok'] }
+    ] }
+  ] },
+  { id: 'l-ps', title: 'Patient Safety, PAK & Five Star Doctor', tag: 'dr. Ivonne & dr. Dani', color: '#7a3fb3', units: [
+    { id: 'lx1', t: 'Patient safety & PAK (ulang cepat)', items: [
+      { id: 'lx1a', p: 'KTD yang menyebabkan kematian/cedera serius = kejadian ___.', a: ['sentinel'] },
+      { id: 'lx1b', p: 'Sasaran keselamatan pasien ada ___ (SKP).', a: ['6', 'enam'], num: 6 },
+      { id: 'lx1z', p: '7 langkah diagnosis PAK: ___', a: ['Diagnosis klinis → Pajanan → Hubungan → Besar pajanan → Faktor individu → Pajanan di luar kerja → Diagnosis PAK'],
+        z: ['Diagnosis klinis', 'Pajanan di tempat kerja', 'Hubungan pajanan-penyakit', 'Besar pajanan', 'Faktor individu', 'Pajanan di luar kerja', 'Diagnosis PAK'], keys: ['klinis', 'pajanan', 'hubungan', 'individu', 'pak'] },
+      { id: 'lx1c', p: 'Lapis terakhir hierarki pengendalian bahaya kerja: ___.', a: ['APD'] }
+    ] },
+    { id: 'lx2', t: 'Five Star Doctor (+2 Indonesia)', items: [
+      { id: 'lx2z', p: 'Five Star Doctor (WHO): ___', a: ['Care provider, Decision maker, Communicator, Community leader, Manager'],
+        z: ['Care provider', 'Decision maker', 'Communicator', 'Community leader', 'Manager'], keys: ['care', 'decision', 'communicator', 'leader', 'manager'] },
+      { id: 'lx2a', p: 'Dokter sebagai pemberi layanan = care ___.', a: ['provider'] },
+      { id: 'lx2b', p: 'Dokter yang memimpin & memberdayakan masyarakat = community ___.', a: ['leader'] },
+      { id: 'lx2c', p: 'Tambahan Indonesia (Seven Star Doctor) menurut catatan: researcher dan ___ (iman & takwa).', a: ['IMTAQ', 'iman dan takwa', 'iman & takwa'], keys: ['iman'] }
+    ] }
+  ] }
+];
+
+// Tiga jalur hafalan, urut sesuai jadwal ujian.
+const HAFALAN_TRACKS = [
+  { id: 'posttest', exam: 'posttest', title: 'Posttest', modules: HAFALAN, color: '#c2570c' },
+  { id: 'tulis', exam: 'tulis', title: 'Ujian Tulis', modules: HAFALAN_TULIS, color: '#1f5fae' },
+  { id: 'lisan', exam: 'lisan', title: 'Ujian Lisan', modules: HAFALAN_LISAN, color: '#7a3fb3' }
 ];

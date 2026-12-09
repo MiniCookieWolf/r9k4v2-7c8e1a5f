@@ -540,3 +540,30 @@ body.has-tts .toast { bottom: calc(var(--nav-h) + var(--safe-b) + 114px); }
   .hfsteps li { font-size: 10.5px; }
   .hfp { font-size: calc(var(--fs-read) + 1px); }
 }
+
+/* ===== Hafalan v1.6: jalur per ujian + puzzle susun ulang ===== */
+.hftabs { margin: 0 0 6px; }
+.hftabs .pill { text-decoration: none; display: inline-flex; align-items: center; }
+.hfhero { background: linear-gradient(135deg, color-mix(in srgb, var(--hc, var(--post)) 14%, var(--surface)), var(--surface)); }
+.hfhero small { color: var(--hc, var(--post)); }
+.hfmodebar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 0 0 12px; }
+.hfmodebar > span { font-size: 13px; font-weight: 700; color: var(--ink-3); text-transform: uppercase; letter-spacing: .05em; }
+.hfpz-label { font-size: var(--fs-read); }
+.pzline { min-height: 58px; display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; padding: 10px; border-radius: 12px;
+  border: 2px dashed var(--line); background: var(--surface-2); }
+.pzline.empty span { color: var(--ink-3); font-size: 14px; align-self: center; }
+.pzpool { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip.pzc { font-size: 15px; font-weight: 650; padding: 9px 12px; border-radius: 12px; min-height: 42px; line-height: 1.3; text-align: left;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; box-shadow: var(--shadow); max-width: 100%; white-space: normal; }
+.chip.pzc:active { transform: scale(.97); }
+.chip.pzc.on { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); box-shadow: none; }
+.chip.pzc:disabled { cursor: default; opacity: .9; }
+.hfq.ok .pzline { border-color: var(--ok); border-style: solid; }
+.hfq.bad .pzline { border-color: var(--danger); border-style: solid; }
+.fcbar .btn:disabled { opacity: .45; }
+@media (max-width: 420px) {
+  .chip.pzc { font-size: 14px; padding: 8px 10px; min-height: 40px; }
+  .hfmodebar .seg button { padding: 7px 8px; }
+}
+
+.hfgo { color: #fff !important; }

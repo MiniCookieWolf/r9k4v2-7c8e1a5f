@@ -257,6 +257,8 @@ Setelah menemukan prioritas masalah, buat fishbone.
 
 **List 10 masalah terbanyak di puskesmas (dengan PAHO) → skor 1–10.**
 
+*[catatan pengarahan dosen: masalah kesehatan sebaiknya penyakit **akut menular berpotensi KLB** yang meningkat (DBD, diare, pneumonia), bukan sekadar 10 penyakit terbanyak; TB tidak termasuk.]*
+
 | | Masalah kesehatan | M | S | V | C | total |
 |---|---|---|---|---|---|---|
 | 1 | … | | | | | |

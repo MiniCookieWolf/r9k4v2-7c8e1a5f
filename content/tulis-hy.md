@@ -19,7 +19,7 @@ jadwal: "Senin, 14 Desember 2026, 07.00–10.00, D202 (Offline · 3 jam · Open 
 
 ```
 A. GEOGRAFI (11 poin) → B. DEMOGRAFI (10 poin) → C. SOSIAL-EKONOMI (5 poin) → D. DATA KHUSUS (SDM, sarana, prasarana, UKBM)
-→ E. MASALAH KESEHATAN (10 penyakit terbanyak → PAHO)  +  MASALAH PELAYANAN KESEHATAN (tabel target–sasaran–cakupan–kesenjangan)
+→ E. MASALAH KESEHATAN (penyakit akut menular yang meningkat/berpotensi KLB; bukan 10 penyakit terbanyak)  +  MASALAH PELAYANAN KESEHATAN (tabel target–sasaran–cakupan–kesenjangan)
 → PRIORITAS (USG) → AKAR MASALAH (FISHBONE: Manusia, Metode, Sarana, Dana, Lingkungan) → ALTERNATIF → PEMECAHAN TERPILIH → RUK/POA → EVALUASI
 ```
 
@@ -49,10 +49,10 @@ A. GEOGRAFI (11 poin) → B. DEMOGRAFI (10 poin) → C. SOSIAL-EKONOMI (5 poin) 
 | **Kesenjangan** | **cakupan − target** | **(+) baik; (−) MASALAH PELAYANAN KESEHATAN** |
 | Target tak tercantum | pakai **100%** (instruksi file analisis K5) | |
 | **USG** | skor 1–5 tiap U, S, G → **dijumlah** | skor tertinggi = prioritas |
-| **PAHO** | skor 1–10 tiap M, S, V, C → **TOTAL = M × S × V × C** | untuk **masalah kesehatan** (10 penyakit terbanyak) |
+| **PAHO** | skor 1–10 tiap M, S, V, C → **TOTAL = M × S × V × C** | opsional, bila ada >1 penyakit akut menular berpotensi KLB |
 
 ## 3. Definisi kunci (sering ditanya dokter setelah ujian)
-- **Masalah kesehatan:** kondisi/penyakit yang mengganggu kesehatan individu/kelompok/masyarakat (contoh: 10 penyakit terbanyak, mis. ISPA, hipertensi, diare). Ditentukan dari **data morbiditas/mortalitas**, diprioritaskan dengan **PAHO**.
+- **Masalah kesehatan (definisi pengarahan dosen):** penyakit **akut** dan **menular** yang **angka kejadiannya meningkat atau menimbulkan peningkatan kematian**, **berpotensi KLB**, perlu **penanganan segera** dan bila perlu **kerja sama lintas sektor** (contoh: **DBD, diare, pneumonia, COVID-19**). **Bukan** dipilih dari *10 penyakit terbanyak* (gastritis, common cold, hipertensi kurang cocok). **TB tidak termasuk** (menular tetapi kronis & stabil, tidak ada lonjakan mendadak). Jika di profil tidak ada lonjakan penyakit seperti itu, boleh ditulis **"tidak ada masalah kesehatan"**.
 - **Masalah pelayanan kesehatan:** **kesenjangan negatif** antara **cakupan** program dengan **target** (contoh: cakupan K4 81,5% vs target 100% → −18,5%). Ditentukan dari **tabel cakupan program**, diprioritaskan dengan **USG**.
 - **Cakupan** = hasil/pencapaian yang diukur terhadap sasaran; **target** = nilai yang ingin dicapai (SPM/renstra); **sasaran** = jumlah populasi yang dituju.
 - **Kenapa cakupan bisa > 100%?** Sasaran memakai **estimasi/proyeksi** (bukan data riil), ada pasien dari luar wilayah, pencatatan ganda, atau sasaran *underestimate*.
@@ -78,7 +78,7 @@ A. GEOGRAFI (11 poin) → B. DEMOGRAFI (10 poin) → C. SOSIAL-EKONOMI (5 poin) 
 
 **D. Data khusus:** ☐ personalia (dokter, dokter gigi, bidan, perawat, kesmas, kesling, gizi, ATLM, farmasi/apoteker, administrasi) + total + kecukupan ☐ sarana kesehatan di wilayah (RS, PKM RI/non-RI, pusling, pustu, apotek, klinik) ☐ prasarana (dental unit, IUD kit, poliklinik kit, ambulans, mobil pusling, motor, gedung, pustu, poskesdes, PONED, kondisi) ☐ jenis puskesmas & UKBM (posyandu + strata, posyandu remaja, poskestren, posbindu, pos UKK)
 
-**E. Masalah:** ☐ 10 penyakit terbanyak → PAHO ☐ tabel program (KIA, KB, gizi, imunisasi, kesling, P2M, PHBS) target–sasaran–cakupan–kesenjangan ☐ daftar masalah pelayanan (kesenjangan −) ☐ USG ☐ fishbone ☐ alternatif → terpilih ☐ RUK (kegiatan, tujuan, sasaran, program, PJ, mitra, pelaksanaan) ☐ evaluasi (indikator input-proses-output-outcome)
+**E. Masalah:** ☐ cari penyakit akut menular yang meningkat/berpotensi KLB (DBD, diare, pneumonia) atau tulis "tidak ada masalah kesehatan" ☐ tabel program (KIA, KB, gizi, imunisasi, kesling, P2M, PHBS) target–sasaran–cakupan–kesenjangan ☐ daftar masalah pelayanan (kesenjangan −) ☐ USG ☐ fishbone ☐ alternatif → terpilih ☐ RUK (kegiatan, tujuan, sasaran, program, PJ, mitra, pelaksanaan) ☐ evaluasi (indikator input-proses-output-outcome)
 
 ## 6. Manajemen waktu (3 jam)
 | Menit | Bagian |
@@ -86,7 +86,7 @@ A. GEOGRAFI (11 poin) → B. DEMOGRAFI (10 poin) → C. SOSIAL-EKONOMI (5 poin) 
 | 0–15 | Tulis soal (7 baris atas), baca cepat seluruh profil & tandai halaman data penting |
 | 15–60 | A + B (paling banyak hitungan) |
 | 60–85 | C + D |
-| 85–130 | E: tabel cakupan, kesenjangan, PAHO |
+| 85–130 | E: tabel cakupan & kesenjangan + masalah kesehatan (penyakit berpotensi KLB) |
 | 130–150 | USG + fishbone + alternatif + RUK |
 | 150–180 | **Cek ulang** (rumus, satuan, kesimpulan) & siap ditanya dokter |
 
