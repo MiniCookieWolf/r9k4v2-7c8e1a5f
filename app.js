@@ -2,8 +2,19 @@
 'use strict';
 
 /* ================= Versi & changelog ================= */
-const APP_VERSION = '1.4.0';
+const APP_VERSION = '1.5.0';
 const CHANGELOG = [
+  {
+    version: '1.5.0', date: '2026-12-09', title: 'Tab Hafalan Posttest',
+    items: [
+      'Tab baru “Hafalan”: jalur hafalan linear untuk 6 CBD posttest (30 langkah kecil, 170 fakta), dimulai dari kisi-kisi dr. Cindra (Vital Statistik & Program TB).',
+      'Tiap langkah: pemanasan materi sebelumnya → hafalkan 5–7 fakta → latihan isi-titik (yang salah diulang sampai benar) → cek akhir harus 100%. Langkah berikutnya baru terbuka setelah lulus.',
+      'Uji Modul (10 soal acak, lulus ≥ 80%) di akhir tiap CBD dan Ujian Akhir (30 soal acak, lulus ≥ 90%).',
+      'Jawaban diketik dan dinilai otomatis (toleran huruf besar, tanda baca, angka gaya Indonesia, salah ketik 1 huruf), atau mode “tunjukkan & nilai sendiri”.',
+      'Daftar “Ulang yang sering salah” untuk fakta yang paling sering keliru; progres hafalan ikut ekspor/impor.',
+      'Hafalan menjadi langkah wajib ke-2 di jalur belajar Posttest dan muncul di Beranda.'
+    ]
+  },
   {
     version: '1.4.0', date: '2026-12-06', title: 'Narator Suara (TTS) Natural & Ringan',
     items: [
@@ -84,6 +95,7 @@ const EXAMS = {
       'KIA-KB-Imunisasi dan KLB vs wabah (7 kriteria).'],
     steps: [
       { doc: 'posttest-hy', label: 'Baca High Yield 6 CBD', hint: 'Kisi-kisi pengarahan, rumus, jebakan, jawaban baku' },
+      { hafal: true, label: 'Hafalan bertahap (wajib)', hint: 'Fakta kecil per langkah, lulus 100% baru lanjut' },
       { deck: 'posttest', label: 'Kerjakan Latihan Soal', hint: 'Soal hitungan & kasus + kunci' },
       { doc: 'posttest-lengkap', label: 'Perdalam: Catatan Lengkap', hint: 'Variasi kasus CBD semua kelompok' }
     ]
@@ -183,6 +195,8 @@ const ICONS = {
   prev: '<polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/>',
   next: '<polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/>',
   close: '<path d="M18 6 6 18M6 6l12 12"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
   tune: '<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/>'
 };
 const icon = (n, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
@@ -393,7 +407,7 @@ function deckProgress(deck) {
   const done = list.filter((c) => cards[c.id] && cards[c.id].k).length;
   return { done, total: list.length, pct: Math.round(done / list.length * 100) };
 }
-function stepProgress(st) { return st.deck ? deckProgress(st.deck) : docProgress(st.doc); }
+function stepProgress(st) { return st.hafal ? hafalProgress() : st.deck ? deckProgress(st.deck) : docProgress(st.doc); }
 function examProgress(id) {
   let d = 0, t = 0; EXAMS[id].steps.forEach((s) => { const p = stepProgress(s); d += p.done; t += p.total; });
   return t ? Math.round(d / t * 100) : 0;
@@ -442,6 +456,7 @@ function navCurrent(hash) {
   let tab = 'home';
   if (/^#\/(ujian|doc|go|belajar|rumus)/.test(hash)) tab = 'belajar';
   if (/^#\/latihan/.test(hash)) tab = 'latihan';
+  if (/^#\/hafal/.test(hash)) tab = 'hafal';
   if (/^#\/cari/.test(hash)) tab = 'cari';
   if (/^#\/(pengaturan|changelog|kamus)/.test(hash)) tab = 'pengaturan';
   document.querySelectorAll('.rail a[data-tab]').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
@@ -467,7 +482,7 @@ function topbar(title, { back = true, actions = '', progress: pct = null } = {})
 
 /* ================= Nav ================= */
 function renderNav() {
-  const items = [['home', '#/', 'Beranda', 'home'], ['belajar', '#/belajar', 'Belajar', 'book'], ['latihan', '#/latihan', 'Latihan', 'cards'], ['cari', '#/cari', 'Cari', 'search'], ['pengaturan', '#/pengaturan', 'Lainnya', 'gear']];
+  const items = [['home', '#/', 'Beranda', 'home'], ['belajar', '#/belajar', 'Belajar', 'book'], ['hafal', '#/hafal', 'Hafalan', 'target'], ['latihan', '#/latihan', 'Latihan', 'cards'], ['cari', '#/cari', 'Cari', 'search'], ['pengaturan', '#/pengaturan', 'Lainnya', 'gear']];
   $('#nav').innerHTML = `<a class="brand" href="#/"><img src="icon.svg" alt="">Belajar IKM</a>` +
     items.map(([t, h, l, i]) => `<a href="${h}" data-tab="${t}">${icon(i)}<span>${l}</span></a>`).join('') +
     `<a class="ver" href="#/changelog">Versi ${APP_VERSION}</a>`;
@@ -484,6 +499,7 @@ function nextStep(id) {
   return ex.steps[0];
 }
 function stepHref(st) {
+  if (st.hafal) { const c = hfCurrent(); return '#/hafal' + (c ? '/' + c.id : ''); }
   if (st.deck) return '#/latihan/' + st.deck;
   const p = DATA[st.doc]; const firstUndone = p.sections.find((s) => !progress[key(st.doc, s.slug)]);
   return '#/doc/' + st.doc + (firstUndone ? '/' + firstUndone.slug : '');
@@ -514,6 +530,7 @@ route(/^#\/$/, () => {
     <div class="grid g3">${EXAM_ORDER.map((id) => examCard(id)).join('')}</div>
     <h2 class="sectiontitle">Mulai dari sini</h2>
     <div class="card list">
+      ${HF_STEPS.length ? (() => { const hp = hafalProgress(), hc = hfCurrent(); return `<a class="item" href="#/hafal${hc ? '/' + hc.id : ''}">${icon('target')}<div class="t"><b>Hafalan Posttest bertahap</b><small>${hp.done}/${hp.total} langkah${hc ? ' · berikutnya: ' + esc(hc.t) : ' · selesai semua'}</small></div>${icon('chev')}</a>`; })() : ''}
       <a class="item" href="#/doc/panduan">${icon('info')}<div class="t"><b>Panduan Persiapan & Goal Belajar</b><small>Peta ujian, goal, rencana belajar per tanggal</small></div>${icon('chev')}</a>
       <a class="item" href="#/latihan/lisan">${icon('cards')}<div class="t"><b>Flashcard Bank Soal Lisan</b><small>${deckProgress('lisan').done}/${DECKS.lisan.length} dikuasai</small></div>${icon('chev')}</a>
       <a class="item" href="#/rumus">${icon('list')}<div class="t"><b>Rumus IKM</b><small>${Object.keys(FX).length} rumus + contoh hitung & jebakan</small></div>${icon('chev')}</a>
@@ -694,6 +711,211 @@ function pointerPreview(a) {
     <p style="margin:8px 0 0"><a href="#/doc/${r.id}/${r.slug}${r.h3 ? '/' + encodeURIComponent(slugify(r.h3)) : ''}">Buka di catatan →</a></p>`;
 }
 
+/* ================= Hafalan Posttest (jalur linear) ================= */
+const HF_MODS = typeof HAFALAN !== 'undefined' ? HAFALAN : [];
+const HF_MOD_PASS = 0.8, HF_FINAL_PASS = 0.9, HF_MOD_N = 10, HF_FINAL_N = 30, HF_WARM_N = 3;
+// Urutan langkah linear: tiap modul → langkah-langkahnya → Uji Modul; terakhir Ujian Akhir.
+const HF_STEPS = [];
+HF_MODS.forEach((m) => {
+  m.units.forEach((u) => HF_STEPS.push({ id: u.id, type: 'unit', mod: m, unit: u, t: u.t }));
+  HF_STEPS.push({ id: m.id + '-uji', type: 'mod', mod: m, t: 'Uji Modul: ' + m.title });
+});
+if (HF_MODS.length) HF_STEPS.push({ id: 'final', type: 'final', t: 'Ujian Akhir Posttest' });
+const HF_ITEMS = {}; HF_MODS.forEach((m) => m.units.forEach((u) => u.items.forEach((it) => { HF_ITEMS[it.id] = Object.assign({ unit: u.id, mod: m.id }, it); })));
+let hafal = Object.assign({ done: {}, miss: {}, best: {} }, store.get('hafal', {}));
+const saveHafal = () => store.set('hafal', hafal);
+const hfIndex = (id) => HF_STEPS.findIndex((s) => s.id === id);
+const hfUnlocked = (i) => HF_STEPS.slice(0, i).every((s) => hafal.done[s.id]);
+const hfCurrent = () => HF_STEPS.find((s) => !hafal.done[s.id]) || null;
+function hafalProgress() { const t = HF_STEPS.length, d = HF_STEPS.filter((s) => hafal.done[s.id]).length; return { done: d, total: t, pct: t ? Math.round(d / t * 100) : 0 }; }
+const hfShuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const hfFill = (it) => esc(it.p).replace('___', `<b class="hfans">${esc(it.a[0])}</b>`);
+const hfBlank = (it) => esc(it.p).replace('___', '<span class="hfblank">?</span>');
+
+// ---- Pemeriksa jawaban ketik: toleran terhadap huruf besar, aksen, tanda baca, angka gaya Indonesia, salah ketik 1 huruf.
+const SUBS = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9' };
+function hfNorm(s) {
+  return String(s).toLowerCase().replace(/[₀-₉]/g, (c) => SUBS[c]).normalize('NFKD').replace(/[̀-ͯ]/g, '')
+    .replace(/[×x](?=\s*\d)/g, 'x').replace(/[–—]/g, '-').replace(/[^a-z0-9]+/g, ' ').trim();
+}
+function hfNum(s) {
+  let t = String(s).trim().replace(/\s/g, '').replace(/%$/, '');
+  if (!/^-?[\d.,]+$/.test(t)) return NaN;
+  if (t.includes(',') && t.includes('.')) t = t.replace(/\./g, '').replace(',', '.');
+  else if (t.includes(',')) t = t.replace(',', '.');
+  else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+  return parseFloat(t);
+}
+function hfLev(a, b) {
+  if (Math.abs(a.length - b.length) > 1) return 2;
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+function hfCheck(it, input) {
+  const raw = String(input || '').trim(); if (!raw) return false;
+  if (it.num != null) { const x = hfNum(raw); if (!isNaN(x) && Math.abs(x - it.num) <= (it.tol || 0)) return true; }
+  const n = hfNorm(raw); if (!n) return false;
+  const nc = n.replace(/ /g, '');
+  if (it.a.some((a) => hfNorm(a) === n || hfNorm(a).replace(/ /g, '') === nc)) return true;
+  if (it.keys && it.keys.every((k) => n.includes(hfNorm(k)) || nc.includes(hfNorm(k).replace(/ /g, '')))) return true;
+  if (it.num == null && it.a.some((a) => { const na = hfNorm(a); return na.length >= 5 && hfLev(na, n) <= 1; })) return true;
+  return false;
+}
+
+// ---- Halaman jalur
+route(/^#\/hafal$/, () => {
+  const p = hafalProgress(), cur = hfCurrent(), st = examStatus('posttest'), d = examDates('posttest');
+  const missIds = Object.entries(hafal.miss).filter(([id, n]) => n > 0 && HF_ITEMS[id]).sort((a, b) => b[1] - a[1]).map(([id]) => id);
+  const path = HF_MODS.map((m) => {
+    const steps = HF_STEPS.filter((s) => s.mod === m);
+    const md = steps.filter((s) => hafal.done[s.id]).length;
+    return `<section class="hfmod" style="--mc:${m.color}"><header><div><small>${esc(m.tag)}</small><h3>${esc(m.title)}</h3></div><span class="chip">${md}/${steps.length}</span></header>
+      <ol class="hfpath">${steps.map((s) => { const i = hfIndex(s.id), done = !!hafal.done[s.id], open = hfUnlocked(i), isCur = cur && cur.id === s.id;
+        return `<li><a class="hfnode ${done ? 'done' : isCur ? 'cur' : open ? '' : 'locked'} ${s.type !== 'unit' ? 'exam' : ''}" href="#/hafal/${s.id}" data-locked="${!open}">
+          <span class="dot">${done ? icon('check') : open ? (s.type === 'unit' ? m.units.indexOf(s.unit) + 1 : icon('flag')) : icon('lock')}</span>
+          <span class="t"><b>${esc(s.t)}</b><small>${s.type === 'unit' ? s.unit.items.length + ' fakta · lulus 100%' : 'Acak ' + HF_MOD_N + ' soal · lulus ≥ ' + HF_MOD_PASS * 100 + '%'}${hafal.best[s.id] != null && s.type !== 'unit' ? ' · terbaik ' + hafal.best[s.id] + '%' : ''}</small></span></a></li>`; }).join('')}</ol></section>`;
+  }).join('');
+  const fin = HF_STEPS[HF_STEPS.length - 1]; const finOpen = fin && hfUnlocked(HF_STEPS.length - 1);
+  mount(topbar('Hafalan Posttest', { back: false, progress: p.pct }) + `
+    <section class="hfhero">
+      <div><small>${st.state === 'soon' ? 'H-' + st.days + ' · ' + esc(fmtDate(d.start)) : st.state === 'live' ? 'Posttest hari ini' : 'Posttest selesai'}</small>
+      <h2>Hafalkan bertahap, jangan loncat.</h2>
+      <p>Tiap langkah: <b>pemanasan</b> materi sebelumnya → <b>hafalkan</b> 5–7 fakta → <b>latihan</b> (yang salah diulang sampai benar) → <b>cek 100%</b>. Langkah berikutnya baru terbuka setelah lulus.</p></div>
+      <div class="hfstat"><b>${p.done}/${p.total}</b><span>langkah</span></div>
+    </section>
+    ${cur ? `<a class="btn primary hfgo" href="#/hafal/${cur.id}">${icon('play')} ${p.done ? 'Lanjutkan' : 'Mulai'}: ${esc(cur.t)}</a>` : `<div class="card empty">${icon('check')}<h3>Semua materi posttest sudah dihafal!</h3><p>Ulangi Ujian Akhir atau soal yang sering salah sebelum ujian.</p></div>`}
+    ${missIds.length ? `<a class="card item hfweak" href="#/hafal/ulang">${icon('shuffle')}<div class="t"><b>Ulang yang sering salah</b><small>${missIds.length} fakta pernah salah · latihan bebas</small></div>${icon('chev')}</a>` : ''}
+    ${path}
+    ${fin ? `<a class="hfnode final ${hafal.done.final ? 'done' : finOpen ? 'cur' : 'locked'}" href="#/hafal/final" data-locked="${!finOpen}"><span class="dot">${hafal.done.final ? icon('check') : finOpen ? icon('flag') : icon('lock')}</span>
+      <span class="t"><b>Ujian Akhir Posttest</b><small>Acak ${HF_FINAL_N} soal dari semua modul · lulus ≥ ${HF_FINAL_PASS * 100}%${hafal.best.final != null ? ' · terbaik ' + hafal.best.final + '%' : ''}</small></span></a>` : ''}
+    <div class="toolbar" style="justify-content:center;margin-top:18px">
+      <span class="note" style="color:var(--ink-3);font-size:13px">Mode jawab: <b>${settings.hafalMode === 'nilai' ? 'Tunjukkan & nilai sendiri' : 'Ketik jawaban'}</b></span>
+      <button class="btn small" data-act="hf-mode">Ganti mode</button><button class="btn small bad" data-act="hf-reset">Reset hafalan</button></div>
+    <p class="foot">Hafalan ini mencakup 6 CBD posttest. Kisi-kisi dr. Cindra (Vital Statistik & Program TB) didahulukan.</p>`);
+});
+
+// ---- Sesi langkah
+let HS = null;
+route(/^#\/hafal\/([\w-]+)$/, (id) => {
+  if (id === 'ulang') return hfStartFree();
+  const i = hfIndex(id); if (i < 0) return go('#/hafal');
+  if (!hfUnlocked(i)) { toast('Selesaikan langkah sebelumnya dulu'); return go('#/hafal'); }
+  const s = HF_STEPS[i];
+  if (s.type === 'unit') {
+    const prevItems = HF_STEPS.slice(0, i).filter((x) => x.type === 'unit' && hafal.done[x.id]).flatMap((x) => x.unit.items);
+    const warm = hfShuffle(prevItems).slice(0, HF_WARM_N);
+    HS = { step: s, phase: warm.length ? 'warm' : 'learn', hadWarm: warm.length > 0, queue: warm, items: s.unit.items, wrong: [], answered: 0, right: 0, fb: null, retry: false };
+  } else {
+    const pool = s.type === 'mod' ? s.mod.units.flatMap((u) => u.items) : Object.values(HF_ITEMS);
+    const n = s.type === 'mod' ? HF_MOD_N : HF_FINAL_N;
+    HS = { step: s, phase: 'exam', queue: hfShuffle(pool).slice(0, n), total: Math.min(n, pool.length), wrong: [], answered: 0, right: 0, fb: null };
+  }
+  hfDraw();
+});
+function hfStartFree() {
+  const ids = Object.entries(hafal.miss).filter(([id, n]) => n > 0 && HF_ITEMS[id]).sort((a, b) => b[1] - a[1]).slice(0, 15).map(([id]) => id);
+  if (!ids.length) return go('#/hafal');
+  HS = { step: { id: 'ulang', type: 'free', t: 'Ulang yang sering salah' }, phase: 'drill', queue: hfShuffle(ids.map((id) => HF_ITEMS[id])), wrong: [], answered: 0, right: 0, fb: null, total: ids.length };
+  hfDraw();
+}
+function hfPhaseLabel() {
+  return { warm: 'Pemanasan: ingat lagi langkah sebelumnya', learn: 'Hafalkan', drill: HS.step.type === 'free' ? 'Latihan bebas' : 'Latihan: yang salah diulang', check: 'Cek akhir: harus 100%', exam: HS.step.type === 'final' ? 'Ujian Akhir' : 'Uji Modul', done: 'Selesai' }[HS.phase];
+}
+function hfDraw() {
+  const s = HS.step; const it = HS.queue[0];
+  const phases = s.type === 'unit' ? (HS.hadWarm ? ['warm', 'learn', 'drill', 'check'] : ['learn', 'drill', 'check']) : [];
+  const stepper = phases.length ? `<ol class="hfsteps">${phases.map((ph) => `<li class="${ph === HS.phase ? 'on' : phases.indexOf(ph) < phases.indexOf(HS.phase) || HS.phase === 'done' ? 'ok' : ''}">${{ warm: 'Pemanasan', learn: 'Hafalkan', drill: 'Latihan', check: 'Cek 100%' }[ph]}</li>`).join('')}</ol>` : '';
+  const head = topbar(s.t, { actions: '' }) + `<div class="hfmeta">${s.mod ? `<span class="chip" style="background:color-mix(in srgb, ${s.mod.color} 16%, transparent);color:${s.mod.color}">${esc(s.mod.title)}</span>` : ''}<span class="chip">${esc(hfPhaseLabel())}</span></div>${stepper}`;
+  let body = '';
+  if (HS.phase === 'learn') {
+    body = `<article class="card hflearn" id="hflearn"><h3>Hafalkan ${HS.items.length} fakta ini</h3>
+      <ol>${HS.items.map((x) => `<li>${hfFill(x)}${x.n ? `<div class="hfnote">${esc(x.n)}</div>` : ''}</li>`).join('')}</ol>
+      <p class="hftip">Baca keras-keras 2×, tutup layar, ucapkan lagi bagian yang <b>tebal</b>. Setelah yakin, mulai latihan.</p></article>
+      <div class="fcbar" style="grid-template-columns:${window.IKM_TTS && window.IKM_TTS.supported ? '1fr 2fr' : '1fr'}">
+        ${window.IKM_TTS && window.IKM_TTS.supported ? `<button class="btn" data-act="hf-tts">${icon('vol')} Bacakan</button>` : ''}
+        <button class="btn primary" data-act="hf-startdrill">Saya sudah hafal: uji saya</button></div>`;
+  } else if (HS.phase === 'done') {
+    body = hfDoneHtml();
+  } else if (it) {
+    const total = HS.phase === 'exam' ? HS.total : HS.phase === 'warm' ? HS.queue.length + HS.right : null;
+    const count = HS.phase === 'exam' ? `Soal ${HS.answered + (HS.fb ? 0 : 1)}/${HS.total} · benar ${HS.right}` :
+      HS.phase === 'check' ? `Sisa ${HS.queue.length} · harus benar semua` : `Sisa ${HS.queue.length} · benar ${HS.right}`;
+    const selfMode = settings.hafalMode === 'nilai';
+    const fb = HS.fb;
+    body = `<div class="stat"><span>${count}</span>${total ? '' : ''}</div>
+      <article class="card hfq ${fb ? (fb.ok ? 'ok' : 'bad') : ''}">
+        <div class="hfp">${hfBlank(it)}</div>
+        ${fb ? `<div class="hffb">${fb.ok ? `<b>${icon('check')} Benar</b>` : `<b>${icon('close')} ${fb.typed ? 'Belum tepat' : 'Jawaban'}</b>`}
+            ${fb.typed && !fb.ok ? `<div class="hfyour">Jawabanmu: <s>${esc(fb.typed)}</s></div>` : ''}
+            <div class="hfright">${hfFill(it)}</div>${it.n ? `<div class="hfnote">${esc(it.n)}</div>` : ''}</div>`
+          : selfMode ? '' : `<form class="hfform" data-form="hf"><input id="hfin" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" ${it.num != null ? 'inputmode="decimal"' : ''} placeholder="Ketik jawaban…" aria-label="Jawaban"></form>`}
+      </article>
+      <div class="fcbar">${fb
+        ? (fb.ok ? `<button class="btn ok" data-act="hf-next" style="grid-column:1/-1">Lanjut →</button>`
+          : fb.typed ? `<button class="btn ghost" data-act="hf-override">Saya benar (salah ketik)</button><button class="btn primary" data-act="hf-next">Lanjut →</button>`
+            : `<button class="btn primary" data-act="hf-next" style="grid-column:1/-1">Lanjut →</button>`)
+        : selfMode ? (HS.reveal ? `<button class="btn bad" data-act="hf-self" data-v="0">✗ Salah</button><button class="btn ok" data-act="hf-self" data-v="1">✓ Benar</button>`
+          : `<button class="btn primary" data-act="hf-reveal" style="grid-column:1/-1">Tunjukkan jawaban</button>`)
+          : `<button class="btn ghost" data-act="hf-giveup">Tidak tahu</button><button class="btn primary" data-act="hf-submit">Cek</button>`}</div>
+      ${selfMode && HS.reveal && !fb ? `<article class="card hfq"><div class="hfright">${hfFill(it)}</div>${it.n ? `<div class="hfnote">${esc(it.n)}</div>` : ''}</article>` : ''}`;
+  }
+  mount(head + body, { scroll: false });
+  const inp = $('#hfin'); if (inp) setTimeout(() => inp.focus(), 30);
+}
+function hfRecord(ok, typed) {
+  const it = HS.queue[0];
+  if (!ok) { hafal.miss[it.id] = (hafal.miss[it.id] || 0) + 1; saveHafal(); }
+  HS.fb = { ok, typed };
+}
+function hfAdvance() {
+  const it = HS.queue.shift(); const ok = HS.fb.ok; HS.fb = null; HS.reveal = false; HS.answered++;
+  if (ok) HS.right++;
+  if (HS.phase === 'warm' || HS.phase === 'drill') { if (!ok) HS.queue.splice(Math.min(3, HS.queue.length), 0, it); }
+  else if (HS.phase === 'check' || HS.phase === 'exam') { if (!ok) HS.wrong.push(it); }
+  if (HS.queue.length) return hfDraw();
+  // Fase habis → tentukan berikutnya
+  if (HS.phase === 'warm') { HS.phase = 'learn'; return hfDraw(); }
+  if (HS.phase === 'drill') {
+    if (HS.step.type === 'free') { HS.phase = 'done'; return hfDraw(); }
+    HS.phase = 'check'; HS.queue = hfShuffle(HS.retry ? HS.retryItems : HS.items); HS.right = 0; HS.wrong = []; return hfDraw();
+  }
+  if (HS.phase === 'check') {
+    if (!HS.wrong.length) { hafal.done[HS.step.id] = Date.now(); saveHafal(); HS.phase = 'done'; return hfDraw(); }
+    HS.phase = 'checkfail'; return hfDrawFail();
+  }
+  if (HS.phase === 'exam') {
+    const pct = Math.round(HS.right / HS.total * 100); const need = HS.step.type === 'final' ? HF_FINAL_PASS : HF_MOD_PASS;
+    hafal.best[HS.step.id] = Math.max(hafal.best[HS.step.id] || 0, pct);
+    HS.pct = pct; HS.pass = pct >= need * 100;
+    if (HS.pass) hafal.done[HS.step.id] = Date.now();
+    saveHafal(); HS.phase = 'done'; return hfDraw();
+  }
+}
+function hfDrawFail() {
+  mount(topbar(HS.step.t) + `<div class="card empty hfresult bad"><h3>Belum 100%: ${HS.wrong.length} fakta salah</h3>
+    <p>Hafalkan lagi yang di bawah ini, lalu latih sampai benar. Setelah itu cek ulang.</p></div>
+    <article class="card hflearn"><ol>${HS.wrong.map((x) => `<li>${hfFill(x)}</li>`).join('')}</ol></article>
+    <div class="fcbar" style="grid-template-columns:1fr"><button class="btn primary" data-act="hf-retry">Latih ulang yang salah</button></div>`);
+}
+function hfDoneHtml() {
+  const s = HS.step; const i = hfIndex(s.id); const nx = HF_STEPS[i + 1];
+  if (s.type === 'free') return `<div class="card empty hfresult ok">${icon('check')}<h3>Latihan selesai</h3><p>Benar ${HS.right} dari ${HS.answered} percobaan.</p><a class="btn primary" href="#/hafal">Kembali ke jalur</a></div>`;
+  if (s.type === 'unit') return `<div class="card empty hfresult ok">${icon('check')}<h3>Langkah lulus 100%</h3><p>“${esc(s.t)}” sudah terkunci di ingatan. ${nx ? 'Langkah berikutnya terbuka.' : ''}</p>
+    <div class="toolbar" style="justify-content:center">${nx ? `<a class="btn primary" href="#/hafal/${nx.id}">Lanjut: ${esc(nx.t)} →</a>` : ''}<a class="btn" href="#/hafal">Lihat jalur</a></div></div>`;
+  const need = (s.type === 'final' ? HF_FINAL_PASS : HF_MOD_PASS) * 100;
+  return `<div class="card empty hfresult ${HS.pass ? 'ok' : 'bad'}">${HS.pass ? icon('check') : ''}<h3>${HS.pass ? 'Lulus' : 'Belum lulus'}: ${HS.pct}%</h3><p>Benar ${HS.right}/${HS.total}. Syarat lulus ≥ ${need}%.</p>
+    ${HS.wrong.length ? `<article class="card hflearn" style="text-align:left"><h3>Perbaiki ini:</h3><ol>${HS.wrong.map((x) => `<li>${hfFill(x)}</li>`).join('')}</ol></article>` : ''}
+    <div class="toolbar" style="justify-content:center">${HS.pass ? (nx ? `<a class="btn primary" href="#/hafal/${nx.id}">Lanjut: ${esc(nx.t)} →</a>` : `<a class="btn primary" href="#/hafal">Selesai, kembali ke jalur</a>`)
+      : `<button class="btn primary" data-act="hf-again">Ulangi ujian (soal diacak)</button>`}<a class="btn" href="#/hafal">Lihat jalur</a></div></div>`;
+}
+function hfSubmit() {
+  if (!HS || HS.fb) return; const inp = $('#hfin'); const v = inp ? inp.value : '';
+  if (!v.trim()) { inp && inp.focus(); return; }
+  hfRecord(hfCheck(HS.queue[0], v), v); hfDraw();
+}
+
 /* ================= Halaman: Cari ================= */
 let searchTimer = null;
 route(/^#\/cari(?:\/(.*))?$/, (q = '') => {
@@ -816,7 +1038,10 @@ route(/^#\/changelog$/, () => {
 });
 
 /* ================= Event (delegasi) ================= */
+document.addEventListener('submit', (e) => { if (e.target.dataset.form === 'hf') { e.preventDefault(); hfSubmit(); } });
 document.addEventListener('click', (e) => {
+  const lk = e.target.closest('a[data-locked="true"]');
+  if (lk) { e.preventDefault(); toast('Terkunci: selesaikan langkah sebelumnya dulu'); return; }
   const t = e.target.closest('[data-act]');
   if (!t) { if (!e.target.closest('#pop')) hideAbbr(); else if (e.target.closest('#pop a')) hideAbbr(); return; }
   const act = t.dataset.act;
@@ -825,6 +1050,18 @@ document.addEventListener('click', (e) => {
   switch (act) {
     case 'abbr': e.preventDefault(); e.stopPropagation(); if (t.classList.contains('on')) hideAbbr(); else showAbbr(t); break;
     case 'fx': case 'fxopen': e.preventDefault(); openFx(t.dataset.id); break;
+    case 'hf-startdrill': HS.phase = 'drill'; HS.queue = hfShuffle(HS.items); HS.right = 0; hfDraw(); window.scrollTo(0, 0); break;
+    case 'hf-submit': hfSubmit(); break;
+    case 'hf-giveup': if (HS && !HS.fb) { hfRecord(false, null); hfDraw(); } break;
+    case 'hf-reveal': HS.reveal = true; hfDraw(); break;
+    case 'hf-self': if (HS && !HS.fb) { hfRecord(t.dataset.v === '1', null); hfDraw(); } break;
+    case 'hf-override': if (HS && HS.fb && !HS.fb.ok) { const id = HS.queue[0].id; hafal.miss[id] = Math.max(0, (hafal.miss[id] || 1) - 1); saveHafal(); HS.fb.ok = true; hfDraw(); } break;
+    case 'hf-next': if (HS && HS.fb) { hfAdvance(); window.scrollTo(0, 0); } break;
+    case 'hf-retry': HS.retry = true; HS.retryItems = HS.wrong.slice(); HS.queue = hfShuffle(HS.wrong); HS.wrong = []; HS.right = 0; HS.phase = 'drill'; hfDraw(); break;
+    case 'hf-again': render(); break;
+    case 'hf-mode': settings.hafalMode = settings.hafalMode === 'nilai' ? 'ketik' : 'nilai'; saveSettings(); toast(settings.hafalMode === 'nilai' ? 'Mode: tunjukkan & nilai sendiri' : 'Mode: ketik jawaban'); render(); break;
+    case 'hf-reset': toast('Hapus semua progres hafalan?', { label: 'Ya, reset', fn: () => { hafal = { done: {}, miss: {}, best: {} }; saveHafal(); render(); } }); break;
+    case 'hf-tts': { const TTS = window.IKM_TTS; const el = $('#hflearn'); if (TTS && TTS.supported && el) TTS.speakElement(el, HS.step.t, 'Hafalkan. '); break; }
     case 'back': if (history.length > 1) history.back(); else go('#/'); break;
     case 'toggle': { if (sec.classList.contains('open')) closeSec(sec); else { openSec(sec, true); sec.scrollIntoView({ block: 'start' }); } break; }
     case 'bm': {
@@ -863,7 +1100,7 @@ document.addEventListener('click', (e) => {
     case 'set': settings[t.dataset.k] = isNaN(+t.dataset.v) ? t.dataset.v : +t.dataset.v; saveSettings(); render(); break;
     case 'resetdates': settings.dates = {}; saveSettings(); render(); toast('Tanggal ujian dikembalikan'); break;
     case 'export': {
-      const json = JSON.stringify({ app: 'belajar-ikm', version: APP_VERSION, exported: new Date().toISOString(), progress, bookmarks, cards, settings });
+      const json = JSON.stringify({ app: 'belajar-ikm', version: APP_VERSION, exported: new Date().toISOString(), progress, bookmarks, cards, settings, hafal });
       openSheet('Ekspor progres', `<p style="margin:0 8px 10px;color:var(--ink-2)">Salin teks ini, lalu tempel di menu <b>Impor progres</b> pada perangkat lain.</p>
         <textarea id="exp" readonly style="width:100%;min-height:140px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);padding:10px;font:12px var(--mono)">${esc(json)}</textarea>
         <div class="toolbar" style="margin-top:10px"><button class="btn primary" data-act="copyexp">Salin</button></div>`);
@@ -882,7 +1119,7 @@ document.addEventListener('click', (e) => {
       break;
     }
     case 'doimport': { importJson($('#imp').value); closeSheet(); break; }
-    case 'reset': toast('Hapus semua progres, kartu & bookmark?', { label: 'Ya, hapus', fn: () => { progress = {}; bookmarks = {}; cards = {}; last = null; ['progress', 'bookmarks', 'cards', 'last'].forEach(store.del); toast('Progres direset'); render(); } }); break;
+    case 'reset': toast('Hapus semua progres, kartu & bookmark?', { label: 'Ya, hapus', fn: () => { progress = {}; bookmarks = {}; cards = {}; last = null; hafal = { done: {}, miss: {}, best: {} }; ['progress', 'bookmarks', 'cards', 'last', 'hafal'].forEach(store.del); toast('Progres direset'); render(); } }); break;
     case 'update': checkUpdate(true); break;
     case 'tts-sec': {
       const TTS = window.IKM_TTS; if (!TTS || !TTS.supported) { toast('Browser ini belum mendukung suara (TTS)'); break; }
@@ -956,6 +1193,7 @@ function importJson(txt) {
     const d = JSON.parse(txt); if (d.app !== 'belajar-ikm') throw new Error();
     progress = d.progress || {}; bookmarks = d.bookmarks || {}; cards = d.cards || {};
     store.set('progress', progress); store.set('bookmarks', bookmarks); store.set('cards', cards);
+    if (d.hafal) { hafal = Object.assign({ done: {}, miss: {}, best: {} }, d.hafal); saveHafal(); }
     if (d.settings) { settings = Object.assign({}, DEFAULT_SETTINGS, d.settings); saveSettings(); }
     toast('Progres berhasil diimpor'); render();
   } catch (e) { toast('Teks/file progres tidak valid'); }
@@ -969,6 +1207,7 @@ window.addEventListener('scroll', onScrollPop, { passive: true });
 window.addEventListener('hashchange', hideAbbr);
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') { closeSheet(); hideAbbr(); }
+  if (HS && HS.fb && e.key === 'Enter' && /^#\/hafal\//.test(location.hash)) { e.preventDefault(); hfAdvance(); return; }
   if (session && /^#\/latihan\//.test(location.hash) && !/input|textarea/i.test(document.activeElement.tagName)) {
     if (e.key === ' ' && !session.shown) { e.preventDefault(); session.shown = true; drawCard(); }
     else if (session.shown && (e.key === 'ArrowRight' || e.key === 'y')) $('[data-act="yes"]')?.click();
