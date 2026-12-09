@@ -2,8 +2,16 @@
 'use strict';
 
 /* ================= Versi & changelog ================= */
-const APP_VERSION = '1.7.0';
+const APP_VERSION = '1.7.1';
 const CHANGELOG = [
+  {
+    version: '1.7.1', date: '2026-12-10', title: 'Singkatan & rumus bisa diketuk di Hafalan',
+    items: [
+      'Di tab Hafalan, singkatan (AKB, DOTS, PMO, UKBM, KMS, …) dan kata rumus (insidensi, cakupan, radius, …) kini bisa diketuk untuk melihat kepanjangan/rumus lengkap, sama seperti tab lain.',
+      'Berlaku di layar hafalkan, gambaran visual, umpan balik jawaban, dan daftar yang perlu diperbaiki.',
+      'Saat soal belum dijawab, singkatan yang kepanjangannya membocorkan jawaban tidak bisa diketuk, supaya latihan tetap jujur.'
+    ]
+  },
   {
     version: '1.7.0', date: '2026-12-10', title: 'Bantuan visual untuk hafalan',
     items: [
@@ -762,6 +770,21 @@ const hfFull = (it) => it.z ? it.z.join(' ') : it.a[0];
 const hfFill = (it) => esc(it.p).replace('___', `<b class="hfans">${esc(hfFull(it))}</b>`);
 const hfBlank = (it) => esc(it.p).replace('___', '<span class="hfblank">?</span>');
 const hfMode = () => settings.hafalMode || 'puzzle';
+// Singkatan & kata rumus di hafalan bisa diketuk (seperti tab lain). Saat soal belum dijawab, tombol yang penjelasannya membocorkan jawaban dibuang.
+function hfG(html, it) {
+  const out = glossify(html); if (!it) return out;
+  const ans = (it.a || []).concat(it.z || []).map((a) => String(a).toLowerCase().trim()).filter((a) => a.length >= 3);
+  if (!ans.length) return out;
+  const tpl = document.createElement('template'); tpl.innerHTML = out;
+  tpl.content.querySelectorAll('button.abbr, button.fx').forEach((b) => {
+    let txt = '';
+    if (b.classList.contains('abbr')) { const g = glossLookup(b.dataset.k); txt = g ? g.e.filter(Boolean).join(' ') : ''; }
+    else { const f = FX[b.dataset.id]; txt = f ? [f.name, f.lhs, f.num, f.den, f.alt, f.def].filter(Boolean).join(' ') : ''; }
+    txt = txt.replace(/<[^>]+>/g, ' ').toLowerCase();
+    if (ans.some((a) => txt.includes(a))) b.replaceWith(document.createTextNode(b.textContent));
+  });
+  return tpl.innerHTML;
+}
 // Bantuan visual: 'off' | 'simbol' | 'full' (simbol + gambaran mental + diagram). Default: full.
 const hfVis = () => (typeof HF_SYMBOLS === 'undefined' ? 'off' : settings.hafalVisual || 'full');
 const hfSym = (it) => { if (hfVis() === 'off') return []; const full = it.z ? it.z.join(' ') : it.p.replace('___', it.a[0]); return hfSymbolsFor(full, it.a[0], 3); };
@@ -911,14 +934,14 @@ function hfQuestionHtml(it) {
   if (mode === 'puzzle') {
     if (!HS.pz || HS.pz.item !== it.id) HS.pz = hfMakePuzzle(it);
     const pz = HS.pz; const byK = Object.fromEntries(pz.chips.map((c) => [c.k, c]));
-    const label = it.z ? esc(it.p.split('___')[0].trim()) : 'Susun ulang fakta ini:';
+    const label = it.z ? hfG(esc(it.p.split('___')[0].trim()), fb ? null : it) : 'Susun ulang fakta ini:';
     const placed = pz.picked.map((k) => `<button class="chip pzc on" data-act="hf-unpick" data-k="${k}" ${fb ? 'disabled' : ''}>${chipE(byK[k].t)}${esc(byK[k].t)}</button>`).join('');
     const pool = pz.chips.filter((c) => !pz.picked.includes(c.k)).map((c) => `<button class="chip pzc" data-act="hf-pick" data-k="${c.k}" ${fb ? 'disabled' : ''}>${chipE(c.t)}${esc(c.t)}</button>`).join('');
     return `${cue}<div class="hfp hfpz-label">${label}</div>
       <div class="pzline ${pz.picked.length ? '' : 'empty'}" aria-label="Susunan jawaban">${placed || '<span>Ketuk keping di bawah sesuai urutan…</span>'}</div>
       ${fb ? '' : `<div class="pzpool">${pool}</div>${byK.d ? '<p class="hfnote">Ada 1 keping pengecoh yang tidak dipakai.</p>' : ''}`}`;
   }
-  return `${cue}<div class="hfp">${hfBlank(it)}</div>${fb || mode === 'nilai' ? '' : `<form class="hfform" data-form="hf"><input id="hfin" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" ${it.num != null ? 'inputmode="decimal"' : ''} placeholder="Ketik jawaban…" aria-label="Jawaban"></form>`}`;
+  return `${cue}<div class="hfp">${hfG(hfBlank(it), fb ? null : it)}</div>${fb || mode === 'nilai' ? '' : `<form class="hfform" data-form="hf"><input id="hfin" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" ${it.num != null ? 'inputmode="decimal"' : ''} placeholder="Ketik jawaban…" aria-label="Jawaban"></form>`}`;
 }
 function hfButtonsHtml(it) {
   const fb = HS.fb; const mode = hfMode();
@@ -940,9 +963,9 @@ function hfDraw() {
   let body = '';
   if (HS.phase === 'learn') {
     const sc = hfVis() === 'full' && typeof HF_SCENES !== 'undefined' ? HF_SCENES[s.id] : null;
-    const scene = sc ? `<article class="card hfscene"><div class="hfscene-h">${icon('target')} Gambaran untuk diingat</div><p>${esc(sc.s)}</p>${sc.d && HF_DIAGRAMS[sc.d] ? '<div class="hfdiagwrap">' + HF_DIAGRAMS[sc.d]() + '</div>' : ''}</article>` : '';
+    const scene = sc ? `<article class="card hfscene"><div class="hfscene-h">${icon('target')} Gambaran untuk diingat</div><p>${hfG(esc(sc.s))}</p>${sc.d && HF_DIAGRAMS[sc.d] ? '<div class="hfdiagwrap">' + HF_DIAGRAMS[sc.d]() + '</div>' : ''}</article>` : '';
     body = scene + `<article class="card hflearn" id="hflearn"><h3>Hafalkan ${HS.items.length} fakta ini</h3>
-      <ol>${HS.items.map((x) => `<li>${hfSymHtml(x)}${hfFill(x)}${x.n ? `<div class="hfnote">${esc(x.n)}</div>` : ''}</li>`).join('')}</ol>
+      <ol>${HS.items.map((x) => `<li>${hfSymHtml(x)}${hfG(hfFill(x) + (x.n ? `<div class="hfnote">${esc(x.n)}</div>` : ''))}</li>`).join('')}</ol>
       <p class="hftip">Baca keras-keras 2×, tutup layar, ucapkan lagi bagian yang <b>tebal</b>. Rumus & urutan: ucapkan dari kiri ke kanan. Setelah yakin, mulai latihan.</p></article>
       <div class="fcbar" style="grid-template-columns:${window.IKM_TTS && window.IKM_TTS.supported ? '1fr 2fr' : '1fr'}">
         ${window.IKM_TTS && window.IKM_TTS.supported ? `<button class="btn" data-act="hf-tts">${icon('vol')} Bacakan</button>` : ''}
@@ -958,10 +981,10 @@ function hfDraw() {
         ${hfQuestionHtml(it)}
         ${fb ? `<div class="hffb">${fb.ok ? `<b>${icon('check')} Benar</b>` : `<b>${icon('close')} ${fb.typed ? 'Belum tepat' : 'Jawaban'}</b>`}
             ${fb.typed && !fb.ok ? `<div class="hfyour">Jawabanmu: <s>${esc(fb.typed)}</s></div>` : ''}
-            <div class="hfright">${hfSymHtml(it)}${hfFill(it)}</div>${it.n ? `<div class="hfnote">${esc(it.n)}</div>` : ''}</div>` : ''}
+            <div class="hfright">${hfSymHtml(it)}${hfG(hfFill(it))}</div>${it.n ? `<div class="hfnote">${hfG(esc(it.n))}</div>` : ''}</div>` : ''}
       </article>
       <div class="fcbar">${hfButtonsHtml(it)}</div>
-      ${hfMode() === 'nilai' && HS.reveal && !fb ? `<article class="card hfq"><div class="hfright">${hfSymHtml(it)}${hfFill(it)}</div>${it.n ? `<div class="hfnote">${esc(it.n)}</div>` : ''}</article>` : ''}`;
+      ${hfMode() === 'nilai' && HS.reveal && !fb ? `<article class="card hfq"><div class="hfright">${hfSymHtml(it)}${hfG(hfFill(it))}</div>${it.n ? `<div class="hfnote">${hfG(esc(it.n))}</div>` : ''}</article>` : ''}`;
   }
   mount(head + body, { scroll: false });
   const inp = $('#hfin'); if (inp) setTimeout(() => inp.focus(), 30);
@@ -997,7 +1020,7 @@ function hfAdvance() {
 function hfDrawFail() {
   mount(topbar(HS.step.t) + `<div class="card empty hfresult bad"><h3>Belum 100%: ${HS.wrong.length} fakta salah</h3>
     <p>Hafalkan lagi yang di bawah ini, lalu latih sampai benar. Setelah itu cek ulang.</p></div>
-    <article class="card hflearn"><ol>${HS.wrong.map((x) => `<li>${hfFill(x)}</li>`).join('')}</ol></article>
+    <article class="card hflearn"><ol>${HS.wrong.map((x) => `<li>${hfG(hfFill(x))}</li>`).join('')}</ol></article>
     <div class="fcbar" style="grid-template-columns:1fr"><button class="btn primary" data-act="hf-retry">Latih ulang yang salah</button></div>`);
 }
 function hfDoneHtml() {
@@ -1008,7 +1031,7 @@ function hfDoneHtml() {
     <div class="toolbar" style="justify-content:center">${nx ? `<a class="btn primary" href="#/hafal/${nx.id}">Lanjut: ${esc(nx.t)} →</a>` : ''}${back}</div></div>`;
   const need = (s.type === 'final' ? HF_FINAL_PASS : HF_MOD_PASS) * 100;
   return `<div class="card empty hfresult ${HS.pass ? 'ok' : 'bad'}">${HS.pass ? icon('check') : ''}<h3>${HS.pass ? 'Lulus' : 'Belum lulus'}: ${HS.pct}%</h3><p>Benar ${HS.right}/${HS.total}. Syarat lulus ≥ ${need}%.</p>
-    ${HS.wrong.length ? `<article class="card hflearn" style="text-align:left"><h3>Perbaiki ini:</h3><ol>${HS.wrong.map((x) => `<li>${hfFill(x)}</li>`).join('')}</ol></article>` : ''}
+    ${HS.wrong.length ? `<article class="card hflearn" style="text-align:left"><h3>Perbaiki ini:</h3><ol>${HS.wrong.map((x) => `<li>${hfG(hfFill(x))}</li>`).join('')}</ol></article>` : ''}
     <div class="toolbar" style="justify-content:center">${HS.pass ? (nx ? `<a class="btn primary" href="#/hafal/${nx.id}">Lanjut: ${esc(nx.t)} →</a>` : `<a class="btn primary" href="#/hafal/t/${s.track.id}">Selesai, kembali ke jalur</a>`)
       : `<button class="btn primary" data-act="hf-again">Ulangi ujian (soal diacak)</button>`}${back}</div></div>`;
 }
