@@ -567,3 +567,18 @@ body.has-tts .toast { bottom: calc(var(--nav-h) + var(--safe-b) + 114px); }
 }
 
 .hfgo { color: #fff !important; }
+
+/* ===== Bantuan visual hafalan (v1.7) ===== */
+.hfscene { padding: 14px 16px; margin-bottom: 12px; border-left: 4px solid var(--accent); }
+.hfscene-h { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); }
+.hfscene-h svg { width: 16px; height: 16px; }
+.hfscene p { margin: 8px 0 0; font-size: var(--fs-read); line-height: 1.6; }
+.hfdiagwrap { margin-top: 10px; background: var(--surface-2); border-radius: 12px; padding: 8px; overflow-x: auto; }
+.hfdiag { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; font-family: var(--font); }
+.hfsym { display: inline-block; margin-right: 6px; font-size: 1.05em; letter-spacing: 1px; }
+.hflearn li .hfsym { min-width: 2.2em; }
+.hfcue { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 12px; background: var(--accent-soft); width: fit-content; max-width: 100%; }
+.hfcue span { font-size: 24px; letter-spacing: 4px; line-height: 1.2; }
+.hfcue small { font-size: 11px; font-weight: 700; color: var(--ink-3); text-transform: uppercase; letter-spacing: .05em; }
+.pzsym { margin-right: 5px; }
+@media (max-width: 420px) { .hfcue span { font-size: 21px; } .hfscene { padding: 12px 13px; } }
