@@ -582,3 +582,21 @@ body.has-tts .toast { bottom: calc(var(--nav-h) + var(--safe-b) + 114px); }
 .hfcue small { font-size: 11px; font-weight: 700; color: var(--ink-3); text-transform: uppercase; letter-spacing: .05em; }
 .pzsym { margin-right: 5px; }
 @media (max-width: 420px) { .hfcue span { font-size: 21px; } .hfscene { padding: 12px 13px; } }
+
+/* ===== Mode Pintar (v1.8, eksperimental) ===== */
+.chip.exp { font-size: 10px; padding: 1px 7px; background: var(--accent-soft); color: var(--accent); text-transform: uppercase; letter-spacing: .04em; vertical-align: 1px; }
+.hfsm { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 10px 0 8px; }
+.hfsm > div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 8px 6px; text-align: center; }
+.hfsm b { display: block; font-size: 20px; line-height: 1.2; }
+.hfsm span { font-size: 11px; color: var(--ink-3); line-height: 1.2; display: block; }
+.hfbar { display: flex; height: 8px; border-radius: 99px; overflow: hidden; background: var(--surface-2); margin-bottom: 12px; }
+.hfbar i { display: block; height: 100%; }
+.hfbar i + i { background: var(--ink-3); opacity: .35; }
+.hfgo2 { display: flex; width: 100%; justify-content: center; margin-bottom: 12px; }
+.hfhow { padding: 12px 14px; margin: 4px 0 16px; }
+.hfhow summary { font-weight: 700; cursor: pointer; }
+.hfhow ol { margin: 10px 0 6px; padding-left: 20px; line-height: 1.55; }
+.hfhow li { margin-bottom: 6px; }
+.hfmaptitle { margin: 18px 0 8px; font-size: 15px; color: var(--ink-2); }
+.hfscenemini { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: var(--accent-soft); }
+@media (max-width: 420px) { .hfsm { gap: 6px; } .hfsm b { font-size: 18px; } .hfsm span { font-size: 10px; } }

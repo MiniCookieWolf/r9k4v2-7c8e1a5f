@@ -2,8 +2,19 @@
 'use strict';
 
 /* ================= Versi & changelog ================= */
-const APP_VERSION = '1.7.2';
+const APP_VERSION = '1.8.0';
 const CHANGELOG = [
+  {
+    version: '1.8.0', date: '2026-12-10', title: 'Mode Pintar (eksperimental) di Hafalan',
+    items: [
+      'Opsi baru di tab Hafalan, Cara belajar: Jalur bertahap · Pintar (eksperimental).',
+      'Tebak dulu: fakta baru langsung ditanyakan; yang sudah diketahui langsung lolos, waktu dipakai untuk yang belum hafal.',
+      'Salah → lihat jawaban + gambaran visual, lalu ditanya lagi 2× dengan kartu lain di sela-selanya.',
+      'Pengulangan berjarak (10 menit → 1 jam → 5 jam → 1 hari → 3 hari) yang otomatis dipadatkan sebelum tanggal ujian.',
+      'Topik dicampur dalam satu sesi; format makin sulit seiring hafalan menguat (susun ulang → ketik), simbol pengingat menghilang perlahan.',
+      'Dasbor: perlu diulang, sedang dipelajari, dikuasai, belum dicoba, target fakta baru per hari. Langkah di jalur ikut tercentang bila semua faktanya dikuasai.'
+    ]
+  },
   {
     version: '1.7.2', date: '2026-12-10', title: 'ANC: 12T jadi standar utama',
     items: [
@@ -777,7 +788,7 @@ const hfShuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--)
 const hfFull = (it) => it.z ? it.z.join(' ') : it.a[0];
 const hfFill = (it) => esc(it.p).replace('___', `<b class="hfans">${esc(hfFull(it))}</b>`);
 const hfBlank = (it) => esc(it.p).replace('___', '<span class="hfblank">?</span>');
-const hfMode = () => settings.hafalMode || 'puzzle';
+const hfMode = () => (HS && HS.step.type === 'smart' && HS.fmt && /^#\/hafal\/pintar/.test(location.hash) ? HS.fmt : settings.hafalMode || 'puzzle');
 // Singkatan & kata rumus di hafalan bisa diketuk (seperti tab lain). Saat soal belum dijawab, tombol yang penjelasannya membocorkan jawaban dibuang.
 function hfG(html, it) {
   const out = glossify(html); if (!it) return out;
@@ -797,7 +808,7 @@ function hfG(html, it) {
 const hfVis = () => (typeof HF_SYMBOLS === 'undefined' ? 'off' : settings.hafalVisual || 'full');
 const hfSym = (it) => { if (hfVis() === 'off') return []; const full = it.z ? it.z.join(' ') : it.p.replace('___', it.a[0]); return hfSymbolsFor(full, it.a[0], 3); };
 const hfSymHtml = (it) => { const e = hfSym(it); return e.length ? '<span class="hfsym" aria-hidden="true">' + e.join(' ') + '</span>' : ''; };
-const hfCuePhase = () => HS && (HS.phase === 'warm' || HS.phase === 'drill') && HS.step.type !== 'free' || (HS && HS.step.type === 'free');
+const hfCuePhase = () => HS && HS.step.type === 'smart' ? !!HS.cue : HS && (HS.phase === 'warm' || HS.phase === 'drill') && HS.step.type !== 'free' || (HS && HS.step.type === 'free');
 
 // ---- Pemeriksa jawaban ketik: toleran huruf besar, aksen, tanda baca, angka gaya Indonesia, salah ketik 1 huruf.
 const SUBS = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9' };
@@ -890,15 +901,16 @@ route(/^#\/hafal(?:\/t\/(\w+))?$/, (tid) => {
   }).join('');
   const fin = steps[steps.length - 1]; const finOpen = hfUnlockedStep(fin);
   mount(topbar('Hafalan Bertahap', { back: false, progress: p.pct }) + tabs + `
-    <section class="hfhero" style="--hc:${tr.color}">
+    <div class="hfmodebar"><span>Cara belajar</span><div class="seg" role="group">${[['jalur', 'Jalur bertahap'], ['pintar', 'Pintar (eksperimental)']].map(([v, l]) => `<button data-act="hf-plan" data-v="${v}" aria-pressed="${hfPlan() === v}">${l}</button>`).join('')}</div></div>
+    ${hfPlan() === 'pintar' ? hfSmartPanel(tr) : `<section class="hfhero" style="--hc:${tr.color}">
       <div><small>${esc(tr.title)} · ${st.state === 'soon' ? 'H-' + st.days + ' · ' + esc(fmtDate(d.start)) : st.state === 'live' ? 'berlangsung' : 'selesai'}</small>
       <h2>Hafalkan bertahap, jangan loncat.</h2>
       <p>Tiap langkah: <b>pemanasan</b> materi sebelumnya → <b>hafalkan</b> → <b>latihan susun ulang</b> (yang salah diulang) → <b>cek 100%</b>. Langkah berikutnya baru terbuka setelah lulus.</p></div>
       <div class="hfstat"><b>${p.done}/${p.total}</b><span>langkah</span></div>
     </section>
-    <div class="hfmodebar"><span>Mode latihan</span><div class="seg" role="group">${['puzzle', 'ketik', 'nilai'].map((m) => `<button data-act="hf-mode" data-v="${m}" aria-pressed="${hfMode() === m}">${modeLbl[m]}</button>`).join('')}</div></div>
+    <div class="hfmodebar"><span>Mode latihan</span><div class="seg" role="group">${['puzzle', 'ketik', 'nilai'].map((m) => `<button data-act="hf-mode" data-v="${m}" aria-pressed="${hfMode() === m}">${modeLbl[m]}</button>`).join('')}</div></div>`}
     ${typeof HF_SYMBOLS !== 'undefined' ? `<div class="hfmodebar"><span>Bantuan visual</span><div class="seg" role="group">${[['off', 'Mati'], ['simbol', 'Simbol'], ['full', 'Simbol + Gambar']].map(([v, l]) => `<button data-act="hf-vis" data-v="${v}" aria-pressed="${hfVis() === v}">${l}</button>`).join('')}</div></div>` : ''}
-    ${cur ? `<a class="btn primary hfgo" href="#/hafal/${cur.id}" style="background:${tr.color}">${icon('play')} ${p.done ? 'Lanjutkan' : 'Mulai'}: ${esc(cur.t)}</a>` : `<div class="card empty">${icon('check')}<h3>Semua hafalan ${esc(tr.title)} selesai!</h3><p>Ulangi Ujian Akhir atau fakta yang sering salah.</p></div>`}
+    ${hfPlan() === 'pintar' ? '<h3 class="hfmaptitle">Peta materi (jalur bertahap)</h3>' : cur ? `<a class="btn primary hfgo" href="#/hafal/${cur.id}" style="background:${tr.color}">${icon('play')} ${p.done ? 'Lanjutkan' : 'Mulai'}: ${esc(cur.t)}</a>` : `<div class="card empty">${icon('check')}<h3>Semua hafalan ${esc(tr.title)} selesai!</h3><p>Ulangi Ujian Akhir atau fakta yang sering salah.</p></div>`}
     ${missIds.length ? `<a class="card item hfweak" href="#/hafal/ulang-${tr.id}">${icon('shuffle')}<div class="t"><b>Ulang yang sering salah</b><small>${missIds.length} fakta pernah salah · latihan bebas</small></div>${icon('chev')}</a>` : ''}
     ${path}
     <a class="hfnode final ${hafal.done[fin.id] ? 'done' : finOpen ? 'cur' : 'locked'}" href="#/hafal/${fin.id}" data-locked="${!finOpen}"><span class="dot">${hafal.done[fin.id] ? icon('check') : finOpen ? icon('flag') : icon('lock')}</span>
@@ -911,6 +923,7 @@ route(/^#\/hafal(?:\/t\/(\w+))?$/, (tid) => {
 let HS = null;
 route(/^#\/hafal\/([\w-]+)$/, (id) => {
   if (id.startsWith('ulang')) return hfStartFree(id.split('-')[1] || 'posttest');
+  if (id.startsWith('pintar-')) { const p = id.split('-'); store.set('hafalTrack', hfTrack(p[1]).id); return hfStartSmart(hfTrack(p[1]).id, p[2] === 'awal'); }
   const s = HF_STEP[id]; if (!s) return go('#/hafal');
   if (!hfUnlockedStep(s)) { toast('Selesaikan langkah sebelumnya dulu'); return go('#/hafal/t/' + s.track.id); }
   store.set('hafalTrack', s.track.id);
@@ -931,7 +944,94 @@ function hfStartFree(trackId) {
   HS = { step: { id: 'ulang-' + trackId, type: 'free', t: 'Ulang yang sering salah', track: hfTrack(trackId) }, phase: 'drill', queue: hfShuffle(ids.map((id) => HF_ITEMS[id])), wrong: [], answered: 0, right: 0, fb: null, total: ids.length };
   hfDraw();
 }
+
+/* ---- Mode Pintar (eksperimental): tes dulu → relearning berselang → pengulangan berjarak yang dipadatkan menjelang ujian.
+   Data per fakta disimpan di hafal.sr[id] = { b: kotak 1–5, due: waktu ulang (ms), n: jumlah ulang, lapse: berapa kali lupa }. */
+const HF_IVL = [0, 10 * 60e3, 60 * 60e3, 5 * 3600e3, 20 * 3600e3, 3 * DAY]; // kotak 1..5
+const HF_SMART_MAX = 20, HF_SMART_MASTER = 3;
+const hfPlan = () => settings.hafalPlan || 'jalur';
+const hfSR = () => (hafal.sr = hafal.sr || {});
+const hfTrackItems = (tid) => (HF_STEPS_BY[tid] || []).filter((s) => s.type === 'unit').flatMap((s) => s.unit.items.map((i) => HF_ITEMS[i.id]));
+function hfExamTime(tid) { const tr = hfTrack(tid); const { start } = examDates(tr.exam); return parseDate(start).getTime() + 7 * 3600e3; }
+function hfIvl(b, tid) {
+  const base = HF_IVL[Math.max(1, Math.min(5, b))]; const left = hfExamTime(tid) - Date.now();
+  return left > 0 ? Math.min(base, Math.max(10 * 60e3, left * 0.4)) : base; // jadwal dipadatkan supaya sempat diulang sebelum ujian
+}
+function hfSmartStats(tid) {
+  const SR = hfSR(), now = Date.now(); const all = hfTrackItems(tid); let due = 0, fresh = 0, learning = 0, master = 0, next = Infinity;
+  all.forEach((i) => { const r = SR[i.id]; if (!r) { fresh++; return; } if (r.due <= now) due++; else next = Math.min(next, r.due); if (r.b >= HF_SMART_MASTER) master++; else learning++; });
+  const st = examStatus(hfTrack(tid).exam); const days = st.state === 'soon' ? Math.max(1, st.days) : 1;
+  return { total: all.length, due, fresh, learning, master, next, perDay: Math.ceil(fresh / days), days, st };
+}
+function hfSmartNewN(tid) { const s = hfSmartStats(tid); return Math.min(12, Math.max(6, Math.ceil(s.perDay / 3))); }
+function hfStartSmart(tid, early) {
+  const SR = hfSR(), now = Date.now(); const all = hfTrackItems(tid);
+  let due = all.filter((i) => SR[i.id] && SR[i.id].due <= now).sort((a, b) => SR[a.id].due - SR[b.id].due || SR[a.id].b - SR[b.id].b).slice(0, 16);
+  if (early && !due.length) due = all.filter((i) => SR[i.id]).sort((a, b) => SR[a.id].b - SR[b.id].b || SR[a.id].due - SR[b.id].due).slice(0, 12);
+  const fresh = all.filter((i) => !SR[i.id]).slice(0, Math.max(0, Math.min(hfSmartNewN(tid), HF_SMART_MAX - due.length)));
+  if (!due.length && !fresh.length) { toast('Belum ada yang perlu diulang sekarang'); return go('#/hafal/t/' + tid); }
+  // Interleaving: ulangan diacak lintas topik; fakta baru disisipkan tiap 2 kartu, tetap urut kurikulum (dasar dulu).
+  const q = []; const d = hfShuffle(due); let k = 0;
+  fresh.forEach((it) => { q.push(...d.slice(k, k + 2)); k += 2; q.push(it); }); q.push(...d.slice(k));
+  const st = {}; q.forEach((i) => { st[i.id] = { isNew: !SR[i.id], tried: false, need: 0 }; });
+  HS = { step: { id: 'pintar-' + tid, type: 'smart', t: 'Sesi Pintar', track: hfTrack(tid) }, phase: 'smart', queue: q, st, answered: 0, right: 0, fb: null,
+    total: q.length, known: 0, learned: 0, lapses: 0, wrong: [] };
+  hfDraw();
+}
+function hfSmartPrep(it) { // format & petunjuk mengikuti kekuatan ingatan (makin hafal → makin sulit, simbol menghilang)
+  const r = hfSR()[it.id], s = HS.st[it.id] || {}; const b = r ? r.b : 0; const weak = s.isNew || s.need > 0 || b < 2;
+  HS.fmt = it.z || weak ? 'puzzle' : 'ketik';
+  HS.cue = s.isNew ? s.tried : (s.need > 0 || b <= 1);
+}
+function hfSmartCommit(it, b) {
+  const SR = hfSR(); const r = SR[it.id] || { n: 0, lapse: 0 };
+  r.b = b; r.due = Date.now() + hfIvl(b, HS.step.track.id); r.n++; r.last = Date.now(); SR[it.id] = r;
+  const u = HF_STEP[it.unit]; // langkah di jalur ikut tercentang bila semua faktanya sudah dikuasai
+  if (u && !hafal.done[u.id] && u.unit.items.every((x) => SR[x.id] && SR[x.id].b >= HF_SMART_MASTER)) hafal.done[u.id] = Date.now();
+  saveHafal();
+}
+function hfSmartAdvance() {
+  const it = HS.queue.shift(); const ok = HS.fb.ok; HS.fb = null; HS.reveal = false; HS.pz = null; HS.answered++; if (ok) HS.right++;
+  const s = HS.st[it.id]; const r = hfSR()[it.id];
+  const again = () => HS.queue.splice(Math.min(3, HS.queue.length), 0, it); // ditanya lagi setelah ±3 kartu lain
+  if (s.isNew && !s.tried) {
+    s.tried = true;
+    if (ok) { HS.known++; hfSmartCommit(it, 2); } else { s.need = 2; again(); }
+  } else if (s.need > 0) {
+    if (ok) s.need--; else s.need = 2;
+    if (s.need > 0) again(); else { if (s.isNew) HS.learned++; hfSmartCommit(it, 1); }
+  } else if (ok) hfSmartCommit(it, Math.min(5, (r ? r.b : 1) + 1));
+  else { HS.lapses++; const R = hfSR()[it.id]; if (R) { R.lapse = (R.lapse || 0) + 1; R.b = 1; } s.need = 2; again(); }
+  if (!HS.queue.length) HS.phase = 'done';
+  hfDraw();
+}
+const hfWhen = (t) => { if (!isFinite(t)) return '–'; const m = Math.round((t - Date.now()) / 60e3); if (m <= 0) return 'sekarang';
+  if (m < 60) return m + ' menit lagi'; if (m < 60 * 24) return Math.round(m / 60) + ' jam lagi'; return Math.round(m / 1440) + ' hari lagi'; };
+function hfSmartPanel(tr) {
+  const s = hfSmartStats(tr.id); const pct = s.total ? Math.round(s.master / s.total * 100) : 0;
+  const nothing = !s.due && !s.fresh;
+  return `<section class="hfhero hfsmart" style="--hc:${tr.color}">
+      <div><small>${esc(tr.title)} · Mode Pintar <span class="chip exp">eksperimental</span></small>
+      <h2>${nothing ? 'Semua terjadwal. Istirahat dulu.' : s.due ? s.due + ' fakta waktunya diulang' : 'Siap belajar fakta baru'}</h2>
+      <p>${s.st.state === 'soon' ? `Ujian H-${s.st.days}. ` : ''}${s.fresh ? `Target: ±<b>${s.perDay} fakta baru/hari</b> supaya semua tercakup sebelum ujian. ` : ''}${nothing ? `Ulangan berikutnya ${hfWhen(s.next)}.` : 'Satu sesi ±10 menit, ulangi beberapa kali sehari.'}</p></div>
+      <div class="hfstat"><b>${pct}%</b><span>dikuasai</span></div>
+    </section>
+    <div class="hfsm"><div><b>${s.due}</b><span>perlu diulang</span></div><div><b>${s.learning}</b><span>sedang dipelajari</span></div><div><b>${s.master}</b><span>dikuasai</span></div><div><b>${s.fresh}</b><span>belum dicoba</span></div></div>
+    <div class="hfbar"><i style="width:${pct}%;background:${tr.color}"></i><i style="width:${s.total ? Math.round(s.learning / s.total * 100) : 0}%"></i></div>
+    ${nothing ? `<a class="btn hfgo2" href="#/hafal/pintar-${tr.id}-awal">${icon('shuffle')} Ulang lebih awal (opsional)</a>`
+      : `<a class="btn primary hfgo" href="#/hafal/pintar-${tr.id}" style="background:${tr.color}">${icon('play')} Mulai sesi pintar${s.due ? ` · ${Math.min(16, s.due)} ulang` : ''}${s.fresh ? ` · ${Math.min(hfSmartNewN(tr.id), s.fresh)} baru` : ''}</a>`}
+    <details class="card hfhow"><summary>Bagaimana Mode Pintar bekerja?</summary><ol>
+      <li><b>Tebak dulu.</b> Fakta baru langsung ditanyakan. Yang sudah kamu tahu langsung lolos, jadi waktu dipakai untuk yang belum hafal.</li>
+      <li><b>Salah? Pelajari, lalu ditanya lagi 2×</b> dengan kartu lain di sela-selanya (<i>successive relearning</i>).</li>
+      <li><b>Pengulangan berjarak:</b> 10 menit → 1 jam → 5 jam → 1 hari → 3 hari. Jarak otomatis dipadatkan supaya sempat diulang sebelum tanggal ujian. Lupa → kembali ke awal.</li>
+      <li><b>Topik dicampur</b> dalam satu sesi (<i>interleaving</i>), fakta baru tetap urut dari dasar.</li>
+      <li><b>Makin hafal, makin sulit:</b> mulai dari susun ulang, lalu ketik dari ingatan. Simbol pengingat menghilang setelah fakta mulai kuat.</li>
+      <li><b>Dikuasai</b> = lolos minimal 3 kali ulang berjarak. Bila semua fakta sebuah langkah dikuasai, langkah itu ikut tercentang di jalur.</li></ol>
+      <p class="hfnote">Eksperimental: jalur bertahap tetap tersedia dan progresnya tidak hilang. Jadwal disimpan di perangkat ini.</p></details>`;
+}
 function hfPhaseLabel() {
+  if (HS.step.type === 'smart') { const it = HS.queue[0]; const s = it && HS.st[it.id]; const r = it && hfSR()[it.id];
+    return HS.phase === 'done' ? 'Selesai' : s && s.isNew && !s.tried ? '🆕 Tebak dulu (boleh salah)' : s && s.need > 0 ? 'Ulang: perlu benar ' + s.need + '× lagi' : 'Ulangan · kotak ' + (r ? r.b : 1) + '/5'; }
   return { warm: 'Pemanasan: ingat lagi langkah sebelumnya', learn: 'Hafalkan', drill: HS.step.type === 'free' ? 'Latihan bebas' : 'Latihan: yang salah diulang', check: 'Cek akhir: harus 100%', exam: HS.step.type === 'final' ? 'Ujian Akhir' : 'Uji Modul', done: 'Selesai' }[HS.phase];
 }
 function hfQuestionHtml(it) {
@@ -964,6 +1064,7 @@ function hfButtonsHtml(it) {
 }
 function hfDraw() {
   const s = HS.step; const it = HS.queue[0];
+  if (s.type === 'smart' && it && !HS.fb) hfSmartPrep(it);
   const phases = s.type === 'unit' ? (HS.hadWarm ? ['warm', 'learn', 'drill', 'check'] : ['learn', 'drill', 'check']) : [];
   const stepper = phases.length ? `<ol class="hfsteps">${phases.map((ph) => `<li class="${ph === HS.phase ? 'on' : phases.indexOf(ph) < phases.indexOf(HS.phase) || HS.phase === 'done' ? 'ok' : ''}">${{ warm: 'Pemanasan', learn: 'Hafalkan', drill: 'Latihan', check: 'Cek 100%' }[ph]}</li>`).join('')}</ol>` : '';
   const mc = s.mod ? s.mod.color : s.track.color;
@@ -989,7 +1090,7 @@ function hfDraw() {
         ${hfQuestionHtml(it)}
         ${fb ? `<div class="hffb">${fb.ok ? `<b>${icon('check')} Benar</b>` : `<b>${icon('close')} ${fb.typed ? 'Belum tepat' : 'Jawaban'}</b>`}
             ${fb.typed && !fb.ok ? `<div class="hfyour">Jawabanmu: <s>${esc(fb.typed)}</s></div>` : ''}
-            <div class="hfright">${hfSymHtml(it)}${hfG(hfFill(it))}</div>${it.n ? `<div class="hfnote">${hfG(esc(it.n))}</div>` : ''}</div>` : ''}
+            <div class="hfright">${hfSymHtml(it)}${hfG(hfFill(it))}</div>${it.n ? `<div class="hfnote">${hfG(esc(it.n))}</div>` : ''}${s.type === 'smart' && !fb.ok && hfVis() === 'full' && typeof HF_SCENES !== 'undefined' && HF_SCENES[it.unit] ? `<div class="hfnote hfscenemini"><b>Gambaran:</b> ${hfG(esc(HF_SCENES[it.unit].s))}</div>` : ''}</div>` : ''}
       </article>
       <div class="fcbar">${hfButtonsHtml(it)}</div>
       ${hfMode() === 'nilai' && HS.reveal && !fb ? `<article class="card hfq"><div class="hfright">${hfSymHtml(it)}${hfG(hfFill(it))}</div>${it.n ? `<div class="hfnote">${hfG(esc(it.n))}</div>` : ''}</article>` : ''}`;
@@ -1003,6 +1104,7 @@ function hfRecord(ok, typed) {
   HS.fb = { ok, typed };
 }
 function hfAdvance() {
+  if (HS.step.type === 'smart') return hfSmartAdvance();
   const it = HS.queue.shift(); const ok = HS.fb.ok; HS.fb = null; HS.reveal = false; HS.pz = null; HS.answered++;
   if (ok) HS.right++;
   if (HS.phase === 'warm' || HS.phase === 'drill') { if (!ok) HS.queue.splice(Math.min(3, HS.queue.length), 0, it); }
@@ -1034,6 +1136,9 @@ function hfDrawFail() {
 function hfDoneHtml() {
   const s = HS.step; const nx = s.track && HF_STEPS_BY[s.track.id] && s.i != null ? HF_STEPS_BY[s.track.id][s.i + 1] : null;
   const back = `<a class="btn" href="#/hafal/t/${s.track.id}">Lihat jalur</a>`;
+  if (s.type === 'smart') { const st = hfSmartStats(s.track.id);
+    return `<div class="card empty hfresult ok">${icon('check')}<h3>Sesi pintar selesai</h3><p>${HS.known} fakta sudah kamu tahu (langsung lolos) · ${HS.learned} fakta baru dipelajari · ${HS.lapses} sempat lupa & diulang.</p><p>Dikuasai ${st.master}/${st.total}. Ulangan berikutnya ${st.due ? 'sudah menunggu' : hfWhen(st.next)}.</p>
+    <div class="toolbar" style="justify-content:center">${st.due || st.fresh ? `<a class="btn primary" href="#/hafal/pintar-${s.track.id}">Sesi berikutnya</a>` : ''}<a class="btn" href="#/hafal/t/${s.track.id}">Kembali</a></div></div>`; }
   if (s.type === 'free') return `<div class="card empty hfresult ok">${icon('check')}<h3>Latihan selesai</h3><p>Benar ${HS.right} dari ${HS.answered} percobaan.</p><a class="btn primary" href="#/hafal/t/${s.track.id}">Kembali ke jalur</a></div>`;
   if (s.type === 'unit') return `<div class="card empty hfresult ok">${icon('check')}<h3>Langkah lulus 100%</h3><p>“${esc(s.t)}” sudah terkunci di ingatan. ${nx ? 'Langkah berikutnya terbuka.' : ''}</p>
     <div class="toolbar" style="justify-content:center">${nx ? `<a class="btn primary" href="#/hafal/${nx.id}">Lanjut: ${esc(nx.t)} →</a>` : ''}${back}</div></div>`;
@@ -1198,12 +1303,13 @@ document.addEventListener('click', (e) => {
     case 'hf-retry': HS.pz = null; HS.retry = true; HS.retryItems = HS.wrong.slice(); HS.queue = hfShuffle(HS.wrong); HS.wrong = []; HS.right = 0; HS.phase = 'drill'; hfDraw(); break;
     case 'hf-again': render(); break;
     case 'hf-mode': settings.hafalMode = t.dataset.v; saveSettings(); toast({ puzzle: 'Mode: susun ulang (puzzle)', ketik: 'Mode: ketik jawaban', nilai: 'Mode: tunjukkan & nilai sendiri' }[t.dataset.v]); render(); break;
+    case 'hf-plan': settings.hafalPlan = t.dataset.v; saveSettings(); toast(t.dataset.v === 'pintar' ? 'Mode Pintar (eksperimental) aktif' : 'Kembali ke jalur bertahap'); render(); break;
     case 'hf-vis': settings.hafalVisual = t.dataset.v; saveSettings(); toast({ off: 'Bantuan visual dimatikan', simbol: 'Bantuan visual: simbol', full: 'Bantuan visual: simbol + gambar' }[t.dataset.v]); render(); break;
     case 'hf-pick': if (HS && HS.pz && !HS.fb) { HS.pz.picked.push(t.dataset.k); hfDraw(); } break;
     case 'hf-unpick': if (HS && HS.pz && !HS.fb) { HS.pz.picked = HS.pz.picked.filter((k) => k !== t.dataset.k); hfDraw(); } break;
     case 'hf-pzreset': if (HS && HS.pz && !HS.fb) { HS.pz.picked = []; hfDraw(); } break;
     case 'hf-pzcheck': hfPzCheck(); break;
-    case 'hf-reset': { const tid = t.dataset.track; toast('Hapus progres hafalan ' + hfTrack(tid).title + '?', { label: 'Ya, reset', fn: () => { HF_STEPS_BY[tid].forEach((x) => delete hafal.done[x.id]); Object.keys(hafal.miss).forEach((k) => { if (HF_ITEMS[k] && HF_ITEMS[k].track === tid) delete hafal.miss[k]; }); HF_STEPS_BY[tid].forEach((x) => delete hafal.best[x.id]); saveHafal(); render(); } }); break; }
+    case 'hf-reset': { const tid = t.dataset.track; toast('Hapus progres hafalan ' + hfTrack(tid).title + '?', { label: 'Ya, reset', fn: () => { HF_STEPS_BY[tid].forEach((x) => delete hafal.done[x.id]); Object.keys(hafal.miss).forEach((k) => { if (HF_ITEMS[k] && HF_ITEMS[k].track === tid) delete hafal.miss[k]; }); HF_STEPS_BY[tid].forEach((x) => delete hafal.best[x.id]); Object.keys(hfSR()).forEach((k) => { if (HF_ITEMS[k] && HF_ITEMS[k].track === tid) delete hafal.sr[k]; }); saveHafal(); render(); } }); break; }
     case 'hf-tts': { const TTS = window.IKM_TTS; const el = $('#hflearn'); if (TTS && TTS.supported && el) TTS.speakElement(el, HS.step.t, 'Hafalkan. '); break; }
     case 'back': if (history.length > 1) history.back(); else go('#/'); break;
     case 'toggle': { if (sec.classList.contains('open')) closeSec(sec); else { openSec(sec, true); sec.scrollIntoView({ block: 'start' }); } break; }
