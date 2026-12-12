@@ -2,8 +2,19 @@
 'use strict';
 
 /* ================= Versi & changelog ================= */
-const APP_VERSION = '1.8.0';
+const APP_VERSION = '1.9.0';
 const CHANGELOG = [
+  {
+    version: '1.9.0', date: '2026-12-12', title: 'Video Tutorial Animasi, lewati tahap Hafalan, ANC 1-2-3',
+    items: [
+      'Tab baru Video: 13 video animasi stick figure (1 cara mengerjakan ujian tulis + 12 topik ujian lisan dari pertanyaan penguji yang paling sering keluar).',
+      'Pemutar seperti YouTube: putar/jeda, video sebelumnya/berikutnya, mundur/maju 10 detik (tombol, ketuk 2× sisi kiri/kanan, atau ← →), bab per adegan, kecepatan, layar penuh.',
+      'Caption gaya Shorts (kata yang diucapkan disorot), narasi suara Bahasa Indonesia (Chatterbox-TTS-Indonesian).',
+      'Kuis 3 soal setelah tiap video; posisi tonton & skor kuis tersimpan.',
+      'Hafalan: tiap tahap (Pemanasan, Hafalkan, Latihan, Cek 100%) bisa dilewati; ketuk nama tahap untuk lompat, atau tombol ✓ Sudah hafal untuk menandai langkah/ujian modul selesai.',
+      'ANC diperbarui: minimal 6x dengan pembagian TM1 1x, TM2 2x, TM3 3x (PMK 21/2021, Pedoman Puskesmas Klaster 2); 2-1-3 ditandai skema lama; rencana 8x ANC 2026 dicatat.'
+    ]
+  },
   {
     version: '1.8.0', date: '2026-12-10', title: 'Mode Pintar (eksperimental) di Hafalan',
     items: [
@@ -241,6 +252,10 @@ const ICONS = {
   up: '<path d="M18 15l-6-6-6 6"/>',
   vol: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>',
   play: '<polygon points="6 4 20 12 6 20 6 4"/>',
+  rew: '<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 3v6h6"/>',
+  fwd: '<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/>',
+  full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+  film: '<rect x="3" y="4" width="18" height="16" rx="3"/><polygon points="10 9 15 12 10 15 10 9"/>',
   pause: '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>',
   prev: '<polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/>',
   next: '<polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/>',
@@ -507,6 +522,7 @@ function navCurrent(hash) {
   if (/^#\/(ujian|doc|go|belajar|rumus)/.test(hash)) tab = 'belajar';
   if (/^#\/latihan/.test(hash)) tab = 'latihan';
   if (/^#\/hafal/.test(hash)) tab = 'hafal';
+  if (/^#\/video/.test(hash)) tab = 'video';
   if (/^#\/cari/.test(hash)) tab = 'cari';
   if (/^#\/(pengaturan|changelog|kamus)/.test(hash)) tab = 'pengaturan';
   document.querySelectorAll('.rail a[data-tab]').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
@@ -532,7 +548,7 @@ function topbar(title, { back = true, actions = '', progress: pct = null } = {})
 
 /* ================= Nav ================= */
 function renderNav() {
-  const items = [['home', '#/', 'Beranda', 'home'], ['belajar', '#/belajar', 'Belajar', 'book'], ['hafal', '#/hafal', 'Hafalan', 'target'], ['latihan', '#/latihan', 'Latihan', 'cards'], ['cari', '#/cari', 'Cari', 'search'], ['pengaturan', '#/pengaturan', 'Lainnya', 'gear']];
+  const items = [['home', '#/', 'Beranda', 'home'], ['belajar', '#/belajar', 'Belajar', 'book'], ['hafal', '#/hafal', 'Hafalan', 'target'], ['latihan', '#/latihan', 'Latihan', 'cards'], ['video', '#/video', 'Video', 'film'], ['cari', '#/cari', 'Cari', 'search'], ['pengaturan', '#/pengaturan', 'Lainnya', 'gear']];
   $('#nav').innerHTML = `<a class="brand" href="#/"><img src="icon.svg" alt="">Belajar IKM</a>` +
     items.map(([t, h, l, i]) => `<a href="${h}" data-tab="${t}">${icon(i)}<span>${l}</span></a>`).join('') +
     `<a class="ver" href="#/changelog">Versi ${APP_VERSION}</a>`;
@@ -930,7 +946,7 @@ route(/^#\/hafal\/([\w-]+)$/, (id) => {
   if (s.type === 'unit') {
     const prevItems = HF_STEPS_BY[s.track.id].slice(0, s.i).filter((x) => x.type === 'unit' && hafal.done[x.id]).flatMap((x) => x.unit.items);
     const warm = hfShuffle(prevItems).slice(0, HF_WARM_N);
-    HS = { step: s, phase: warm.length ? 'warm' : 'learn', hadWarm: warm.length > 0, queue: warm, items: s.unit.items, wrong: [], answered: 0, right: 0, fb: null, retry: false };
+    HS = { step: s, phase: warm.length ? 'warm' : 'learn', hadWarm: warm.length > 0, warmItems: warm.slice(), queue: warm, items: s.unit.items, wrong: [], answered: 0, right: 0, fb: null, retry: false };
   } else {
     const pool = s.type === 'mod' ? s.mod.units.flatMap((u) => u.items) : s.track.modules.flatMap((m) => m.units.flatMap((u) => u.items));
     const n = s.type === 'mod' ? HF_MOD_N : HF_FINAL_N;
@@ -1066,9 +1082,10 @@ function hfDraw() {
   const s = HS.step; const it = HS.queue[0];
   if (s.type === 'smart' && it && !HS.fb) hfSmartPrep(it);
   const phases = s.type === 'unit' ? (HS.hadWarm ? ['warm', 'learn', 'drill', 'check'] : ['learn', 'drill', 'check']) : [];
-  const stepper = phases.length ? `<ol class="hfsteps">${phases.map((ph) => `<li class="${ph === HS.phase ? 'on' : phases.indexOf(ph) < phases.indexOf(HS.phase) || HS.phase === 'done' ? 'ok' : ''}">${{ warm: 'Pemanasan', learn: 'Hafalkan', drill: 'Latihan', check: 'Cek 100%' }[ph]}</li>`).join('')}</ol>` : '';
+  const curPh = HS.phase === 'checkfail' ? 'check' : HS.phase;
+  const stepper = phases.length ? `<ol class="hfsteps">${phases.map((ph) => `<li class="${ph === curPh ? 'on' : phases.indexOf(ph) < phases.indexOf(curPh) || HS.phase === 'done' ? 'ok' : ''}"><button data-act="hf-phase" data-ph="${ph}" title="Lompat ke tahap ini">${{ warm: 'Pemanasan', learn: 'Hafalkan', drill: 'Latihan', check: 'Cek 100%' }[ph]}</button></li>`).join('')}</ol>` + hfSkipBar() : '';
   const mc = s.mod ? s.mod.color : s.track.color;
-  const head = topbar(s.t) + `<div class="hfmeta"><span class="chip" style="background:color-mix(in srgb, ${s.track.color} 16%, transparent);color:${s.track.color}">${esc(s.track.title)}</span>${s.mod ? `<span class="chip" style="color:${mc}">${esc(s.mod.title)}</span>` : ''}<span class="chip">${esc(hfPhaseLabel())}</span></div>${stepper}`;
+  const head = topbar(s.t) + (!phases.length && (s.type === 'mod' || s.type === 'final') && HS.phase === 'exam' ? hfSkipBar() : '') + `<div class="hfmeta"><span class="chip" style="background:color-mix(in srgb, ${s.track.color} 16%, transparent);color:${s.track.color}">${esc(s.track.title)}</span>${s.mod ? `<span class="chip" style="color:${mc}">${esc(s.mod.title)}</span>` : ''}<span class="chip">${esc(hfPhaseLabel())}</span></div>${stepper}`;
   let body = '';
   if (HS.phase === 'learn') {
     const sc = hfVis() === 'full' && typeof HF_SCENES !== 'undefined' ? HF_SCENES[s.id] : null;
@@ -1097,6 +1114,31 @@ function hfDraw() {
   }
   mount(head + body, { scroll: false });
   const inp = $('#hfin'); if (inp) setTimeout(() => inp.focus(), 30);
+}
+/* Lewati tahap / tandai sudah hafal (v1.9) */
+function hfSkipBar() {
+  const p = HS.phase, t = HS.step.type; const b = [];
+  if (t === 'unit') {
+    if (p === 'warm') b.push(['hf-phase', 'learn', 'Lewati pemanasan ›']);
+    if (p === 'learn' || p === 'drill') b.push(['hf-phase', 'check', 'Lewati latihan → Cek 100% ›']);
+    if (p !== 'done') b.push(['hf-known', '', '✓ Sudah hafal, tandai selesai']);
+  } else if ((t === 'mod' || t === 'final') && p === 'exam') b.push(['hf-known', '', '✓ Sudah hafal, tandai lulus']);
+  return b.length ? `<div class="hfskip">${b.map(([a, ph, l]) => `<button class="${a === 'hf-known' ? 'known' : ''}" data-act="${a}"${ph ? ` data-ph="${ph}"` : ''}>${l}</button>`).join('')}</div>` : '';
+}
+function hfJump(ph) {
+  if (!HS || HS.step.type !== 'unit') return;
+  HS.fb = null; HS.reveal = false; HS.pz = null; HS.retry = false; HS.wrong = []; HS.right = 0;
+  if (ph === 'warm') { if (!HS.warmItems || !HS.warmItems.length) return; HS.queue = hfShuffle(HS.warmItems); }
+  else if (ph === 'learn') HS.queue = [];
+  else HS.queue = hfShuffle(HS.items);
+  HS.phase = ph; hfDraw(); window.scrollTo(0, 0);
+}
+function hfMarkKnown() {
+  const s = HS.step; hafal.done[s.id] = Date.now();
+  if (s.type === 'mod' || s.type === 'final') hafal.best[s.id] = Math.max(hafal.best[s.id] || 0, 100);
+  saveHafal(); HS.fb = null; HS.queue = []; HS.wrong = [];
+  if (s.type !== 'unit') { HS.pct = 100; HS.pass = true; HS.right = HS.total; }
+  HS.phase = 'done'; HS.skipped = true; toast('Ditandai sudah hafal ✓'); hfDraw(); window.scrollTo(0, 0);
 }
 function hfRecord(ok, typed) {
   const it = HS.queue[0];
@@ -1131,7 +1173,7 @@ function hfDrawFail() {
   mount(topbar(HS.step.t) + `<div class="card empty hfresult bad"><h3>Belum 100%: ${HS.wrong.length} fakta salah</h3>
     <p>Hafalkan lagi yang di bawah ini, lalu latih sampai benar. Setelah itu cek ulang.</p></div>
     <article class="card hflearn"><ol>${HS.wrong.map((x) => `<li>${hfG(hfFill(x))}</li>`).join('')}</ol></article>
-    <div class="fcbar" style="grid-template-columns:1fr"><button class="btn primary" data-act="hf-retry">Latih ulang yang salah</button></div>`);
+    <div class="fcbar" style="grid-template-columns:1fr"><button class="btn primary" data-act="hf-retry">Latih ulang yang salah</button></div>${hfSkipBar()}`);
 }
 function hfDoneHtml() {
   const s = HS.step; const nx = s.track && HF_STEPS_BY[s.track.id] && s.i != null ? HF_STEPS_BY[s.track.id][s.i + 1] : null;
@@ -1140,10 +1182,10 @@ function hfDoneHtml() {
     return `<div class="card empty hfresult ok">${icon('check')}<h3>Sesi pintar selesai</h3><p>${HS.known} fakta sudah kamu tahu (langsung lolos) · ${HS.learned} fakta baru dipelajari · ${HS.lapses} sempat lupa & diulang.</p><p>Dikuasai ${st.master}/${st.total}. Ulangan berikutnya ${st.due ? 'sudah menunggu' : hfWhen(st.next)}.</p>
     <div class="toolbar" style="justify-content:center">${st.due || st.fresh ? `<a class="btn primary" href="#/hafal/pintar-${s.track.id}">Sesi berikutnya</a>` : ''}<a class="btn" href="#/hafal/t/${s.track.id}">Kembali</a></div></div>`; }
   if (s.type === 'free') return `<div class="card empty hfresult ok">${icon('check')}<h3>Latihan selesai</h3><p>Benar ${HS.right} dari ${HS.answered} percobaan.</p><a class="btn primary" href="#/hafal/t/${s.track.id}">Kembali ke jalur</a></div>`;
-  if (s.type === 'unit') return `<div class="card empty hfresult ok">${icon('check')}<h3>Langkah lulus 100%</h3><p>“${esc(s.t)}” sudah terkunci di ingatan. ${nx ? 'Langkah berikutnya terbuka.' : ''}</p>
+  if (s.type === 'unit') return `<div class="card empty hfresult ok">${icon('check')}<h3>${HS.skipped ? 'Ditandai sudah hafal' : 'Langkah lulus 100%'}</h3><p>“${esc(s.t)}” ${HS.skipped ? 'dilewati karena sudah hafal. Bisa diulang kapan saja dari jalur.' : 'sudah terkunci di ingatan.'} ${nx ? 'Langkah berikutnya terbuka.' : ''}</p>
     <div class="toolbar" style="justify-content:center">${nx ? `<a class="btn primary" href="#/hafal/${nx.id}">Lanjut: ${esc(nx.t)} →</a>` : ''}${back}</div></div>`;
   const need = (s.type === 'final' ? HF_FINAL_PASS : HF_MOD_PASS) * 100;
-  return `<div class="card empty hfresult ${HS.pass ? 'ok' : 'bad'}">${HS.pass ? icon('check') : ''}<h3>${HS.pass ? 'Lulus' : 'Belum lulus'}: ${HS.pct}%</h3><p>Benar ${HS.right}/${HS.total}. Syarat lulus ≥ ${need}%.</p>
+  return `<div class="card empty hfresult ${HS.pass ? 'ok' : 'bad'}">${HS.pass ? icon('check') : ''}<h3>${HS.skipped ? 'Ditandai sudah hafal' : (HS.pass ? 'Lulus' : 'Belum lulus') + ': ' + HS.pct + '%'}</h3><p>${HS.skipped ? 'Ujian dilewati. Bisa dikerjakan ulang kapan saja dari jalur.' : `Benar ${HS.right}/${HS.total}. Syarat lulus ≥ ${need}%.`}</p>
     ${HS.wrong.length ? `<article class="card hflearn" style="text-align:left"><h3>Perbaiki ini:</h3><ol>${HS.wrong.map((x) => `<li>${hfG(hfFill(x))}</li>`).join('')}</ol></article>` : ''}
     <div class="toolbar" style="justify-content:center">${HS.pass ? (nx ? `<a class="btn primary" href="#/hafal/${nx.id}">Lanjut: ${esc(nx.t)} →</a>` : `<a class="btn primary" href="#/hafal/t/${s.track.id}">Selesai, kembali ke jalur</a>`)
       : `<button class="btn primary" data-act="hf-again">Ulangi ujian (soal diacak)</button>`}${back}</div></div>`;
@@ -1157,6 +1199,132 @@ function hfPzCheck() {
   if (!HS || HS.fb || !HS.pz) return; const pz = HS.pz; const byK = Object.fromEntries(pz.chips.map((c) => [c.k, c]));
   const got = pz.picked.map((k) => byK[k].t); const ok = hfJoin(got) === hfJoin(pz.target);
   hfRecord(ok, ok ? null : hfJoin(got)); hfDraw();
+}
+
+/* ================= Video tutorial animasi (ujian lisan) ================= */
+let VIDS = null; let vidState = store.get('vid', {}); const saveVid = () => store.set('vid', vidState);
+const vidLoad = () => VIDS ? Promise.resolve(VIDS) : fetch('video/videos.json?v=' + APP_VERSION).then((r) => r.json()).then((d) => (VIDS = d)).catch(() => (VIDS = []));
+const vfmt = (s) => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+const vMB = (b) => (b / 1048576).toFixed(1) + ' MB';
+route(/^#\/video$/, () => {
+  mount(topbar('Video Tutorial Animasi', { back: false }) + '<div class="card empty">Memuat video…</div>');
+  vidLoad().then((L) => {
+    if (!/^#\/video$/.test(location.hash)) return;
+    const done = L.filter((v) => (vidState[v.id] || {}).done).length;
+    mount(topbar('Video Tutorial Animasi', { back: false, progress: L.length ? Math.round(done / L.length * 100) : 0 }) + `
+      <section class="vhero"><small>Tulis + Lisan · ${L.length} video · ±${Math.round(L.reduce((a, v) => a + v.dur, 0) / 60)} menit</small>
+        <h2>Belajar ujian lewat animasi singkat</h2>
+        <p>Video lisan diambil dari pertanyaan penguji yang paling sering muncul; video tulis memandu cara mengerjakan analisis profil. Tonton, lalu jawab <b>kuis 3 soal</b> di akhir video.</p></section>
+      ${[...new Set(L.map((v) => v.group || 'Ujian Lisan'))].map((g) => '<h3 class="vgrp">' + esc(g) + '</h3><div class="vlist">' + L.filter((v) => (v.group || 'Ujian Lisan') === g).map((v, i) => { const s = vidState[v.id] || {}; const pct = s.max ? Math.min(100, Math.round(s.max / v.dur * 100)) : 0;
+        return `<a class="vitem" href="#/video/${v.id}"><span class="vthumb"><img src="${v.poster}" alt="" loading="lazy"><b>${vfmt(v.dur)}</b>${pct ? `<i style="width:${pct}%"></i>` : ''}</span>
+          <span class="t"><small>${i + 1}. ${esc(v.who)}</small><b>${esc(v.title)}</b><span class="vmeta">${s.done ? `${icon('check')} Selesai` : pct ? `Ditonton ${pct}%` : 'Belum ditonton'}${s.quiz != null ? ` · Kuis ${s.quiz}/3` : ''}</span></span></a>`; }).join('') + '</div>').join('')}
+      <p class="foot">Narasi: Chatterbox-TTS-Indonesian (suara sintetis). Animasi: stick figure. Fakta mengikuti catatan HY; cek ulang ke catatan bila ragu.</p>`);
+  });
+});
+let VP = null; // state pemutar
+route(/^#\/video\/([\w-]+)$/, (id) => {
+  vidLoad().then((L) => {
+    const i = L.findIndex((v) => v.id === id); if (i < 0) return go('#/video');
+    const v = L[i], prev = L[i - 1], next = L[i + 1];
+    mount(topbar(v.title) + `
+      <div class="vplayer" id="vp" tabindex="0">
+        <video id="vv" src="${v.src}" poster="${v.poster}" playsinline preload="metadata"></video>
+        <div class="vtap"><span class="vzone l" data-z="-1"></span><span class="vzone r" data-z="1"></span></div>
+        <div class="vripple l"><b>«</b>10 detik</div><div class="vripple r"><b>»</b>10 detik</div>
+        <button class="vbig" data-v="toggle" aria-label="Putar">${icon('play')}</button>
+        <div class="vctl">
+          <div class="vbar" id="vbar"><div class="vbuf"></div><div class="vfill"></div>${v.chapters.slice(1).map((c) => `<span class="vmark" style="left:${c.t / v.dur * 100}%"></span>`).join('')}<div class="vknob"></div></div>
+          <div class="vrow">
+            <button data-v="prev" ${prev ? '' : 'disabled'} aria-label="Video sebelumnya">${icon('prev')}</button>
+            <button data-v="back" aria-label="Mundur 10 detik"><span class="v10">10</span>${icon('rew')}</button>
+            <button data-v="toggle" class="vpp" aria-label="Putar / jeda">${icon('play')}</button>
+            <button data-v="fwd" aria-label="Maju 10 detik"><span class="v10">10</span>${icon('fwd')}</button>
+            <button data-v="next" ${next ? '' : 'disabled'} aria-label="Video berikutnya">${icon('next')}</button>
+            <span class="vtime" id="vtime">0:00 / ${vfmt(v.dur)}</span>
+            <button data-v="speed" class="vspd" aria-label="Kecepatan">1×</button>
+            <button data-v="full" aria-label="Layar penuh">${icon('full')}</button>
+          </div>
+        </div>
+      </div>
+      <div class="vchap" id="vchap"><b>Bab</b>${v.chapters.map((c, k) => `<button data-t="${c.t}" data-k="${k}"><span>${vfmt(c.t)}</span>${esc(c.title)}</button>`).join('')}</div>
+      <div id="vquiz"></div>
+      <p class="foot">${esc(v.who)} · ${vMB(v.size)} · Tips: ketuk 2× sisi kiri/kanan video untuk mundur/maju 10 detik. Keyboard: spasi, ← →, J/L.</p>`);
+    vpInit(v, prev, next);
+  });
+});
+function vpInit(v, prev, next) {
+  const box = $('#vp'), vd = $('#vv'), bar = $('#vbar'); const st = vidState[v.id] = vidState[v.id] || {};
+  VP = { v, vd, box, hideT: 0, speeds: [1, 1.25, 1.5, 2, 0.75], si: 0 };
+  if (st.pos && st.pos < v.dur - 3) vd.currentTime = st.pos;
+  const setPP = () => { const p = vd.paused; box.classList.toggle('playing', !p); box.querySelectorAll('[data-v="toggle"]').forEach((b) => { b.innerHTML = icon(p ? 'play' : 'pause'); }); };
+  const showCtl = () => { box.classList.add('ctl'); clearTimeout(VP.hideT); if (!vd.paused) VP.hideT = setTimeout(() => box.classList.remove('ctl'), 2600); };
+  const toggle = () => { if (vd.paused) { if (vd.ended) vd.currentTime = 0; vd.play().catch(() => {}); } else vd.pause(); showCtl(); };
+  const skip = (d, side) => { vd.currentTime = Math.max(0, Math.min(vd.duration || v.dur, vd.currentTime + d)); const r = box.querySelector('.vripple.' + side); r.classList.remove('on'); void r.offsetWidth; r.classList.add('on'); showCtl(); };
+  const upd = () => { const d = vd.duration || v.dur, t = vd.currentTime; const p = t / d * 100; bar.querySelector('.vfill').style.width = p + '%'; bar.querySelector('.vknob').style.left = p + '%';
+    $('#vtime').textContent = vfmt(t) + ' / ' + vfmt(d);
+    if (vd.buffered.length) bar.querySelector('.vbuf').style.width = vd.buffered.end(vd.buffered.length - 1) / d * 100 + '%';
+    let k = 0; v.chapters.forEach((c, j) => { if (t >= c.t - 0.05) k = j; });
+    document.querySelectorAll('#vchap button').forEach((b) => b.classList.toggle('on', +b.dataset.k === k));
+    st.pos = t; st.max = Math.max(st.max || 0, t); };
+  let saveT = 0; vd.addEventListener('timeupdate', () => { upd(); if (Date.now() - saveT > 4000) { saveT = Date.now(); saveVid(); } });
+  vd.addEventListener('progress', upd); vd.addEventListener('loadedmetadata', upd);
+  vd.addEventListener('play', () => { setPP(); showCtl(); }); vd.addEventListener('pause', () => { setPP(); showCtl(); saveVid(); });
+  vd.addEventListener('ended', () => { st.pos = 0; st.max = v.dur; saveVid(); setPP(); box.classList.add('ctl'); vqDraw(v, next); $('#vquiz').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  // ketuk: 1× tampil/sembunyi kontrol (atau putar), 2× di sisi kiri/kanan = -10/+10 detik (seperti YouTube)
+  let lastTap = 0, tapT = 0;
+  box.querySelector('.vtap').addEventListener('click', (e) => {
+    const z = e.target.dataset.z; const now = Date.now();
+    if (z && now - lastTap < 320) { clearTimeout(tapT); skip(10 * z, z < 0 ? 'l' : 'r'); lastTap = 0; return; }
+    lastTap = now; clearTimeout(tapT);
+    tapT = setTimeout(() => { if (vd.paused) toggle(); else if (box.classList.contains('ctl')) { box.classList.remove('ctl'); } else showCtl(); }, 260);
+  });
+  box.addEventListener('mousemove', showCtl);
+  box.querySelectorAll('[data-v]').forEach((b) => b.addEventListener('click', (e) => {
+    e.stopPropagation(); const a = b.dataset.v;
+    if (a === 'toggle') toggle(); else if (a === 'back') skip(-10, 'l'); else if (a === 'fwd') skip(10, 'r');
+    else if (a === 'prev' && prev) go('#/video/' + prev.id); else if (a === 'next' && next) go('#/video/' + next.id);
+    else if (a === 'speed') { VP.si = (VP.si + 1) % VP.speeds.length; vd.playbackRate = VP.speeds[VP.si]; b.textContent = VP.speeds[VP.si] + '×'; showCtl(); }
+    else if (a === 'full') { const el = box; if (document.fullscreenElement) document.exitFullscreen(); else if (el.requestFullscreen) el.requestFullscreen().catch(() => vd.webkitEnterFullscreen && vd.webkitEnterFullscreen()); else if (vd.webkitEnterFullscreen) vd.webkitEnterFullscreen(); }
+  }));
+  // geser di progress bar
+  const seekAt = (x) => { const r = bar.getBoundingClientRect(); const p = Math.max(0, Math.min(1, (x - r.left) / r.width)); vd.currentTime = p * (vd.duration || v.dur); upd(); };
+  let drag = false;
+  bar.addEventListener('pointerdown', (e) => { drag = true; bar.setPointerCapture(e.pointerId); box.classList.add('seeking'); seekAt(e.clientX); showCtl(); });
+  bar.addEventListener('pointermove', (e) => { if (drag) seekAt(e.clientX); });
+  bar.addEventListener('pointerup', () => { drag = false; box.classList.remove('seeking'); });
+  document.querySelectorAll('#vchap button').forEach((b) => b.addEventListener('click', () => { vd.currentTime = +b.dataset.t + 0.01; vd.play().catch(() => {}); box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }));
+  box.addEventListener('keydown', (e) => {
+    if (e.key === ' ' || e.key === 'k') { e.preventDefault(); toggle(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'j') { e.preventDefault(); skip(-10, 'l'); }
+    else if (e.key === 'ArrowRight' || e.key === 'l') { e.preventDefault(); skip(10, 'r'); }
+    else if (e.key === 'N' && next) go('#/video/' + next.id); else if (e.key === 'P' && prev) go('#/video/' + prev.id);
+    else if (e.key === 'f') box.querySelector('[data-v="full"]').click();
+  });
+  box.focus({ preventScroll: true }); box.classList.add('ctl'); upd(); setPP();
+  if (st.done || st.quiz != null) vqDraw(v, next, true);
+}
+window.addEventListener('hashchange', () => { if (VP && VP.vd) { try { VP.vd.pause(); } catch (e) {} saveVid(); VP = null; } });
+function vqDraw(v, next, collapsed) {
+  const el = $('#vquiz'); if (!el) return; const st = vidState[v.id] = vidState[v.id] || {};
+  if (collapsed) { el.innerHTML = `<div class="card vqmini">${icon('check')}<span>Kuis video ini: terbaik <b>${st.quiz != null ? st.quiz : 0}/3</b></span><button class="btn small" id="vqgo">Kerjakan lagi</button></div>`;
+    $('#vqgo').onclick = () => vqDraw(v, next); return; }
+  const Q = v.quiz.map((q) => ({ q: q.q, e: q.e, opts: hfShuffle(q.o.map((t, k) => ({ t, ok: k === 0 }))), pick: null }));
+  const draw = () => {
+    const answered = Q.filter((q) => q.pick != null).length, right = Q.filter((q) => q.pick != null && q.opts[q.pick].ok).length;
+    el.innerHTML = `<section class="card vq"><h3>${icon('target')} Kuis kecil · ${answered}/${Q.length}</h3>
+      ${Q.map((q, qi) => `<div class="vqq"><p><b>${qi + 1}.</b> ${esc(q.q)}</p><div class="vqo">${q.opts.map((o, oi) => {
+        const cls = q.pick == null ? '' : o.ok ? 'ok' : q.pick === oi ? 'bad' : 'dim';
+        return `<button class="${cls}" data-q="${qi}" data-o="${oi}" ${q.pick != null ? 'disabled' : ''}>${esc(o.t)}</button>`; }).join('')}</div>
+        ${q.pick != null ? `<p class="vqe ${q.opts[q.pick].ok ? 'ok' : 'bad'}">${q.opts[q.pick].ok ? 'Benar!' : 'Kurang tepat.'} ${esc(q.e)}</p>` : ''}</div>`).join('')}
+      ${answered === Q.length ? `<div class="vqres"><b>Skor ${right}/${Q.length}</b> ${right === Q.length ? '· Sempurna! 🎉' : '· Tonton lagi bagian yang salah, lalu ulangi.'}</div>
+        <div class="toolbar" style="justify-content:center"><button class="btn" id="vqagain">Ulangi kuis</button>${next ? `<a class="btn primary" href="#/video/${next.id}">Video berikutnya →</a>` : `<a class="btn primary" href="#/video">Semua video</a>`}</div>` : ''}
+    </section>`;
+    el.querySelectorAll('[data-q]').forEach((b) => b.onclick = () => { const q = Q[+b.dataset.q]; if (q.pick != null) return; q.pick = +b.dataset.o;
+      if (Q.every((x) => x.pick != null)) { const r = Q.filter((x) => x.opts[x.pick].ok).length; st.quiz = Math.max(st.quiz || 0, r); st.done = true; saveVid(); }
+      draw(); });
+    const ag = $('#vqagain'); if (ag) ag.onclick = () => vqDraw(v, next);
+  };
+  draw();
 }
 
 /* ================= Halaman: Cari ================= */
@@ -1293,6 +1461,8 @@ document.addEventListener('click', (e) => {
   switch (act) {
     case 'abbr': e.preventDefault(); e.stopPropagation(); if (t.classList.contains('on')) hideAbbr(); else showAbbr(t); break;
     case 'fx': case 'fxopen': e.preventDefault(); openFx(t.dataset.id); break;
+    case 'hf-phase': hfJump(t.dataset.ph); break;
+    case 'hf-known': hfMarkKnown(); break;
     case 'hf-startdrill': HS.phase = 'drill'; HS.queue = hfShuffle(HS.items); HS.right = 0; HS.pz = null; hfDraw(); window.scrollTo(0, 0); break;
     case 'hf-submit': hfSubmit(); break;
     case 'hf-giveup': if (HS && !HS.fb) { hfRecord(false, null); hfDraw(); } break;

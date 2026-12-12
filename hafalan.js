@@ -162,7 +162,7 @@ const HAFALAN = [
   { id: 'kia', title: 'KIA, KB & Imunisasi', tag: 'dr. Dani', color: '#1f5fae', units: [
     { id: 'kia1', t: 'ANC & 12T', items: [
       { id: 'kia1a', p: 'ANC minimal ___ kali selama kehamilan (standar terbaru).', a: ['6', 'enam'], num: 6 },
-      { id: 'kia1b', p: 'Pembagian ANC: trimester 1 = 2x, trimester 2 = 1x, trimester 3 = ___x.', a: ['3', 'tiga'], num: 3 },
+      { id: 'kia1b', p: 'Pembagian ANC: trimester 1 = 1x, trimester 2 = 2x, trimester 3 = ___x.', a: ['3', 'tiga'], num: 3 },
       { id: 'kia1c', p: 'Minimal ___ kali ANC diperiksa oleh dokter.', a: ['2', 'dua'], num: 2 },
       { id: 'kia1d', p: 'Ibu hamil KEK bila LILA < ___ cm.', a: ['23,5', '23.5'], num: 23.5, tol: 0.01 },
       { id: 'kia1e', p: 'Tablet tambah darah untuk ibu hamil minimal ___ tablet selama kehamilan.', a: ['90'], num: 90 },

@@ -71,7 +71,7 @@ const HF_SCENES = {
   ps3: { s: '🖐️ Lima momen cuci tangan = 2 SEBELUM (pasien, tindakan aseptik) + 3 SESUDAH. LASA = obat “kembar” rupa & suara. SBAR/TBaK: bicara → ulang baca → konfirmasi.' },
   ps4: { s: '📝 Jam pasir 2×24 jam untuk lapor. Lampu insiden: biru → hijau → kuning → merah. Kuning/merah/sentinel masuk ruang investigasi RCA 🔍 (≤ 45 hari). Ke keluarga: buka kartu (open disclosure).' },
   ps5: { s: '🩸 Darah tertukar & meninggal = sirene 🚨 SENTINEL. Jatuh memar = 🤕 KTD. Obat salah masuk tapi aman = 🙂 KTC. Ketahuan sebelum diberikan = 😮‍💨 KNC.' },
-  kia1: { s: '🤰 Enam kunjungan seperti jadwal 2-1-3 (TM1 dua, TM2 satu, TM3 tiga), dua di antaranya ke dokter 🩺. Lengan diukur 📏 < 23,5 = KEK. 90 butir 🩸 TTD. 12T (terbaru) = 10T lama + 📺 USG + 🧠 skrining jiwa.' },
+  kia1: { s: '🤰 Enam kunjungan seperti jadwal 1-2-3 (TM1 satu, TM2 dua, TM3 tiga: naik satu tiap trimester), dua di antaranya ke dokter 🩺. Lengan diukur 📏 < 23,5 = KEK. 90 butir 🩸 TTD. 12T (terbaru) = 10T lama + 📺 USG + 🧠 skrining jiwa.' },
   kia2: { s: '🚑 Tiga pembunuh ibu: 🩸 perdarahan, 🤯 hipertensi/eklampsia, 🦠 infeksi. 4 TERLALU (muda, tua, dekat, banyak) & 3 TERLAMBAT (memutuskan, sampai, ditolong).' },
   kia3: { s: '🛡️ KB jangka panjang = barang yang “dipasang/dioperasi”: IUD, implan, MOW ✂️, MOP ✂️. IUD tembaga = 🥉 Cu membunuh sperma. MAL = 🤱 ASI eksklusif + bayi < 6 bln + belum haid.' },
   kia4: { s: '💉 Kalender bayi: lahir (<24 jam) HB0 → 1 bln BCG → 2-3-4 bln DPT-HB-Hib → 9 bln MR. Desa “UCI” bila 80% bayi lengkap.', d: 'calendar' },

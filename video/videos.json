@@ -1,0 +1,963 @@
+[
+ {
+  "id": "t01-cara-ujian-tulis",
+  "group": "Ujian Tulis",
+  "title": "Cara mengerjakan ujian tulis: analisis profil puskesmas",
+  "who": "Senin 14 Des · 3 jam · open book",
+  "src": "video/t01-cara-ujian-tulis.mp4",
+  "poster": "video/t01-cara-ujian-tulis.jpg",
+  "vtt": "video/t01-cara-ujian-tulis.vtt",
+  "dur": 122.2,
+  "size": 3926408,
+  "chapters": [
+   {
+    "t": 0.0,
+    "title": "Ujian tulis IKM"
+   },
+   {
+    "t": 10.58,
+    "title": "Alur besar"
+   },
+   {
+    "t": 22.25,
+    "title": "A. Geografi: radius"
+   },
+   {
+    "t": 34.5,
+    "title": "Rasio yang dinilai"
+   },
+   {
+    "t": 48.17,
+    "title": "B. Demografi"
+   },
+   {
+    "t": 60.0,
+    "title": "E. Tabel cakupan"
+   },
+   {
+    "t": 75.38,
+    "title": "Jebakan!"
+   },
+   {
+    "t": 87.92,
+    "title": "Lanjut setelah tabel"
+   },
+   {
+    "t": 100.29,
+    "title": "Atur waktu 3 jam"
+   },
+   {
+    "t": 112.46,
+    "title": "Kunci nilai bagus"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Radius wilayah kerja 6 km berarti…",
+    "o": [
+     "Kurang efektif",
+     "Optimal",
+     "Efektif",
+     "Tidak perlu dinilai"
+    ],
+    "e": "< 3 km optimal, < 5 km efektif, ≥ 5 km kurang efektif. r = √(L/π)."
+   },
+   {
+    "q": "Kesenjangan dihitung dengan…",
+    "o": [
+     "Cakupan − target",
+     "Target − sasaran",
+     "Pencapaian ÷ target",
+     "Sasaran − cakupan"
+    ],
+    "e": "Negatif = masalah pelayanan kesehatan. Target tak tercantum → pakai 100%."
+   },
+   {
+    "q": "Data yang tidak ada di profil sebaiknya…",
+    "o": [
+     "Ditulis rumus + 'tidak tercantum dalam profil'",
+     "Dikosongkan saja",
+     "Dikarang mendekati ideal",
+     "Dilewati tanpa catatan"
+    ],
+    "e": "Masukkan juga ke poin 'data yang kurang'."
+   }
+  ]
+ },
+ {
+  "id": "v01-folio",
+  "group": "Ujian Lisan",
+  "title": "Pembuka folio: masalah kesehatan vs pelayanan",
+  "who": "Semua penguji (pembuka wajib)",
+  "src": "video/v01-folio.mp4",
+  "poster": "video/v01-folio.jpg",
+  "vtt": "video/v01-folio.vtt",
+  "dur": 82.0,
+  "size": 2591748,
+  "chapters": [
+   {
+    "t": 0.0,
+    "title": "Pertanyaan pembuka"
+   },
+   {
+    "t": 9.33,
+    "title": "Masalah pelayanan kesehatan"
+   },
+   {
+    "t": 19.21,
+    "title": "Cara menghitung cakupan"
+   },
+   {
+    "t": 29.62,
+    "title": "Contoh dari profil"
+   },
+   {
+    "t": 42.96,
+    "title": "Masalah kesehatan (definisi dosen)"
+   },
+   {
+    "t": 56.67,
+    "title": "Jebakan!"
+   },
+   {
+    "t": 70.12,
+    "title": "Alur analisis"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Masalah pelayanan kesehatan adalah…",
+    "o": [
+     "Kesenjangan antara cakupan dan target program",
+     "Sepuluh penyakit terbanyak di puskesmas",
+     "Penyakit kronis yang stabil",
+     "Angka kematian kasar"
+    ],
+    "e": "Cakupan (kenyataan) − target (harapan); negatif = masalah."
+   },
+   {
+    "q": "Menurut definisi dosen, mana yang termasuk masalah kesehatan?",
+    "o": [
+     "DBD yang kasusnya meningkat",
+     "TB paru yang stabil",
+     "Gastritis (10 besar penyakit)",
+     "Hipertensi"
+    ],
+    "e": "Akut, menular, meningkat, berpotensi KLB. TB kronis & stabil, tidak termasuk."
+   },
+   {
+    "q": "Urutan setelah menemukan masalah pelayanan:",
+    "o": [
+     "USG → Fishbone → POA",
+     "POA → USG → Fishbone",
+     "Fishbone → USG → POA",
+     "PAHO → POA → USG"
+    ],
+    "e": "Prioritas (USG), akar masalah (fishbone), rencana (POA)."
+   }
+  ]
+ },
+ {
+  "id": "v02-pencegahan",
+  "group": "Ujian Lisan",
+  "title": "5 level pencegahan + aplikasinya",
+  "who": "dr. July Ivone ★, dr. Cindra",
+  "src": "video/v02-pencegahan.mp4",
+  "poster": "video/v02-pencegahan.jpg",
+  "vtt": "video/v02-pencegahan.vtt",
+  "dur": 70.7,
+  "size": 2333764,
+  "chapters": [
+   {
+    "t": 0.0,
+    "title": "Five level of prevention"
+   },
+   {
+    "t": 9.38,
+    "title": "Pencegahan PRIMER"
+   },
+   {
+    "t": 19.33,
+    "title": "Contoh primer"
+   },
+   {
+    "t": 29.83,
+    "title": "Pencegahan SEKUNDER"
+   },
+   {
+    "t": 42.62,
+    "title": "Pencegahan TERSIER"
+   },
+   {
+    "t": 52.83,
+    "title": "Contoh tersier"
+   },
+   {
+    "t": 62.17,
+    "title": "Rumus menjawab"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Proteksi spesifik (mis. imunisasi) termasuk pencegahan…",
+    "o": [
+     "Primer",
+     "Sekunder",
+     "Tersier",
+     "Rehabilitasi"
+    ],
+    "e": "Level 1–2 (promosi & proteksi spesifik) = primer."
+   },
+   {
+    "q": "Skrining tekanan darah di Posbindu termasuk pencegahan…",
+    "o": [
+     "Sekunder",
+     "Primer",
+     "Tersier",
+     "Promosi kesehatan"
+    ],
+    "e": "Diagnosis dini & pengobatan segera = level 3 = sekunder."
+   },
+   {
+    "q": "Prolanis untuk penderita DM terdiagnosis termasuk pencegahan…",
+    "o": [
+     "Tersier",
+     "Primer",
+     "Promosi kesehatan",
+     "Proteksi spesifik"
+    ],
+    "e": "Untuk penyandang penyakit kronis: membatasi komplikasi = tersier."
+   }
+  ]
+ },
+ {
+  "id": "v03-posyandu",
+  "group": "Ujian Lisan",
+  "title": "Posyandu: syarat, 5 meja, strata, bidan",
+  "who": "dr. Dani ★, dr. Cindra ★",
+  "src": "video/v03-posyandu.mp4",
+  "poster": "video/v03-posyandu.jpg",
+  "vtt": "video/v03-posyandu.vtt",
+  "dur": 66.5,
+  "size": 2181325,
+  "chapters": [
+   {
+    "t": 0.0,
+    "title": "Posyandu"
+   },
+   {
+    "t": 7.92,
+    "title": "Posyandu = UKBM"
+   },
+   {
+    "t": 18.71,
+    "title": "Syarat 1 posyandu"
+   },
+   {
+    "t": 27.17,
+    "title": "5 meja posyandu"
+   },
+   {
+    "t": 37.75,
+    "title": "Siapa di meja berapa?"
+   },
+   {
+    "t": 47.25,
+    "title": "Strata posyandu"
+   },
+   {
+    "t": 56.96,
+    "title": "Soal hitungan bidan"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Meja 3 posyandu adalah…",
+    "o": [
+     "Pencatatan di KMS",
+     "Penimbangan",
+     "Penyuluhan",
+     "Pelayanan oleh nakes"
+    ],
+    "e": "1 daftar, 2 timbang, 3 catat KMS, 4 penyuluhan, 5 nakes."
+   },
+   {
+    "q": "Meja yang dijalankan tenaga kesehatan:",
+    "o": [
+     "Meja 5",
+     "Meja 1",
+     "Meja 2",
+     "Meja 4"
+    ],
+    "e": "Meja 1–4 kader; meja 5 nakes (imunisasi, KB, ANC)."
+   },
+   {
+    "q": "Strata posyandu tertinggi:",
+    "o": [
+     "Mandiri",
+     "Purnama",
+     "Madya",
+     "Pratama"
+    ],
+    "e": "Pratama → madya → purnama → mandiri."
+   }
+  ]
+ },
+ {
+  "id": "v04-kms-stunting",
+  "group": "Ujian Lisan",
+  "title": "KMS, stunting & 1000 HPK",
+  "who": "dr. July Ivone ★, dr. Cindra ★",
+  "src": "video/v04-kms-stunting.mp4",
+  "poster": "video/v04-kms-stunting.jpg",
+  "vtt": "video/v04-kms-stunting.vtt",
+  "dur": 71.5,
+  "size": 2305011,
+  "chapters": [
+   {
+    "t": 0.0,
+    "title": "KMS & stunting"
+   },
+   {
+    "t": 7.5,
+    "title": "KMS = Kartu Menuju Sehat"
+   },
+   {
+    "t": 16.92,
+    "title": "Membaca KMS"
+   },
+   {
+    "t": 28.67,
+    "title": "Jebakan!"
+   },
+   {
+    "t": 38.38,
+    "title": "1000 hari pertama kehidupan"
+   },
+   {
+    "t": 45.08,
+    "title": "Spesifik vs sensitif"
+   },
+   {
+    "t": 63.42,
+    "title": "Mana yang lebih berpengaruh?"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Sumbu Y pada grafik KMS adalah…",
+    "o": [
+     "Berat badan",
+     "Tinggi badan",
+     "Umur",
+     "Lingkar kepala"
+    ],
+    "e": "KMS = BB/U: X umur (bulan), Y berat badan."
+   },
+   {
+    "q": "Stunting bila panjang/tinggi badan menurut umur…",
+    "o": [
+     "< −2 SD",
+     "< −1 SD",
+     "Di bawah garis merah KMS",
+     "> +2 SD"
+    ],
+    "e": "< −2 SD pendek, < −3 SD sangat pendek (bukan dari KMS)."
+   },
+   {
+    "q": "Intervensi stunting yang lebih berpengaruh:",
+    "o": [
+     "Sensitif (±70%)",
+     "Spesifik (±30%)",
+     "Sama besar",
+     "Tidak ada bedanya"
+    ],
+    "e": "Sensitif: air bersih, sanitasi, pangan, dll."
+   }
+  ]
+ },
+ {
+  "id": "v05-mikronutrien",
+  "group": "Ujian Lisan",
+  "title": "Defisiensi zat besi, vitamin A & yodium",
+  "who": "dr. Cindra ★, dr. July",
+  "src": "video/v05-mikronutrien.mp4",
+  "poster": "video/v05-mikronutrien.jpg",
+  "vtt": "video/v05-mikronutrien.vtt",
+  "dur": 62.6,
+  "size": 1864500,
+  "chapters": [
+   {
+    "t": 0.0,
+    "title": "Tiga musuh kecil"
+   },
+   {
+    "t": 8.46,
+    "title": "Kurang zat besi"
+   },
+   {
+    "t": 16.62,
+    "title": "Tablet tambah darah"
+   },
+   {
+    "t": 27.04,
+    "title": "Kurang vitamin A"
+   },
+   {
+    "t": 35.17,
+    "title": "Kapsul vitamin A"
+   },
+   {
+    "t": 46.79,
+    "title": "Kurang yodium"
+   },
+   {
+    "t": 53.92,
+    "title": "Ringkasan 3 detik"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Kapsul vitamin A biru (100.000 IU) untuk…",
+    "o": [
+     "Bayi 6–11 bulan",
+     "Balita 12–59 bulan",
+     "Ibu nifas",
+     "Remaja putri"
+    ],
+    "e": "Merah 200.000 IU untuk balita & ibu nifas."
+   },
+   {
+    "q": "Tablet tambah darah untuk ibu hamil minimal…",
+    "o": [
+     "90 tablet",
+     "30 tablet",
+     "60 tablet",
+     "52 tablet"
+    ],
+    "e": "1 tablet/hari minimal 90 tablet selama kehamilan."
+   },
+   {
+    "q": "Kretinisme disebabkan kekurangan…",
+    "o": [
+     "Yodium",
+     "Zat besi",
+     "Vitamin A",
+     "Zinc"
+    ],
+    "e": "GAKY: gondok, IQ turun, kretinisme → garam beryodium."
+   }
+  ]
+ },
+ {
+  "id": "v06-bpjs",
+  "group": "Ujian Lisan",
+  "title": "BPJS: asas, prinsip, kelas, kapitasi",
+  "who": "dr. Dani ★, dr. July ★",
+  "src": "video/v06-bpjs.mp4",
+  "poster": "video/v06-bpjs.jpg",
+  "vtt": "video/v06-bpjs.vtt",
+  "dur": 74.1,
+  "size": 2474578,
+  "chapters": [
+   {
+    "t": 0.0,
+    "title": "BPJS Kesehatan"
+   },
+   {
+    "t": 8.88,
+    "title": "3 asas BPJS"
+   },
+   {
+    "t": 15.38,
+    "title": "9 prinsip (yang sering ditanya)"
+   },
+   {
+    "t": 27.58,
+    "title": "Kelas & iuran"
+   },
+   {
+    "t": 40.04,
+    "title": "Peserta mandiri"
+   },
+   {
+    "t": 52.46,
+    "title": "Cara faskes dibayar"
+   },
+   {
+    "t": 63.96,
+    "title": "BPJS Ketenagakerjaan"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Puskesmas (FKTP) dibayar BPJS dengan sistem…",
+    "o": [
+     "Kapitasi",
+     "INA-CBGs",
+     "Per kunjungan",
+     "Per tindakan"
+    ],
+    "e": "FKTP kapitasi; rumah sakit INA-CBGs."
+   },
+   {
+    "q": "Prinsip portabilitas berarti…",
+    "o": [
+     "Jaminan tetap berlaku walau peserta pindah",
+     "Tidak mencari keuntungan",
+     "Peserta wajib ikut",
+     "Iuran saling membantu"
+    ],
+    "e": "Nirlaba = tidak cari untung; gotong royong = saling bantu."
+   },
+   {
+    "q": "Penyakit akibat kerja ditanggung program BPJS TK…",
+    "o": [
+     "JKK",
+     "JHT",
+     "JP",
+     "JKM"
+    ],
+    "e": "JKK = Jaminan Kecelakaan Kerja, termasuk PAK."
+   }
+  ]
+ },
+ {
+  "id": "v07-kia",
+  "group": "Ujian Lisan",
+  "title": "AKI, Safe Motherhood & ANC 12T",
+  "who": "dr. Dani ★, dr. Cindra ★",
+  "src": "video/v07-kia.mp4",
+  "poster": "video/v07-kia.jpg",
+  "vtt": "video/v07-kia.vtt",
+  "dur": 72.9,
+  "size": 2271031,
+  "chapters": [
+   {
+    "t": 0.0,
+    "title": "Kematian ibu"
+   },
+   {
+    "t": 7.88,
+    "title": "Rumus AKI"
+   },
+   {
+    "t": 16.58,
+    "title": "3 penyebab langsung"
+   },
+   {
+    "t": 26.96,
+    "title": "4 pilar Safe Motherhood"
+   },
+   {
+    "t": 36.25,
+    "title": "ANC minimal 6 kali"
+   },
+   {
+    "t": 52.88,
+    "title": "Standar terbaru: 12T"
+   },
+   {
+    "t": 65.88,
+    "title": "PONED vs PONEK"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Konstanta pada rumus AKI adalah…",
+    "o": [
+     "100.000",
+     "1.000",
+     "100",
+     "10.000"
+    ],
+    "e": "AKI per 100.000 kelahiran hidup."
+   },
+   {
+    "q": "ANC standar terbaru minimal…",
+    "o": [
+     "6 kali",
+     "4 kali",
+     "8 kali",
+     "10 kali"
+    ],
+    "e": "TM1 1×, TM2 2×, TM3 3× (naik 1-2-3); 2× oleh dokter."
+   },
+   {
+    "q": "Dua tambahan 12T dibanding 10T lama:",
+    "o": [
+     "USG & skrining kesehatan jiwa",
+     "Timbang & tekanan darah",
+     "LILA & TFU",
+     "Lab & temu wicara"
+    ],
+    "e": "12T = 10T + USG oleh dokter + skrining jiwa."
+   }
+  ]
+ },
+ {
+  "id": "v08-kb",
+  "group": "Ujian Lisan",
+  "title": "KB: MKJP & IUD medicated vs non-medicated",
+  "who": "dr. Dani ★",
+  "src": "video/v08-kb.mp4",
+  "poster": "video/v08-kb.jpg",
+  "vtt": "video/v08-kb.vtt",
+  "dur": 53.8,
+  "size": 1805258,
+  "chapters": [
+   {
+    "t": 0.0,
+    "title": "Keluarga Berencana"
+   },
+   {
+    "t": 7.38,
+    "title": "MKJP"
+   },
+   {
+    "t": 15.29,
+    "title": "Non-MKJP"
+   },
+   {
+    "t": 22.38,
+    "title": "IUD non-medicated (inert)"
+   },
+   {
+    "t": 28.58,
+    "title": "IUD medicated"
+   },
+   {
+    "t": 36.62,
+    "title": "Metode Amenore Laktasi"
+   },
+   {
+    "t": 45.04,
+    "title": "Kunci mengingat"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Yang termasuk MKJP:",
+    "o": [
+     "Implan",
+     "Pil",
+     "Suntik",
+     "Kondom"
+    ],
+    "e": "MKJP: IUD, implan, MOW, MOP."
+   },
+   {
+    "q": "IUD tembaga bekerja terutama sebagai…",
+    "o": [
+     "Spermisida",
+     "Penghambat ovulasi saja",
+     "Benda asing tanpa zat aktif",
+     "Penghasil estrogen"
+    ],
+    "e": "Medicated: Cu (spermisida) atau hormon LNG."
+   },
+   {
+    "q": "Syarat Metode Amenore Laktasi (MAL):",
+    "o": [
+     "ASI eksklusif, bayi < 6 bulan, belum haid",
+     "Bayi < 1 tahun saja",
+     "ASI campur susu formula",
+     "Ibu sudah haid"
+    ],
+    "e": "Ketiganya harus terpenuhi."
+   }
+  ]
+ },
+ {
+  "id": "v09-klb-dbd",
+  "group": "Ujian Lisan",
+  "title": "KLB vs wabah, 7 kriteria & 3M Plus",
+  "who": "dr. Dani ★, dr. Cindra",
+  "src": "video/v09-klb-dbd.mp4",
+  "poster": "video/v09-klb-dbd.jpg",
+  "vtt": "video/v09-klb-dbd.vtt",
+  "dur": 62.4,
+  "size": 2056483,
+  "chapters": [
+   {
+    "t": 0.0,
+    "title": "KLB vs wabah"
+   },
+   {
+    "t": 7.75,
+    "title": "KLB"
+   },
+   {
+    "t": 18.75,
+    "title": "Wabah"
+   },
+   {
+    "t": 25.38,
+    "title": "7 kriteria KLB"
+   },
+   {
+    "t": 38.96,
+    "title": "Kapan KLB selesai?"
+   },
+   {
+    "t": 45.88,
+    "title": "Pencegahan DBD: 3M Plus"
+   },
+   {
+    "t": 54.88,
+    "title": "Target bebas jentik"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Wabah ditetapkan oleh…",
+    "o": [
+     "Menteri Kesehatan",
+     "Kepala daerah",
+     "Camat",
+     "Kepala puskesmas"
+    ],
+    "e": "KLB: kepala daerah; wabah: Menkes."
+   },
+   {
+    "q": "KLB dinyatakan selesai bila tidak ada kasus baru selama…",
+    "o": [
+     "2 × masa inkubasi terpanjang",
+     "1 minggu",
+     "1 × masa inkubasi terpendek",
+     "3 bulan"
+    ],
+    "e": "2 kali masa inkubasi terpanjang."
+   },
+   {
+    "q": "3M pada PSN DBD adalah…",
+    "o": [
+     "Menguras, menutup, mendaur ulang",
+     "Mencuci, memasak, membuang",
+     "Menyemprot, menutup, membakar",
+     "Memeriksa, mengobati, melapor"
+    ],
+    "e": "Plus: ikan pemakan jentik, larvasida, kelambu, repelen."
+   }
+  ]
+ },
+ {
+  "id": "v10-ps-pak",
+  "group": "Ujian Lisan",
+  "title": "Patient safety & diagnosis PAK 7 langkah",
+  "who": "dr. July Ivone ★",
+  "src": "video/v10-ps-pak.mp4",
+  "poster": "video/v10-ps-pak.jpg",
+  "vtt": "video/v10-ps-pak.vtt",
+  "dur": 81.3,
+  "size": 2486114,
+  "chapters": [
+   {
+    "t": 0.0,
+    "title": "K3 & patient safety"
+   },
+   {
+    "t": 9.62,
+    "title": "Jenis insiden"
+   },
+   {
+    "t": 28.25,
+    "title": "6 sasaran keselamatan pasien"
+   },
+   {
+    "t": 42.21,
+    "title": "Diagnosis PAK: 7 langkah"
+   },
+   {
+    "t": 52.08,
+    "title": "Uraian 7 langkah"
+   },
+   {
+    "t": 62.92,
+    "title": "Kenapa tanya faktor individu?"
+   },
+   {
+    "t": 72.25,
+    "title": "Hierarki pengendalian"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Insiden yang menyebabkan kematian atau cedera permanen:",
+    "o": [
+     "Sentinel",
+     "KNC",
+     "KPC",
+     "KTC"
+    ],
+    "e": "Urutan: KPC → KNC → KTC → KTD → sentinel."
+   },
+   {
+    "q": "Langkah pertama diagnosis PAK:",
+    "o": [
+     "Diagnosis klinis",
+     "Menentukan pajanan",
+     "Faktor individu",
+     "Besar pajanan"
+    ],
+    "e": "DiPaHub-BF-PaDi-Di dimulai dari diagnosis klinis."
+   },
+   {
+    "q": "Pengendalian bahaya kerja yang paling efektif:",
+    "o": [
+     "Eliminasi",
+     "APD",
+     "Administratif",
+     "Rekayasa teknik"
+    ],
+    "e": "APD adalah pilihan terakhir."
+   }
+  ]
+ },
+ {
+  "id": "v11-statistik",
+  "group": "Ujian Lisan",
+  "title": "Statistik vital: ASFR, AKB, insidensi, piramida",
+  "who": "dr. July Ivone ★, dr. Cindra ★",
+  "src": "video/v11-statistik.mp4",
+  "poster": "video/v11-statistik.jpg",
+  "vtt": "video/v11-statistik.vtt",
+  "dur": 68.3,
+  "size": 2200621,
+  "chapters": [
+   {
+    "t": 0.0,
+    "title": "Rumus statistik vital"
+   },
+   {
+    "t": 11.08,
+    "title": "ASFR"
+   },
+   {
+    "t": 24.46,
+    "title": "AKB (IMR)"
+   },
+   {
+    "t": 30.25,
+    "title": "Lahir hidup"
+   },
+   {
+    "t": 39.54,
+    "title": "Insidensi vs prevalensi"
+   },
+   {
+    "t": 52.21,
+    "title": "Piramida penduduk"
+   },
+   {
+    "t": 60.63,
+    "title": "Jangan lupa interpretasi"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Konstanta pada rumus AKB (IMR):",
+    "o": [
+     "1.000",
+     "100.000",
+     "100",
+     "10.000"
+    ],
+    "e": "AKB per 1.000 kelahiran hidup; AKI per 100.000."
+   },
+   {
+    "q": "Prevalensi menghitung kasus…",
+    "o": [
+     "Lama + baru",
+     "Baru saja",
+     "Yang meninggal",
+     "Yang sembuh"
+    ],
+    "e": "Insidensi = kasus baru saja."
+   },
+   {
+    "q": "Piramida dengan kelahiran tinggi (lebar di bawah):",
+    "o": [
+     "Ekspansif",
+     "Konstriktif",
+     "Stasioner",
+     "Terbalik"
+    ],
+    "e": "Konstriktif mengecil di bawah, stasioner hampir lurus."
+   }
+  ]
+ },
+ {
+  "id": "v12-fivestar-ilp",
+  "group": "Ujian Lisan",
+  "title": "Five Star Doctor & 5 klaster puskesmas",
+  "who": "dr. Dani ★, dr. Cindra ★",
+  "src": "video/v12-fivestar-ilp.mp4",
+  "poster": "video/v12-fivestar-ilp.jpg",
+  "vtt": "video/v12-fivestar-ilp.vtt",
+  "dur": 53.5,
+  "size": 1832455,
+  "chapters": [
+   {
+    "t": 0.0,
+    "title": "Five Star Doctor"
+   },
+   {
+    "t": 7.5,
+    "title": "5 bintang dari WHO"
+   },
+   {
+    "t": 14.54,
+    "title": "+2 di Indonesia"
+   },
+   {
+    "t": 21.62,
+    "title": "Transformasi layanan primer"
+   },
+   {
+    "t": 28.62,
+    "title": "Klaster 1–3"
+   },
+   {
+    "t": 36.5,
+    "title": "Klaster 4–5"
+   },
+   {
+    "t": 45.21,
+    "title": "Jejaring puskesmas"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Dua tambahan Five Star Doctor di Indonesia:",
+    "o": [
+     "Researcher & iman-takwa",
+     "Manager & leader",
+     "Teacher & nurse",
+     "Surgeon & pharmacist"
+    ],
+    "e": "5 WHO: care provider, decision maker, communicator, community leader, manager."
+   },
+   {
+    "q": "Klaster 4 puskesmas (ILP) adalah…",
+    "o": [
+     "Penanggulangan penyakit menular",
+     "Ibu & anak",
+     "Manajemen",
+     "Lintas klaster"
+    ],
+    "e": "1 manajemen, 2 ibu-anak, 3 dewasa-lansia, 4 menular, 5 lintas klaster."
+   },
+   {
+    "q": "Klaster 2 puskesmas melayani…",
+    "o": [
+     "Ibu & anak",
+     "Dewasa & lansia",
+     "UGD & farmasi",
+     "Manajemen"
+    ],
+    "e": "Klaster berdasarkan siklus hidup."
+   }
+  ]
+ }
+]

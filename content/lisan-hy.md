@@ -99,7 +99,7 @@ Faktor individu ditanya karena dapat **memperberat atau menjadi penyebab alterna
 ## ⭐ TOP 9 — AKI & KIA
 - **AKI** = kematian ibu selama hamil, bersalin, **nifas 42 hari**, sebab terkait kehamilan (bukan kecelakaan/insidental) ÷ KH × 100.000. AKI Indonesia **189/100.000 KH (SP2020)**; target SDGs **< 70**.
 - **Penyebab langsung:** **perdarahan**, **hipertensi dalam kehamilan/eklampsia**, **infeksi**, (abortus, partus lama). Tidak langsung: **4 Terlalu, 3 Terlambat**, anemia, KEK, penyakit penyerta.
-- **Program menurunkan AKI:** ANC terpadu **6x (2x dokter), 12T**, persalinan di fasyankes (Linakes), PONED/PONEK + rujukan, KB pascasalin, P4K, kelas ibu hamil, rumah tunggu, Desa Siaga, TTD, PMT bumil KEK, **Safe Motherhood**.
+- **Program menurunkan AKI:** ANC terpadu **6x (TM1 1x, TM2 2x, TM3 3x; 2x dokter), 12T**, persalinan di fasyankes (Linakes), PONED/PONEK + rujukan, KB pascasalin, P4K, kelas ibu hamil, rumah tunggu, Desa Siaga, TTD, PMT bumil KEK, **Safe Motherhood**.
 - **12T (standar terbaru):** Timbang BB-ukur TB, Tekanan darah, LILA (KEK < 23,5 cm), TFU, presentasi & DJJ, skrining/imunisasi Td, TTD ≥ 90 tablet, Tes lab (Hb, golda, triple eliminasi), Tatalaksana, Temu wicara, **USG** oleh dokter, **skrining kesehatan jiwa**. *(10T = versi lama, tanpa USG & skrining jiwa.)*
 
 ## ⭐ TOP 10 — Diare (dr. July Ivone favorit)

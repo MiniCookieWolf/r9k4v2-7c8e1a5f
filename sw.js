@@ -1,8 +1,8 @@
 /* Service worker Belajar IKM — offline + pembaruan. Naikkan VERSION setiap rilis. */
-const VERSION = '1.8.0';
+const VERSION = '1.9.0';
 const CACHE = 'belajar-ikm-' + VERSION;
 const CORE = [
-  './', 'index.html', 'app.css?v=1.8.0', 'glossary.js?v=1.8.0', 'formulas.js?v=1.8.0', 'tts.js?v=1.8.0', 'hafalan.js?v=1.8.0', 'visual.js?v=1.8.0', 'app.js?v=1.8.0', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png',
+  './', 'index.html', 'app.css?v=1.9.0', 'glossary.js?v=1.9.0', 'formulas.js?v=1.9.0', 'tts.js?v=1.9.0', 'hafalan.js?v=1.9.0', 'visual.js?v=1.9.0', 'app.js?v=1.9.0', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png',
   'content/panduan.md', 'content/posttest-hy.md', 'content/posttest-lengkap.md', 'content/tulis-hy.md', 'content/tulis-lengkap.md',
   'content/tulis-template.md', 'content/lisan-hy.md', 'content/lisan-lengkap.md', 'content/lisan-banksoal.md',
   'https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js'
@@ -17,6 +17,8 @@ self.addEventListener('message', (e) => { if (e.data === 'skip') self.skipWaitin
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
+  // video: langsung dari jaringan (range request untuk seek; tidak disimpan offline agar cache kecil)
+  if (/\.(mp4|vtt)(\?|$)/.test(req.url)) return;
   // cache-first, lalu simpan respons baru (gambar template ikut tersimpan saat dibuka)
   e.respondWith(caches.match(req, { ignoreSearch: true }).then((hit) => hit || fetch(req).then((res) => {
     if (res.ok && (new URL(req.url).origin === location.origin || req.url.includes('cdn.jsdelivr.net'))) {

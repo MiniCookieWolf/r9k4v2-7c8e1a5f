@@ -224,7 +224,7 @@ Penduduk 120.000; estimasi insidens 382/100.000 → estimasi kasus = 382/100.000
 10. CFR = 4/200 × 100% = **2%**.
 11. Ada cedera (tidak fatal/permanen) → **KTD**, bukan sentinel. **SKP 6 (pengurangan risiko jatuh)**: skrining risiko jatuh, pagar terpasang, gelang kuning, edukasi keluarga; lapor ≤ 2×24 jam.
 12. Belum terpapar ke pasien → **KNC (kejadian nyaris cedera)**; tetap dilaporkan.
-13. **K1 akses** (K1 murni = kontak pertama di trimester 1). ANC minimal **6 kali** (TM1 2x, TM2 1x, TM3 3x), **minimal 2x oleh dokter**.
+13. **K1 akses** (K1 murni = kontak pertama di trimester 1). ANC minimal **6 kali** (TM1 1x, TM2 2x, TM3 3x), **minimal 2x oleh dokter**.
 14. **MAL** efektif bila: ASI eksklusif & sering, bayi < 6 bulan, belum haid. Sebelum syarat gugur (bayi 6 bulan/haid kembali/ASI tidak eksklusif) mulai KB lain yang aman untuk menyusui: **implan, suntik progestin 3 bulan, minipil, IUD**.
 15. **Putus berobat (*loss to follow-up*)**. Lacak pasien (PMO/kader/kunjungan rumah), cari penyebab, periksa **TCM/uji kepekaan**, mulai ulang paduan sesuai hasil, perkuat PMO & edukasi.
 16. **Bisinosis** (*Monday chest tightness*), bahaya **kimia/debu organik (kapas)** → **PAK**. Pencegahan: ventilasi/LEV & pengendalian debu, masker respirator, rotasi, spirometri berkala, berhenti merokok.
