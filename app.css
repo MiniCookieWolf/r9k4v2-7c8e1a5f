@@ -668,3 +668,71 @@ body.has-tts .toast { bottom: calc(var(--nav-h) + var(--safe-b) + 114px); }
 .hfskip button { border: 1px dashed var(--line); background: transparent; color: var(--ink-2); border-radius: 99px; padding: 6px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
 .hfskip button.known { border-style: solid; border-color: var(--ok); color: var(--ok); }
 .hfskip button:active { background: var(--surface-2); }
+
+/* ===== Video Kuliah Animasi HD 16:9 & Quiz Interaktif (v1.10) ===== */
+.vmode-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 4px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); margin-bottom: 14px; }
+.vmode-btn { min-block-size: 40px; padding: 8px 10px; border: 0; border-radius: 10px; background: transparent; color: var(--ink-2); font-size: 13.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.vmode-btn[aria-pressed="true"] { background: var(--surface); color: var(--accent); box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+
+.vstats { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); margin-bottom: 14px; }
+.vstats .vs-main { display: flex; flex-direction: column; gap: 2px; }
+.vstats .vs-main b { font-size: 15px; }
+.vstats .vs-main small { font-size: 13px; color: var(--ink-2); }
+.vstats .vs-bar { width: 160px; max-width: 100%; }
+.vfilters { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+.vchipbtn { min-block-size: 38px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font-size: 13px; font-weight: 600; cursor: pointer; }
+.vchipbtn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.vgrid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 580px) { .vgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.vcard { display: flex; flex-direction: column; text-decoration: none; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-sm, 0 2px 8px rgba(0,0,0,.04)); transition: transform .16s ease, border-color .16s ease; }
+@media (hover: hover) { .vcard:hover { transform: translateY(-2px); border-color: var(--accent); } }
+.vlthumb { position: relative; aspect-ratio: 16 / 9; background: #0f2238; overflow: hidden; }
+.vlthumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vbadge { position: absolute; right: 8px; bottom: 8px; padding: 3px 8px; border-radius: 7px; background: rgba(10, 20, 35, .86); color: #fff; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.vdone { position: absolute; left: 8px; top: 8px; padding: 3px 9px; border-radius: 999px; background: var(--ok, #059669); color: #fff; font-size: 11.5px; font-weight: 700; }
+.vcard-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.vcard-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; color: var(--ink-3); font-weight: 700; }
+.vcard-title { font-size: 15.5px; line-height: 1.3; font-weight: 700; color: var(--ink); margin: 0; }
+.vcard-sub { font-size: 13px; line-height: 1.4; color: var(--ink-2); margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.vcard-meta { margin-top: auto; padding-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+.vplayer-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #0b1626; border: 1px solid var(--line); box-shadow: var(--shadow); }
+.vplayer-wrap video { width: 100%; height: 100%; display: block; object-fit: contain; background: #0b1626; }
+.vcontrols { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 12px 0 14px; padding: 10px 12px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
+.vcontrols .vc-grp { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.vcontrols .btn.small { min-block-size: 38px; padding: 6px 11px; font-size: 13px; }
+.vcontrols .vspd[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+.vtabs { display: flex; gap: 4px; border-bottom: 1.5px solid var(--line); margin-bottom: 14px; overflow-x: auto; scrollbar-width: none; }
+.vtabs [role="tab"] { position: relative; flex: none; min-block-size: 44px; padding: 10px 14px; border: 0; background: transparent; color: var(--ink-2); font-weight: 700; font-size: 14px; cursor: pointer; white-space: nowrap; }
+.vtabs [role="tab"][aria-selected="true"] { color: var(--accent); }
+.vtabs [role="tab"][aria-selected="true"]::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 0; border-block-end: 3px solid var(--accent); border-radius: 3px; }
+.vpanel { outline: none; }
+
+.vseg-list { display: flex; flex-direction: column; gap: 8px; }
+.vseg { width: 100%; text-align: left; display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--surface); border: 1.5px solid var(--line); color: var(--ink); cursor: pointer; }
+.vseg.active { border-color: var(--accent); background: var(--accent-soft); }
+.vseg-tc { flex: none; font-family: var(--mono); font-size: 12.5px; font-weight: 700; padding: 4px 8px; border-radius: 8px; background: var(--surface-2); color: var(--accent); margin-top: 1px; }
+.vseg.active .vseg-tc { background: var(--accent); color: var(--accent-ink); }
+.vseg-body b { display: block; font-size: 14.5px; margin-bottom: 4px; }
+.vseg-pts { margin: 0; padding-left: 16px; font-size: 13px; line-height: 1.42; color: var(--ink-2); }
+
+.vquiz-wrap { display: flex; flex-direction: column; gap: 14px; }
+.vquiz-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px; border-radius: 14px; background: var(--surface-2); }
+.vq-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 15px; display: flex; flex-direction: column; gap: 10px; }
+.vq-q { font-size: 15px; font-weight: 650; line-height: 1.42; margin: 0; }
+.vq-opts { display: flex; flex-direction: column; gap: 8px; }
+.vq-opt { width: 100%; text-align: left; min-block-size: 44px; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font-size: 14px; line-height: 1.38; display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
+.vq-opt:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+.vq-opt.ok { border-color: #059669; background: color-mix(in srgb, #059669 12%, var(--surface)); font-weight: 650; }
+.vq-opt.bad { border-color: #dc2626; background: color-mix(in srgb, #dc2626 12%, var(--surface)); }
+.vq-let { flex: none; width: 24px; height: 24px; border-radius: 7px; background: var(--surface-2); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12.5px; }
+.vq-exp { padding: 10px 12px; border-radius: 10px; background: var(--accent-soft); font-size: 13.5px; line-height: 1.45; color: var(--ink); }
+
+.vtrans-row { width: 100%; text-align: left; display: flex; align-items: flex-start; gap: 10px; padding: 9px 10px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); font-size: 14px; line-height: 1.45; cursor: pointer; }
+.vtrans-row:hover { background: var(--surface-2); }
+.vtrans-row span:first-child { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--accent); flex: none; margin-top: 2px; }
+@media (forced-colors: active) {
+  .vtabs [role="tab"][aria-selected="true"] { outline: 2px solid Highlight; }
+  .vseg.active, .vq-opt.ok, .vq-opt.bad { outline: 2px solid Highlight; }
+}

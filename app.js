@@ -2,8 +2,17 @@
 'use strict';
 
 /* ================= Versi & changelog ================= */
-const APP_VERSION = '1.9.0';
+const APP_VERSION = '1.10.0';
 const CHANGELOG = [
+  {
+    version: '1.10.0', date: '2026-12-15', title: '12 Video Kuliah Animasi HD Ujian Lisan + Quiz Interaktif',
+    items: [
+      '12 video kuliah animasi HD 16:9 (1280×720) untuk semua topik Ujian Lisan IKM (termasuk Penelitian & KTI, TB CDR/CNR/TSR, Diare/Kesling, dan Imunisasi/Catch-Up) dengan diagram medis animasi, narasi ekspresif Chatterbox-TTS-Indonesian, dan subtitle Indonesia.',
+      'Pembahasan per segmen/soal (ketuk segmen untuk langsung melompat), quiz interaktif 3–4 soal per modul dengan pembahasan & penyimpanan skor, serta ringkasan hafalan + transkrip lengkap.',
+      'Filter berdasarkan penguji (dr. Ivone, dr. Cindra, dr. Dani), High Yield, dan status ditonton; koleksi 13 video Shorts Ringkas (termasuk panduan Ujian Tulis) tetap tersedia melalui sakelar mode di tab Video.',
+      'Progres video kuliah & quiz ikut tersimpan di cadangan ekspor/impor progres.'
+    ]
+  },
   {
     version: '1.9.0', date: '2026-12-12', title: 'Video Tutorial Animasi, lewati tahap Hafalan, ANC 1-2-3',
     items: [
@@ -183,6 +192,7 @@ const EXAMS = {
       { doc: 'lisan-hy', label: 'Baca High Yield', hint: 'Alur folio + 16 topik paling sering ditanya' },
       { hafal: 'lisan', label: 'Hafalan bertahap: topik lisan', hint: 'Pembuka folio, klaster, posyandu, gizi, BPJS, KB, KLB, PHBS, five star' },
       { deck: 'lisan', label: 'Latihan Flashcard Bank Soal', hint: 'Jawab lisan ≤ 1 menit, per dokter' },
+      { video: 'lisan', label: 'Tonton Video Kuliah Animasi', hint: '12 modul HD per segmen soal + audio Chatterbox ID + quiz interaktif' },
       { doc: 'lisan-lengkap', label: 'Perdalam: Catatan Lengkap', hint: 'Materi komprehensif per topik' },
       { doc: 'lisan-banksoal', label: 'Lihat Bank Soal (tabel)', hint: 'Semua soal per penguji + rujukan jawaban' }
     ]
@@ -472,7 +482,14 @@ function deckProgress(deck) {
   const done = list.filter((c) => cards[c.id] && cards[c.id].k).length;
   return { done, total: list.length, pct: Math.round(done / list.length * 100) };
 }
-function stepProgress(st) { return st.hafal ? hafalProgress(st.hafal) : st.deck ? deckProgress(st.deck) : docProgress(st.doc); }
+function stepProgress(st) {
+  if (st.video) {
+    const list = window.VIDEOS || [];
+    const done = list.filter((v) => videoState.watched[v.id]).length;
+    return { done, total: list.length, pct: list.length ? Math.round(done / list.length * 100) : 0 };
+  }
+  return st.hafal ? hafalProgress(st.hafal) : st.deck ? deckProgress(st.deck) : docProgress(st.doc);
+}
 function examProgress(id) {
   let d = 0, t = 0; EXAMS[id].steps.forEach((s) => { const p = stepProgress(s); d += p.done; t += p.total; });
   return t ? Math.round(d / t * 100) : 0;
@@ -528,6 +545,14 @@ function navCurrent(hash) {
   document.querySelectorAll('.rail a[data-tab]').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
 }
 function render() {
+  const activeVid = document.getElementById('ikm-video');
+  if (activeVid) {
+    if (activeVid.dataset.vid && !activeVid.ended) {
+      videoState.lastTime[activeVid.dataset.vid] = Math.round((activeVid.currentTime || 0) * 10) / 10;
+      saveVideoState();
+    }
+    if (!activeVid.paused) { try { activeVid.pause(); } catch (e) {} }
+  }
   const hash = location.hash || '#/';
   document.querySelector('.shell').classList.remove('has-toc');
   navCurrent(hash);
@@ -565,6 +590,7 @@ function nextStep(id) {
   return ex.steps[0];
 }
 function stepHref(st) {
+  if (st.video) return '#/video';
   if (st.hafal) { const c = hfCurrent(st.hafal); return c ? '#/hafal/' + c.id : '#/hafal/t/' + st.hafal; }
   if (st.deck) return '#/latihan/' + st.deck;
   const p = DATA[st.doc]; const firstUndone = p.sections.find((s) => !progress[key(st.doc, s.slug)]);
@@ -582,6 +608,8 @@ route(/^#\/$/, () => {
   const greet = hour < 11 ? 'Selamat pagi' : hour < 15 ? 'Selamat siang' : hour < 19 ? 'Selamat sore' : 'Selamat malam';
   const pct = examProgress(fid);
   const bm = Object.values(bookmarks).sort((a, b) => b.t - a.t).slice(0, 5);
+  const vidList = window.VIDEOS || [];
+  const vidDone = vidList.filter((v) => videoState.watched[v.id]).length;
   mount(`
     <section class="hello"><small>${greet}</small><h1>Mau belajar apa sekarang?</h1></section>
     <section class="focus" style="--fc:${ex.hex}">
@@ -597,6 +625,7 @@ route(/^#\/$/, () => {
     <h2 class="sectiontitle">Mulai dari sini</h2>
     <div class="card list">
       ${HF_TRACKS.length ? (() => { const tid = hfDefaultTrack(), tr = hfTrack(tid), hp = hafalProgress(tid), hc = hfCurrent(tid); return `<a class="item" href="${hc ? '#/hafal/' + hc.id : '#/hafal/t/' + tid}">${icon('target')}<div class="t"><b>Hafalan bertahap: ${esc(tr.title)}</b><small>${hp.done}/${hp.total} langkah${hc ? ' · berikutnya: ' + esc(hc.t) : ' · selesai semua'} · mode susun ulang</small></div>${icon('chev')}</a>`; })() : ''}
+      <a class="item" href="#/video">${icon('film')}<div class="t"><b>Video Kuliah Animasi Ujian Lisan</b><small>${vidDone}/${vidList.length} modul HD ditonton · + 13 Shorts ringkas</small></div>${icon('chev')}</a>
       <a class="item" href="#/doc/panduan">${icon('info')}<div class="t"><b>Panduan Persiapan & Goal Belajar</b><small>Peta ujian, goal, rencana belajar per tanggal</small></div>${icon('chev')}</a>
       <a class="item" href="#/latihan/lisan">${icon('cards')}<div class="t"><b>Flashcard Bank Soal Lisan</b><small>${deckProgress('lisan').done}/${DECKS.lisan.length} dikuasai</small></div>${icon('chev')}</a>
       <a class="item" href="#/rumus">${icon('list')}<div class="t"><b>Rumus IKM</b><small>${Object.keys(FX).length} rumus + contoh hitung & jebakan</small></div>${icon('chev')}</a>
@@ -1206,23 +1235,281 @@ let VIDS = null; let vidState = store.get('vid', {}); const saveVid = () => stor
 const vidLoad = () => VIDS ? Promise.resolve(VIDS) : fetch('video/videos.json?v=' + APP_VERSION).then((r) => r.json()).then((d) => (VIDS = d)).catch(() => (VIDS = []));
 const vfmt = (s) => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 const vMB = (b) => (b / 1048576).toFixed(1) + ' MB';
+
+let videoState = Object.assign({ watched: {}, quiz: {}, lastTime: {} }, store.get('videos', {}));
+const saveVideoState = () => store.set('videos', videoState);
+let videoFilter = store.get('videofilt', 'all');
+let videoMode = store.get('videomode', 'kuliah');
+
+function vModeBarHtml(shortsCount) {
+  const hCount = (window.VIDEOS || []).length;
+  const sCount = shortsCount != null ? shortsCount : (VIDS ? VIDS.length : 13);
+  return `<div class="vmode-bar" role="group" aria-label="Pilih koleksi video">
+    <button type="button" class="vmode-btn" data-act="vmode" data-m="kuliah" aria-pressed="${videoMode === 'kuliah'}">Kuliah Animasi HD (${hCount})</button>
+    <button type="button" class="vmode-btn" data-act="vmode" data-m="shorts" aria-pressed="${videoMode === 'shorts'}">Shorts Ringkas (${sCount})</button>
+  </div>`;
+}
+function fmtVideoDur(sec) {
+  const s = Math.max(0, Math.floor(sec || 0));
+  const m = Math.floor(s / 60), r = s % 60;
+  return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+}
+function renderVideoQuizHtml(v) {
+  const saved = videoState.quiz[v.id] || { answers: {}, score: 0, total: (v.interactiveQuiz || []).length };
+  const ansMap = saved.answers || {};
+  const qs = v.interactiveQuiz || [];
+  const answered = Object.keys(ansMap).length;
+  const score = qs.reduce((acc, q, i) => acc + (ansMap[i] === q.answer ? 1 : 0), 0);
+  const letters = ['A', 'B', 'C', 'D'];
+  return `<div class="vquiz-wrap">
+    <div class="vquiz-head">
+      <div><b>Skor Quiz: ${score}/${qs.length}</b> <small style="color:var(--ink-2)">(${answered}/${qs.length} terjawab)</small></div>
+      <button type="button" class="btn small ghost" data-act="vqreset" data-id="${esc(v.id)}">Ulangi Quiz</button>
+    </div>
+    ${qs.map((q, qi) => {
+      const picked = ansMap[qi];
+      const hasPicked = picked !== undefined;
+      return `<article class="vq-card">
+        <div class="vcard-top"><span>SOAL ${qi + 1} · ${esc(q.examiner)}</span>${hasPicked ? `<span class="chip ${picked === q.answer ? 'done' : 'live'}">${picked === q.answer ? '✓ Benar' : '✕ Salah'}</span>` : ''}</div>
+        <p class="vq-q">${esc(q.q)}</p>
+        <div class="vq-opts">${q.options.map((op, oi) => {
+          const cls = hasPicked ? (oi === q.answer ? 'ok' : (oi === picked ? 'bad' : '')) : '';
+          return `<button type="button" class="vq-opt ${cls}" data-act="vqans" data-id="${esc(v.id)}" data-q="${qi}" data-o="${oi}">
+            <span class="vq-let">${letters[oi]}</span><span>${esc(op)}</span></button>`;
+        }).join('')}</div>
+        ${hasPicked ? `<div class="vq-exp"><b>Pembahasan:</b> ${esc(q.explain)}</div>` : ''}
+      </article>`;
+    }).join('')}
+  </div>`;
+}
+
 route(/^#\/video$/, () => {
-  mount(topbar('Video Tutorial Animasi', { back: false }) + '<div class="card empty">Memuat video…</div>');
-  vidLoad().then((L) => {
-    if (!/^#\/video$/.test(location.hash)) return;
-    const done = L.filter((v) => (vidState[v.id] || {}).done).length;
-    mount(topbar('Video Tutorial Animasi', { back: false, progress: L.length ? Math.round(done / L.length * 100) : 0 }) + `
-      <section class="vhero"><small>Tulis + Lisan · ${L.length} video · ±${Math.round(L.reduce((a, v) => a + v.dur, 0) / 60)} menit</small>
-        <h2>Belajar ujian lewat animasi singkat</h2>
-        <p>Video lisan diambil dari pertanyaan penguji yang paling sering muncul; video tulis memandu cara mengerjakan analisis profil. Tonton, lalu jawab <b>kuis 3 soal</b> di akhir video.</p></section>
-      ${[...new Set(L.map((v) => v.group || 'Ujian Lisan'))].map((g) => '<h3 class="vgrp">' + esc(g) + '</h3><div class="vlist">' + L.filter((v) => (v.group || 'Ujian Lisan') === g).map((v, i) => { const s = vidState[v.id] || {}; const pct = s.max ? Math.min(100, Math.round(s.max / v.dur * 100)) : 0;
-        return `<a class="vitem" href="#/video/${v.id}"><span class="vthumb"><img src="${v.poster}" alt="" loading="lazy"><b>${vfmt(v.dur)}</b>${pct ? `<i style="width:${pct}%"></i>` : ''}</span>
-          <span class="t"><small>${i + 1}. ${esc(v.who)}</small><b>${esc(v.title)}</b><span class="vmeta">${s.done ? `${icon('check')} Selesai` : pct ? `Ditonton ${pct}%` : 'Belum ditonton'}${s.quiz != null ? ` · Kuis ${s.quiz}/3` : ''}</span></span></a>`; }).join('') + '</div>').join('')}
-      <p class="foot">Narasi: Chatterbox-TTS-Indonesian (suara sintetis). Animasi: stick figure. Fakta mengikuti catatan HY; cek ulang ke catatan bila ragu.</p>`);
+  if (videoMode === 'shorts') {
+    mount(topbar('Video Tutorial Animasi', { back: false }) + vModeBarHtml() + '<div class="card empty">Memuat video…</div>');
+    vidLoad().then((L) => {
+      if (!/^#\/video$/.test(location.hash) || videoMode !== 'shorts') return;
+      const done = L.filter((v) => (vidState[v.id] || {}).done).length;
+      mount(topbar('Video Tutorial Animasi', { back: false, progress: L.length ? Math.round(done / L.length * 100) : 0 }) + vModeBarHtml(L.length) + `
+        <section class="vhero"><small>Tulis + Lisan · ${L.length} video · ±${Math.round(L.reduce((a, v) => a + v.dur, 0) / 60)} menit</small>
+          <h2>Belajar ujian lewat animasi singkat</h2>
+          <p>Video lisan diambil dari pertanyaan penguji yang paling sering muncul; video tulis memandu cara mengerjakan analisis profil. Tonton, lalu jawab <b>kuis 3 soal</b> di akhir video.</p></section>
+        ${[...new Set(L.map((v) => v.group || 'Ujian Lisan'))].map((g) => '<h3 class="vgrp">' + esc(g) + '</h3><div class="vlist">' + L.filter((v) => (v.group || 'Ujian Lisan') === g).map((v, i) => { const s = vidState[v.id] || {}; const pct = s.max ? Math.min(100, Math.round(s.max / v.dur * 100)) : 0;
+          return `<a class="vitem" href="#/video/${v.id}"><span class="vthumb"><img src="${v.poster}" alt="" loading="lazy"><b>${vfmt(v.dur)}</b>${pct ? `<i style="width:${pct}%"></i>` : ''}</span>
+            <span class="t"><small>${i + 1}. ${esc(v.who)}</small><b>${esc(v.title)}</b><span class="vmeta">${s.done ? `${icon('check')} Selesai` : pct ? `Ditonton ${pct}%` : 'Belum ditonton'}${s.quiz != null ? ` · Kuis ${s.quiz}/3` : ''}</span></span></a>`; }).join('') + '</div>').join('')}
+        <p class="foot">Narasi: Chatterbox-TTS-Indonesian (suara sintetis). Animasi: stick figure. Fakta mengikuti catatan HY; cek ulang ke catatan bila ragu.</p>`);
+    });
+    return;
+  }
+
+  const list = window.VIDEOS || [];
+  const watchedCount = list.filter((v) => videoState.watched[v.id]).length;
+  const pct = list.length ? Math.round(watchedCount / list.length * 100) : 0;
+  const totalQ = list.reduce((a, v) => a + (v.interactiveQuiz || []).length, 0);
+  const totalScore = list.reduce((a, v) => a + ((videoState.quiz[v.id] && videoState.quiz[v.id].score) || 0), 0);
+  const filters = [
+    ['all', 'Semua'],
+    ['hy', 'High Yield'],
+    ['dr. Ivone', 'dr. Ivone'],
+    ['dr. Cindra', 'dr. Cindra'],
+    ['dr. Dani', 'dr. Dani'],
+    ['unwatched', 'Belum Ditonton']
+  ];
+  const shown = list.filter((v) => {
+    if (videoFilter === 'hy') return !!v.highYield;
+    if (videoFilter === 'unwatched') return !videoState.watched[v.id];
+    if (videoFilter === 'dr. Ivone' || videoFilter === 'dr. Cindra' || videoFilter === 'dr. Dani') return (v.examiners || []).includes(videoFilter);
+    return true;
   });
+  mount(topbar('Video Kuliah IKM', { back: false, progress: pct }) + vModeBarHtml() + `
+    <div class="vstats">
+      <div class="vs-main">
+        <b>${watchedCount}/${list.length} Modul Selesai Ditonton (${pct}%)</b>
+        <small>Audio narasi ekspresif Chatterbox TTS Indonesia + quiz interaktif (Skor total ${totalScore}/${totalQ})</small>
+      </div>
+      <div class="vs-bar"><div class="progressbar"><i style="width:${pct}%"></i></div></div>
+    </div>
+    <div class="vfilters" role="group" aria-label="Filter modul video">
+      ${filters.map(([k, lbl]) => `<button type="button" class="vchipbtn" data-act="vfilt" data-f="${esc(k)}" aria-pressed="${videoFilter === k}">${esc(lbl)}</button>`).join('')}
+    </div>
+    ${shown.length ? `<div class="vgrid">${shown.map((v) => {
+      const done = !!videoState.watched[v.id];
+      const qSaved = videoState.quiz[v.id];
+      return `<a class="vcard" href="#/video/${esc(v.id)}">
+        <div class="vlthumb">
+          <img src="${esc(v.posterSrc)}" alt="${esc(v.shortTitle)}" width="640" height="360" loading="lazy">
+          ${done ? '<span class="vdone">✓ Selesai</span>' : ''}
+          <span class="vbadge">${fmtVideoDur(v.duration)}</span>
+        </div>
+        <div class="vcard-body">
+          <div class="vcard-top"><span>MODUL ${String(v.num).padStart(2, '0')}</span>${v.highYield ? '<span class="chip live">High Yield</span>' : ''}</div>
+          <h3 class="vcard-title">${esc(v.title)}</h3>
+          <p class="vcard-sub">${esc(v.subtitle)}</p>
+          <div class="vcard-meta">
+            ${(v.examiners || []).map((ex) => `<span class="chip">${esc(ex)}</span>`).join('')}
+            ${qSaved && Object.keys(qSaved.answers || {}).length ? `<span class="chip done">Quiz ${qSaved.score}/${qSaved.total}</span>` : ''}
+          </div>
+        </div>
+      </a>`;
+    }).join('')}</div>` : '<div class="empty"><p>Tidak ada video di filter ini.</p></div>'}
+  `);
 });
-let VP = null; // state pemutar
+
+let VP = null; // state pemutar Shorts
 route(/^#\/video\/([\w-]+)$/, (id) => {
+  const hdList = window.VIDEOS || [];
+  const hdIdx = hdList.findIndex((x) => x.id === id);
+  if (hdIdx >= 0) {
+    const v = hdList[hdIdx];
+    const prev = hdIdx > 0 ? hdList[hdIdx - 1] : null;
+    const next = hdIdx < hdList.length - 1 ? hdList[hdIdx + 1] : null;
+    const done = !!videoState.watched[v.id];
+    const qSaved = videoState.quiz[v.id] || { answers: {}, score: 0, total: (v.interactiveQuiz || []).length };
+    const qDoneCount = Object.keys(qSaved.answers || {}).length;
+
+    mount(topbar(`Modul ${String(v.num).padStart(2, '0')}: ${v.shortTitle}`) + `
+      <div style="margin-bottom:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+        ${v.highYield ? '<span class="chip live">High Yield</span>' : ''}
+        ${(v.examiners || []).map((ex) => `<span class="chip">${esc(ex)}</span>`).join('')}
+        <span class="chip">${fmtVideoDur(v.duration)}</span>
+      </div>
+      <h2 style="margin:0 0 6px;font-size:19px">${esc(v.title)}</h2>
+      <p style="margin:0 0 12px;color:var(--ink-2);font-size:14px">${esc(v.subtitle)}</p>
+      <div class="vplayer-wrap">
+        <video id="ikm-video" data-vid="${esc(v.id)}" controls playsinline preload="metadata" width="1280" height="720" poster="${esc(v.posterSrc)}">
+          <source src="${esc(v.videoSrc)}" type="video/mp4">
+          <track kind="captions" srclang="id" label="Bahasa Indonesia" src="${esc(v.vttSrc)}" default>
+        </video>
+      </div>
+      <div class="vcontrols" role="toolbar" aria-label="Kontrol pemutar video">
+        <div class="vc-grp">
+          ${[0.75, 1, 1.25, 1.5].map((r) => `<button type="button" class="btn small ghost vspd" data-act="vspd" data-r="${r}" aria-pressed="${r === 1}">${String(r).replace('.', ',')}×</button>`).join('')}
+        </div>
+        <div class="vc-grp">
+          <button type="button" id="vwatch-btn" class="btn small ${done ? 'primary' : 'ghost'}" data-act="vwatched" data-id="${esc(v.id)}" aria-pressed="${done}">${done ? '✓ Sudah Ditonton' : 'Tandai Selesai'}</button>
+          ${prev ? `<a class="btn small ghost" href="#/video/${esc(prev.id)}">← Modul ${String(prev.num).padStart(2, '0')}</a>` : ''}
+          ${next ? `<a class="btn small primary" href="#/video/${esc(next.id)}">Modul ${String(next.num).padStart(2, '0')} →</a>` : ''}
+        </div>
+      </div>
+
+      <div class="vtabs" role="tablist" focusgroup="tablist nomemory" aria-label="Materi & Quiz Modul">
+        <button type="button" role="tab" id="vtab-seg" aria-controls="vp-seg" aria-selected="true" tabindex="0">Segmen &amp; Soal (${v.segments.length})</button>
+        <button type="button" role="tab" id="vtab-quiz" aria-controls="vp-quiz" aria-selected="false" tabindex="-1">Quiz Interaktif (<span id="vtab-qcnt">${qDoneCount}/${(v.interactiveQuiz || []).length}</span>)</button>
+        <button type="button" role="tab" id="vtab-sum" aria-controls="vp-sum" aria-selected="false" tabindex="-1">Ringkasan &amp; Transkrip</button>
+      </div>
+
+      <section id="vp-seg" class="vpanel" role="tabpanel" aria-labelledby="vtab-seg" tabindex="0">
+        <div class="vseg-list">${v.segments.map((sg, i) => `
+          <button type="button" class="vseg ${i === 0 ? 'active' : ''}" data-act="vseek" data-t="${sg.start}" data-start="${sg.start}" data-end="${sg.end}">
+            <span class="vseg-tc">${fmtVideoDur(sg.start)}</span>
+            <div class="vseg-body">
+              <b>${i + 1}. ${esc(sg.label)}</b>
+              ${(sg.points && sg.points.length) ? `<ul class="vseg-pts">${sg.points.map((pt) => `<li>${esc(pt)}</li>`).join('')}</ul>` : ''}
+            </div>
+          </button>`).join('')}
+        </div>
+      </section>
+
+      <section id="vp-quiz" class="vpanel" role="tabpanel" aria-labelledby="vtab-quiz" tabindex="0" hidden="until-found">
+        ${renderVideoQuizHtml(v)}
+      </section>
+
+      <section id="vp-sum" class="vpanel" role="tabpanel" aria-labelledby="vtab-sum" tabindex="0" hidden="until-found">
+        <div class="card" style="padding:16px;margin-bottom:14px">
+          <h3 style="margin:0 0 8px;font-size:16px">Poin Kunci Hafalan Ujian</h3>
+          <ul style="margin:0;padding-left:18px;line-height:1.55">${(v.summaryBullets || []).map((b) => `<li style="margin-bottom:6px">${esc(b)}</li>`).join('')}</ul>
+          ${(v.docLinks && v.docLinks.length) ? `<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px">${v.docLinks.map((dl) => `<a class="btn small ghost" href="${esc(dl.href)}">${esc(dl.label)} →</a>`).join('')}</div>` : ''}
+        </div>
+        <div class="card" style="padding:12px 14px">
+          <h3 style="margin:0 0 8px;font-size:16px">Transkrip Lengkap (ketuk waktu untuk melompat)</h3>
+          <div>${(v.transcript || []).map((tr) => `
+            <button type="button" class="vtrans-row" data-act="vseek" data-t="${tr.start}">
+              <span>${fmtVideoDur(tr.start)}</span><span>${esc(tr.text)}</span>
+            </button>`).join('')}
+          </div>
+        </div>
+      </section>
+    `);
+
+    const tablist = document.querySelector('.vtabs[role="tablist"]');
+    const tabs = tablist ? [...tablist.querySelectorAll('[role="tab"]')] : [];
+    const panels = [...document.querySelectorAll('.vpanel[role="tabpanel"]')];
+    const activateTab = (tabEl, moveFocus = false) => {
+      tabs.forEach((tb) => {
+        const sel = tb === tabEl;
+        tb.setAttribute('aria-selected', String(sel));
+        tb.tabIndex = sel ? 0 : -1;
+        const pid = tb.getAttribute('aria-controls');
+        const panel = pid && document.getElementById(pid);
+        if (panel) {
+          if (sel) panel.removeAttribute('hidden');
+          else panel.setAttribute('hidden', 'until-found');
+        }
+      });
+      if (moveFocus) tabEl.focus();
+    };
+    tabs.forEach((tb) => { tb.addEventListener('click', () => activateTab(tb)); });
+    panels.forEach((pn) => {
+      pn.addEventListener('beforematch', () => {
+        const tb = tabs.find((x) => x.getAttribute('aria-controls') === pn.id);
+        if (tb) activateTab(tb);
+      });
+    });
+    if (tablist && !('focusGroup' in HTMLElement.prototype)) {
+      tablist.addEventListener('keydown', (e) => {
+        const cur = tabs.indexOf(document.activeElement);
+        if (cur < 0) return;
+        let nx = -1;
+        if (e.key === 'ArrowRight') nx = (cur + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') nx = (cur - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') nx = 0;
+        else if (e.key === 'End') nx = tabs.length - 1;
+        if (nx >= 0) { e.preventDefault(); activateTab(tabs[nx], true); }
+      });
+    }
+
+    const vidEl = document.getElementById('ikm-video');
+    if (vidEl) {
+      let lastSavedAt = 0;
+      vidEl.addEventListener('loadedmetadata', () => {
+        const resume = videoState.lastTime[v.id];
+        if (resume && resume > 1 && vidEl.duration && resume < vidEl.duration - 3) {
+          try { vidEl.currentTime = resume; } catch (e) {}
+        }
+      });
+      vidEl.addEventListener('play', () => {
+        if (window.IKM_TTS) window.IKM_TTS.stop();
+      });
+      vidEl.addEventListener('timeupdate', () => {
+        const ct = vidEl.currentTime || 0;
+        document.querySelectorAll('#vp-seg .vseg').forEach((btn) => {
+          const s0 = +btn.dataset.start, s1 = +btn.dataset.end;
+          btn.classList.toggle('active', ct >= s0 && ct < s1);
+        });
+        const now = Date.now();
+        if (now - lastSavedAt > 3000) {
+          lastSavedAt = now;
+          videoState.lastTime[v.id] = Math.round(ct * 10) / 10;
+          saveVideoState();
+        }
+        if (vidEl.duration && ct / vidEl.duration >= 0.85 && !videoState.watched[v.id]) {
+          videoState.watched[v.id] = true;
+          saveVideoState();
+          const wb = document.getElementById('vwatch-btn');
+          if (wb) { wb.className = 'btn small primary'; wb.setAttribute('aria-pressed', 'true'); wb.textContent = '✓ Sudah Ditonton'; }
+        }
+      });
+      vidEl.addEventListener('ended', () => {
+        if (!videoState.watched[v.id]) {
+          videoState.watched[v.id] = true;
+          saveVideoState();
+          const wb = document.getElementById('vwatch-btn');
+          if (wb) { wb.className = 'btn small primary'; wb.setAttribute('aria-pressed', 'true'); wb.textContent = '✓ Sudah Ditonton'; }
+        }
+      });
+    }
+    return;
+  }
+
   vidLoad().then((L) => {
     const i = L.findIndex((v) => v.id === id); if (i < 0) return go('#/video');
     const v = L[i], prev = L[i - 1], next = L[i + 1];
@@ -1268,7 +1555,7 @@ function vpInit(v, prev, next) {
     st.pos = t; st.max = Math.max(st.max || 0, t); };
   let saveT = 0; vd.addEventListener('timeupdate', () => { upd(); if (Date.now() - saveT > 4000) { saveT = Date.now(); saveVid(); } });
   vd.addEventListener('progress', upd); vd.addEventListener('loadedmetadata', upd);
-  vd.addEventListener('play', () => { setPP(); showCtl(); }); vd.addEventListener('pause', () => { setPP(); showCtl(); saveVid(); });
+  vd.addEventListener('play', () => { if (window.IKM_TTS) window.IKM_TTS.stop(); setPP(); showCtl(); }); vd.addEventListener('pause', () => { setPP(); showCtl(); saveVid(); });
   vd.addEventListener('ended', () => { st.pos = 0; st.max = v.dur; saveVid(); setPP(); box.classList.add('ctl'); vqDraw(v, next); $('#vquiz').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   // ketuk: 1× tampil/sembunyi kontrol (atau putar), 2× di sisi kiri/kanan = -10/+10 detik (seperti YouTube)
   let lastTap = 0, tapT = 0;
@@ -1519,7 +1806,7 @@ document.addEventListener('click', (e) => {
     case 'set': settings[t.dataset.k] = isNaN(+t.dataset.v) ? t.dataset.v : +t.dataset.v; saveSettings(); render(); break;
     case 'resetdates': settings.dates = {}; saveSettings(); render(); toast('Tanggal ujian dikembalikan'); break;
     case 'export': {
-      const json = JSON.stringify({ app: 'belajar-ikm', version: APP_VERSION, exported: new Date().toISOString(), progress, bookmarks, cards, settings, hafal });
+      const json = JSON.stringify({ app: 'belajar-ikm', version: APP_VERSION, exported: new Date().toISOString(), progress, bookmarks, cards, settings, hafal, videos: videoState, vid: vidState });
       openSheet('Ekspor progres', `<p style="margin:0 8px 10px;color:var(--ink-2)">Salin teks ini, lalu tempel di menu <b>Impor progres</b> pada perangkat lain.</p>
         <textarea id="exp" readonly style="width:100%;min-height:140px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);padding:10px;font:12px var(--mono)">${esc(json)}</textarea>
         <div class="toolbar" style="margin-top:10px"><button class="btn primary" data-act="copyexp">Salin</button></div>`);
@@ -1538,8 +1825,78 @@ document.addEventListener('click', (e) => {
       break;
     }
     case 'doimport': { importJson($('#imp').value); closeSheet(); break; }
-    case 'reset': toast('Hapus semua progres, kartu & bookmark?', { label: 'Ya, hapus', fn: () => { progress = {}; bookmarks = {}; cards = {}; last = null; hafal = { done: {}, miss: {}, best: {} }; ['progress', 'bookmarks', 'cards', 'last', 'hafal'].forEach(store.del); toast('Progres direset'); render(); } }); break;
+    case 'reset': toast('Hapus semua progres, kartu, video & bookmark?', { label: 'Ya, hapus', fn: () => { progress = {}; bookmarks = {}; cards = {}; last = null; hafal = { done: {}, miss: {}, best: {} }; videoState = { watched: {}, quiz: {}, lastTime: {} }; vidState = {}; ['progress', 'bookmarks', 'cards', 'last', 'hafal', 'videos', 'vid'].forEach(store.del); toast('Progres direset'); render(); } }); break;
     case 'update': checkUpdate(true); break;
+    case 'vmode': {
+      videoMode = t.dataset.m === 'shorts' ? 'shorts' : 'kuliah';
+      store.set('videomode', videoMode);
+      render();
+      break;
+    }
+    case 'vfilt': {
+      videoFilter = t.dataset.f || 'all';
+      store.set('videofilt', videoFilter);
+      render();
+      break;
+    }
+    case 'vspd': {
+      const vid = document.getElementById('ikm-video');
+      const r = +t.dataset.r || 1;
+      if (vid) vid.playbackRate = r;
+      document.querySelectorAll('.vcontrols .vspd').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.r === r)));
+      break;
+    }
+    case 'vwatched': {
+      const id = t.dataset.id; if (!id) break;
+      if (videoState.watched[id]) delete videoState.watched[id]; else videoState.watched[id] = true;
+      saveVideoState();
+      const on = !!videoState.watched[id];
+      t.className = 'btn small ' + (on ? 'primary' : 'ghost');
+      t.setAttribute('aria-pressed', String(on));
+      t.textContent = on ? '✓ Sudah Ditonton' : 'Tandai Selesai';
+      toast(on ? 'Modul ditandai selesai ✓' : 'Status selesai dibatalkan');
+      break;
+    }
+    case 'vseek': {
+      const vid = document.getElementById('ikm-video');
+      const sec = +t.dataset.t || 0;
+      if (vid) {
+        try { vid.currentTime = sec; } catch (err) {}
+        const p = vid.play(); if (p && p.catch) p.catch(() => {});
+        const wrap = vid.closest('.vplayer-wrap');
+        if (wrap) {
+          const rect = wrap.getBoundingClientRect();
+          if (rect.top < 0 || rect.bottom > window.innerHeight) wrap.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        }
+      }
+      break;
+    }
+    case 'vqans': {
+      const v = (window.VIDEOS || []).find((x) => x.id === t.dataset.id); if (!v) break;
+      const qi = +t.dataset.q, oi = +t.dataset.o;
+      const cur = videoState.quiz[v.id] || { answers: {}, score: 0, total: (v.interactiveQuiz || []).length };
+      cur.answers = Object.assign({}, cur.answers, { [qi]: oi });
+      cur.total = (v.interactiveQuiz || []).length;
+      cur.score = (v.interactiveQuiz || []).reduce((acc, q, idx) => acc + (cur.answers[idx] === q.answer ? 1 : 0), 0);
+      videoState.quiz[v.id] = cur;
+      saveVideoState();
+      const panel = document.getElementById('vp-quiz');
+      if (panel) panel.innerHTML = renderVideoQuizHtml(v);
+      const qcnt = document.getElementById('vtab-qcnt');
+      if (qcnt) qcnt.textContent = `${Object.keys(cur.answers).length}/${cur.total}`;
+      break;
+    }
+    case 'vqreset': {
+      const v = (window.VIDEOS || []).find((x) => x.id === t.dataset.id); if (!v) break;
+      delete videoState.quiz[v.id];
+      saveVideoState();
+      const panel = document.getElementById('vp-quiz');
+      if (panel) panel.innerHTML = renderVideoQuizHtml(v);
+      const qcnt = document.getElementById('vtab-qcnt');
+      if (qcnt) qcnt.textContent = `0/${(v.interactiveQuiz || []).length}`;
+      toast('Quiz direset');
+      break;
+    }
     case 'tts-sec': {
       const TTS = window.IKM_TTS; if (!TTS || !TTS.supported) { toast('Browser ini belum mendukung suara (TTS)'); break; }
       const st = TTS.getState();
@@ -1613,6 +1970,8 @@ function importJson(txt) {
     progress = d.progress || {}; bookmarks = d.bookmarks || {}; cards = d.cards || {};
     store.set('progress', progress); store.set('bookmarks', bookmarks); store.set('cards', cards);
     if (d.hafal) { hafal = Object.assign({ done: {}, miss: {}, best: {} }, d.hafal); saveHafal(); }
+    if (d.videos) { videoState = Object.assign({ watched: {}, quiz: {}, lastTime: {} }, d.videos); saveVideoState(); }
+    if (d.vid) { vidState = d.vid; saveVid(); }
     if (d.settings) { settings = Object.assign({}, DEFAULT_SETTINGS, d.settings); saveSettings(); }
     toast('Progres berhasil diimpor'); render();
   } catch (e) { toast('Teks/file progres tidak valid'); }
