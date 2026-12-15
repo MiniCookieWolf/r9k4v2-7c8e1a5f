@@ -2,8 +2,17 @@
 'use strict';
 
 /* ================= Versi & changelog ================= */
-const APP_VERSION = '1.10.0';
+const APP_VERSION = '1.11.0';
 const CHANGELOG = [
+  {
+    version: '1.11.0', date: '2026-12-15', title: 'Tab Soal RI: 89 soal asli + pembahasan lengkap',
+    items: [
+      'Tab baru Soal RI: 89 soal dari 3 set RI ujian lisan (dr. July Ivone & dr. Cindra), tiap soal punya jawaban singkat untuk diucapkan, pembahasan lengkap, dan sebagian besar punya pertanyaan lanjutan.',
+      'Lihat per sesi atau per topik (soal yang sering ditanya di atas), filter per penguji, cari, dan tandai ✓ Saya paham (tersimpan).',
+      'Termasuk contoh dialog peragaan: edukasi ibu bayi 5 bulan diare dan penyuluhan stunting.',
+      'Halaman Cari ikut menampilkan hasil dari Soal RI.',
+    ],
+  },
   {
     version: '1.10.0', date: '2026-12-15', title: '12 Video Kuliah Animasi HD Ujian Lisan + Quiz Interaktif',
     items: [
@@ -540,6 +549,7 @@ function navCurrent(hash) {
   if (/^#\/latihan/.test(hash)) tab = 'latihan';
   if (/^#\/hafal/.test(hash)) tab = 'hafal';
   if (/^#\/video/.test(hash)) tab = 'video';
+  if (/^#\/ri(\/|$)/.test(hash)) tab = 'ri';
   if (/^#\/cari/.test(hash)) tab = 'cari';
   if (/^#\/(pengaturan|changelog|kamus)/.test(hash)) tab = 'pengaturan';
   document.querySelectorAll('.rail a[data-tab]').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
@@ -573,7 +583,7 @@ function topbar(title, { back = true, actions = '', progress: pct = null } = {})
 
 /* ================= Nav ================= */
 function renderNav() {
-  const items = [['home', '#/', 'Beranda', 'home'], ['belajar', '#/belajar', 'Belajar', 'book'], ['hafal', '#/hafal', 'Hafalan', 'target'], ['latihan', '#/latihan', 'Latihan', 'cards'], ['video', '#/video', 'Video', 'film'], ['cari', '#/cari', 'Cari', 'search'], ['pengaturan', '#/pengaturan', 'Lainnya', 'gear']];
+  const items = [['home', '#/', 'Beranda', 'home'], ['belajar', '#/belajar', 'Belajar', 'book'], ['hafal', '#/hafal', 'Hafalan', 'target'], ['latihan', '#/latihan', 'Latihan', 'cards'], ['ri', '#/ri', 'Soal RI', 'mic'], ['video', '#/video', 'Video', 'film'], ['cari', '#/cari', 'Cari', 'search'], ['pengaturan', '#/pengaturan', 'Lainnya', 'gear']];
   $('#nav').innerHTML = `<a class="brand" href="#/"><img src="icon.svg" alt="">Belajar IKM</a>` +
     items.map(([t, h, l, i]) => `<a href="${h}" data-tab="${t}">${icon(i)}<span>${l}</span></a>`).join('') +
     `<a class="ver" href="#/changelog">Versi ${APP_VERSION}</a>`;
@@ -627,6 +637,7 @@ route(/^#\/$/, () => {
       ${HF_TRACKS.length ? (() => { const tid = hfDefaultTrack(), tr = hfTrack(tid), hp = hafalProgress(tid), hc = hfCurrent(tid); return `<a class="item" href="${hc ? '#/hafal/' + hc.id : '#/hafal/t/' + tid}">${icon('target')}<div class="t"><b>Hafalan bertahap: ${esc(tr.title)}</b><small>${hp.done}/${hp.total} langkah${hc ? ' · berikutnya: ' + esc(hc.t) : ' · selesai semua'} · mode susun ulang</small></div>${icon('chev')}</a>`; })() : ''}
       <a class="item" href="#/video">${icon('film')}<div class="t"><b>Video Kuliah Animasi Ujian Lisan</b><small>${vidDone}/${vidList.length} modul HD ditonton · + 13 Shorts ringkas</small></div>${icon('chev')}</a>
       <a class="item" href="#/doc/panduan">${icon('info')}<div class="t"><b>Panduan Persiapan & Goal Belajar</b><small>Peta ujian, goal, rencana belajar per tanggal</small></div>${icon('chev')}</a>
+      <a class="item" href="#/ri">${icon('mic')}<div class="t"><b>Soal RI ujian lisan</b><small>${RI.reduce((t, s) => t + s.qs.length, 0)} soal asli + pembahasan lengkap</small></div>${icon('chev')}</a>
       <a class="item" href="#/latihan/lisan">${icon('cards')}<div class="t"><b>Flashcard Bank Soal Lisan</b><small>${deckProgress('lisan').done}/${DECKS.lisan.length} dikuasai</small></div>${icon('chev')}</a>
       <a class="item" href="#/rumus">${icon('list')}<div class="t"><b>Rumus IKM</b><small>${Object.keys(FX).length} rumus + contoh hitung & jebakan</small></div>${icon('chev')}</a>
       <a class="item" href="#/kamus">${icon('book')}<div class="t"><b>Kamus Singkatan</b><small>UKBM, PONED, KMS, JKK, … ketuk singkatan di catatan</small></div>${icon('chev')}</a>
@@ -1649,6 +1660,8 @@ function doSearch(q) {
   out.innerHTML = res.length ? `<p class="stat"><span><b>${res.length}</b> bagian ditemukan</span></p><div class="card">${res.slice(0, 60).map((r) =>
     `<a class="res" href="#/doc/${r.id}/${r.s.slug}"><small>${esc(DOCS[r.id].title)}</small><b>${esc(r.s.title)}</b><p>${r.snip}</p></a>`).join('')}</div>`
     : `<div class="card empty"><p>Tidak ditemukan untuk “${esc(q)}”.</p></div>`;
+  const rh = Object.keys(RA).filter((k) => { const x = RA[k], tx = [x.t, x.k, x.j, x.b, ...RI_FREQ[k].map((r) => r.q)].join(' ').toLowerCase(); return terms.every((w) => tx.includes(w)); });
+  if (rh.length) { const hd = `<h2 class="sectiontitle">Soal RI (${rh.length})</h2><div class="card">${rh.slice(0, 8).map((k) => `<a class="res" href="#/ri/a/${k}"><small>${esc(RA[k].k)}</small><b>${esc(RA[k].t)}</b></a>`).join('')}</div>`; out.innerHTML = hd + (res.length ? '<h2 class="sectiontitle">Catatan</h2>' + out.innerHTML : ''); }
 }
 
 /* ================= Halaman: Pengaturan ================= */
@@ -1737,6 +1750,81 @@ route(/^#\/changelog$/, () => {
 
 /* ================= Event (delegasi) ================= */
 document.addEventListener('submit', (e) => { if (e.target.dataset.form === 'hf') { e.preventDefault(); hfSubmit(); } });
+/* ================= Halaman: Soal RI (soal asli ujian lisan + pembahasan) ================= */
+const RI = typeof RI_SETS !== 'undefined' ? RI_SETS : [];
+const RA = typeof RI_ANS !== 'undefined' ? RI_ANS : {};
+const RI_FREQ = {}; RI.forEach((s) => s.qs.forEach(([q, a]) => { (RI_FREQ[a] = RI_FREQ[a] || []).push({ q, s }); }));
+const RI_WHO = [...new Set(RI.map((s) => s.who))];
+let riQ = '';
+const riDone = () => store.get('ri', {});
+const riView = () => Object.assign({ v: 'sesi', f: '' }, store.get('riview', {}));
+function riItem(aid, title, showAsk) {
+  const a = RA[aid], done = riDone()[aid], n = RI_FREQ[aid].length;
+  return `<details class="riq${done ? ' ok' : ''}" data-aid="${aid}" data-ask="${showAsk ? 1 : ''}"><summary><span class="dot">${icon('check')}</span><span class="qt"><b>${esc(title)}</b><small>${showAsk ? '' : esc(a.k)}${n > 1 ? `${showAsk ? '' : ' · '}<em>ditanya ${n}×</em>` : showAsk ? 'ditanya 1×' : ''}</small></span>${icon('chev')}</summary><div class="ribody"></div></details>`;
+}
+function riFill(d) {
+  const box = d.querySelector('.ribody'); if (box.childElementCount) return;
+  const id = d.dataset.aid, a = RA[id], ask = RI_FREQ[id];
+  box.innerHTML = `<div class="risay"><small>Jawaban singkat (ucapkan ini dulu)</small><p>${glossify(esc(a.j))}</p></div>
+    <h3 class="rih">Pembahasan</h3><div class="md">${renderMd(a.b)}</div>
+    ${a.l.length ? `<h3 class="rih">Kemungkinan pertanyaan lanjutan</h3><dl class="rilan">${a.l.map(([q, j]) => `<dt>${esc(q)}</dt><dd>${glossify(esc(j))}</dd>`).join('')}</dl>` : ''}
+    ${d.dataset.ask ? `<h3 class="rih">Cara penguji bertanya</h3><ul class="riask">${ask.map((x) => `<li>“${esc(x.q)}” <small>${esc(x.s.g)} · ${esc(x.s.who)}</small></li>`).join('')}</ul>` : ''}
+    <div class="toolbar"><button class="btn small ${riDone()[id] ? '' : 'primary'}" data-act="ri-ok">${riDone()[id] ? 'Batalkan tanda paham' : '✓ Saya paham'}</button><button class="btn small" data-act="ri-close">Tutup</button></div>`;
+}
+function riStat() {
+  const el = $('#ristat'); if (!el) return;
+  const dn = riDone(), tot = Object.keys(RA).length, n = Object.keys(RA).filter((k) => dn[k]).length;
+  el.innerHTML = `<div class="stat"><span><b>${n}</b>/${tot} pembahasan dipahami</span></div><div class="progressbar"><i style="width:${Math.round(100 * n / tot)}%"></i></div>`;
+}
+function riDraw() {
+  const out = $('#rilist'); if (!out) return;
+  const { v, f } = riView(), dn = riDone();
+  const terms = riQ.toLowerCase().split(/\s+/).filter(Boolean);
+  const hit = (aid, q) => { const a = RA[aid]; const tx = [q, a.t, a.k, a.j, a.b, a.l.flat().join(' ')].join(' ').toLowerCase(); return terms.every((t) => tx.includes(t)) && !(f === 'belum' && dn[aid]); };
+  const whoOk = (s) => !RI_WHO.includes(f) || s.who === f;
+  let html = '', n = 0;
+  if (v === 'sesi') {
+    for (const s of RI) {
+      if (!whoOk(s)) continue;
+      const qs = s.qs.filter(([q, a]) => hit(a, q)); if (!qs.length) continue; n += qs.length;
+      html += `<h2 class="sectiontitle">${esc(s.g)} · ${esc(s.who)}</h2>${s.when ? `<p class="rinote">${esc(s.when)}</p>` : ''}<div class="card rilist">${qs.map(([q, a]) => riItem(a, q)).join('')}</div>${s.note && !terms.length ? `<p class="rinote">${esc(s.note)}</p>` : ''}`;
+    }
+  } else {
+    const by = {};
+    for (const id of Object.keys(RA)) if (RI_FREQ[id].some((x) => whoOk(x.s)) && hit(id, RI_FREQ[id].map((x) => x.q).join(' '))) (by[RA[id].k] = by[RA[id].k] || []).push(id);
+    for (const [k, ids] of Object.entries(by)) { n += ids.length; ids.sort((a, b) => RI_FREQ[b].length - RI_FREQ[a].length); html += `<h2 class="sectiontitle">${esc(k)}</h2><div class="card rilist">${ids.map((a) => riItem(a, RA[a].t, true)).join('')}</div>`; }
+  }
+  out.innerHTML = html || `<div class="card empty"><p>${riQ ? `Tidak ditemukan untuk “${esc(riQ)}”.` : 'Semua soal di sini sudah ditandai paham. 🎉'}</p></div>`;
+  $('#ricount').textContent = `${n} ${v === 'sesi' ? 'soal' : 'pembahasan'}`;
+  document.querySelectorAll('[data-act="ri-view"]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === v));
+  document.querySelectorAll('[data-act="ri-f"]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.f === f));
+}
+route(/^#\/ri(?:\/a\/(\w+))?$/, (id) => {
+  const open = id && RA[id] ? id : '';
+  riQ = ''; if (open) store.set('riview', { v: 'topik', f: '' });
+  const nq = RI.reduce((t, s) => t + s.qs.length, 0);
+  mount(topbar('Soal RI') + `
+    <section class="hello"><h1>Soal RI ujian lisan</h1><p class="rinote">${nq} soal dari 3 set RI. Jawab dulu dengan suara, lalu ketuk soalnya untuk melihat pembahasan.</p></section>
+    <div id="ristat"></div>
+    <div class="search">${icon('search')}<input id="riq" type="search" placeholder="Cari soal atau isi pembahasan" aria-label="Cari soal RI" autocomplete="off"></div>
+    <div class="ribar"><div class="seg" role="group" aria-label="Urutan"><button data-act="ri-view" data-v="sesi">Per sesi</button><button data-act="ri-view" data-v="topik">Per topik</button></div><span id="ricount"></span></div>
+    <div class="rifilter" role="group" aria-label="Filter">${[['', 'Semua'], ...RI_WHO.map((w) => [w, w]), ['belum', 'Belum paham']].map(([f, l]) => `<button class="pill" data-act="ri-f" data-f="${esc(f)}">${esc(l)}</button>`).join('')}</div>
+    <div id="rilist"></div>
+    <p class="foot">Teks soal dirapikan dari RI. Pembahasan disusun dari catatan belajar; soal penelitian dan luas wilayah perlu kamu isi dengan data sendiri.</p>`);
+  riStat(); riDraw();
+  $('#riq').addEventListener('input', (e) => { riQ = e.target.value.trim(); riDraw(); });
+  $('#rilist').addEventListener('toggle', (e) => { if (e.target.matches('.riq') && e.target.open) riFill(e.target); }, true);
+  if (open) { const d = document.querySelector(`.riq[data-aid="${open}"]`); riFill(d); d.open = true; setTimeout(() => d.scrollIntoView({ block: 'start' }), 60); }
+});
+function riToggle(d) {
+  const dn = riDone(), id = d.dataset.aid; if (dn[id]) delete dn[id]; else dn[id] = Date.now();
+  store.set('ri', dn);
+  document.querySelectorAll(`.riq[data-aid="${id}"]`).forEach((x) => { x.classList.toggle('ok', !!dn[id]); const b = x.querySelector('[data-act="ri-ok"]'); if (b) { b.textContent = dn[id] ? 'Batalkan tanda paham' : '✓ Saya paham'; b.classList.toggle('primary', !dn[id]); } });
+  if (dn[id]) riClose(d);
+  riStat();
+}
+function riClose(d) { d.open = false; if (d.getBoundingClientRect().top < 60) d.scrollIntoView({ block: 'start' }); }
+
 document.addEventListener('click', (e) => {
   const lk = e.target.closest('a[data-locked="true"]');
   if (lk) { e.preventDefault(); toast('Terkunci: selesaikan langkah sebelumnya dulu'); return; }
@@ -1748,6 +1836,10 @@ document.addEventListener('click', (e) => {
   switch (act) {
     case 'abbr': e.preventDefault(); e.stopPropagation(); if (t.classList.contains('on')) hideAbbr(); else showAbbr(t); break;
     case 'fx': case 'fxopen': e.preventDefault(); openFx(t.dataset.id); break;
+    case 'ri-view': store.set('riview', { ...riView(), v: t.dataset.v }); riDraw(); break;
+    case 'ri-f': store.set('riview', { ...riView(), f: t.dataset.f }); riDraw(); break;
+    case 'ri-ok': riToggle(t.closest('.riq')); break;
+    case 'ri-close': riClose(t.closest('.riq')); break;
     case 'hf-phase': hfJump(t.dataset.ph); break;
     case 'hf-known': hfMarkKnown(); break;
     case 'hf-startdrill': HS.phase = 'drill'; HS.queue = hfShuffle(HS.items); HS.right = 0; HS.pz = null; hfDraw(); window.scrollTo(0, 0); break;
@@ -1806,7 +1898,7 @@ document.addEventListener('click', (e) => {
     case 'set': settings[t.dataset.k] = isNaN(+t.dataset.v) ? t.dataset.v : +t.dataset.v; saveSettings(); render(); break;
     case 'resetdates': settings.dates = {}; saveSettings(); render(); toast('Tanggal ujian dikembalikan'); break;
     case 'export': {
-      const json = JSON.stringify({ app: 'belajar-ikm', version: APP_VERSION, exported: new Date().toISOString(), progress, bookmarks, cards, settings, hafal, videos: videoState, vid: vidState });
+      const json = JSON.stringify({ app: 'belajar-ikm', version: APP_VERSION, exported: new Date().toISOString(), progress, bookmarks, cards, settings, hafal, videos: videoState, vid: vidState, ri: riDone() });
       openSheet('Ekspor progres', `<p style="margin:0 8px 10px;color:var(--ink-2)">Salin teks ini, lalu tempel di menu <b>Impor progres</b> pada perangkat lain.</p>
         <textarea id="exp" readonly style="width:100%;min-height:140px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);padding:10px;font:12px var(--mono)">${esc(json)}</textarea>
         <div class="toolbar" style="margin-top:10px"><button class="btn primary" data-act="copyexp">Salin</button></div>`);
@@ -1825,7 +1917,7 @@ document.addEventListener('click', (e) => {
       break;
     }
     case 'doimport': { importJson($('#imp').value); closeSheet(); break; }
-    case 'reset': toast('Hapus semua progres, kartu, video & bookmark?', { label: 'Ya, hapus', fn: () => { progress = {}; bookmarks = {}; cards = {}; last = null; hafal = { done: {}, miss: {}, best: {} }; videoState = { watched: {}, quiz: {}, lastTime: {} }; vidState = {}; ['progress', 'bookmarks', 'cards', 'last', 'hafal', 'videos', 'vid'].forEach(store.del); toast('Progres direset'); render(); } }); break;
+    case 'reset': toast('Hapus semua progres, kartu, video & bookmark?', { label: 'Ya, hapus', fn: () => { progress = {}; bookmarks = {}; cards = {}; last = null; hafal = { done: {}, miss: {}, best: {} }; videoState = { watched: {}, quiz: {}, lastTime: {} }; vidState = {}; store.set('ri', {}); ['progress', 'bookmarks', 'cards', 'last', 'hafal', 'videos', 'vid'].forEach(store.del); toast('Progres direset'); render(); } }); break;
     case 'update': checkUpdate(true); break;
     case 'vmode': {
       videoMode = t.dataset.m === 'shorts' ? 'shorts' : 'kuliah';
@@ -1972,6 +2064,7 @@ function importJson(txt) {
     if (d.hafal) { hafal = Object.assign({ done: {}, miss: {}, best: {} }, d.hafal); saveHafal(); }
     if (d.videos) { videoState = Object.assign({ watched: {}, quiz: {}, lastTime: {} }, d.videos); saveVideoState(); }
     if (d.vid) { vidState = d.vid; saveVid(); }
+    if (d.ri) store.set('ri', d.ri);
     if (d.settings) { settings = Object.assign({}, DEFAULT_SETTINGS, d.settings); saveSettings(); }
     toast('Progres berhasil diimpor'); render();
   } catch (e) { toast('Teks/file progres tidak valid'); }

@@ -736,3 +736,33 @@ body.has-tts .toast { bottom: calc(var(--nav-h) + var(--safe-b) + 114px); }
   .vtabs [role="tab"][aria-selected="true"] { outline: 2px solid Highlight; }
   .vseg.active, .vq-opt.ok, .vq-opt.bad { outline: 2px solid Highlight; }
 }
+
+/* ---------- Soal RI ---------- */
+.rinote { color: var(--ink-2); font-size: 14px; margin: 4px 0 10px; }
+.ribar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+#ricount { color: var(--ink-3); font-size: 14px; }
+.rifilter { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+#ristat { margin: 0 0 12px; }
+.card.rilist { padding: 0; overflow: hidden; }
+.riq { border-top: 1px solid var(--line); scroll-margin-top: 66px; }
+.riq:first-child { border-top: 0; }
+.riq summary { display: flex; align-items: flex-start; gap: 10px; padding: 13px 14px; cursor: pointer; list-style: none; }
+.riq summary::-webkit-details-marker { display: none; }
+.riq summary > svg { width: 20px; height: 20px; flex: none; color: var(--ink-3); margin-top: 2px; transition: transform .15s; }
+.riq[open] summary > svg { transform: rotate(90deg); }
+.riq[open] summary { background: var(--surface-2); }
+.riq .qt { flex: 1; min-width: 0; }
+.riq .qt b { display: block; font-weight: 650; line-height: 1.4; }
+.riq .qt small { color: var(--ink-3); font-size: 13px; }
+.riq .qt em { font-style: normal; font-weight: 700; color: var(--accent); }
+.riq .dot { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; color: transparent; }
+.riq .dot svg { width: 14px; height: 14px; }
+.riq.ok .dot { background: var(--ok); border-color: var(--ok); color: #fff; }
+.ribody { padding: 14px; }
+.risay { background: var(--ok-soft); border-radius: 12px; padding: 12px 14px; }
+.risay small { color: var(--ok); font-weight: 700; font-size: 13px; }
+.risay p { margin: 4px 0 0; font-size: var(--fs-read); line-height: var(--lh-read); }
+.rih { font-size: 15px; margin: 18px 0 4px; color: var(--accent); }
+.rilan { margin: 0; } .rilan dt { font-weight: 700; margin-top: 10px; } .rilan dd { margin: 2px 0 0; color: var(--ink-2); line-height: 1.55; }
+.riask { margin: 4px 0; padding-left: 1.2em; } .riask li { margin: .35em 0; } .riask small { color: var(--ink-3); }
+.ribody .toolbar { margin-top: 16px; }
